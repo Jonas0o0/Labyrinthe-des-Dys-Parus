@@ -1,8 +1,0 @@
-System : Labyrinthe
-User case : Déplacer Joueuse
-Acteur Principal : Player
-Acteur Secondaire : System
-Précondition : Une partie est lancée
-garantie en cas de Succès : Déplacement de la joueuse.
-Garantie en mininal : Le joueur reste a l'état initial
-Scénario nominal : 
