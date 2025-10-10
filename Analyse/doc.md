@@ -43,9 +43,48 @@ résolution suffisante permettant de zoomer et lire le texte qui y
 figure.
 
 ```mermaid
-graph TD;
-    A-->B;
-    A-->CT;
-    B-->D;
-    C-->D;
+classDiagram
+    class Player {
+        -nickname: String
+        -id: int
+    }
+
+    class Game {
+        +move()
+    }
+
+    class Maze {
+        +GenerateMaze(Difficulty)
+        +VerifyMaze()
+    }
+
+    class Cell {
+        <<enumeration>>
+        Start
+        End
+        Wall
+        Empty
+    }
+
+    class Difficulty {
+        <<enumeration>>
+        Easy(0.20)
+        Normal(0.50)
+        Hard(0.60)
+    }
+
+    class Direction {
+        <<enumeration>>
+        Droite(int 0, int 1)
+        Gauche(int 0, int -1)
+        Haut(int -1, int 0)
+        Bas(int 1, int 0)
+    }
+
+    Player "1" --> "1" Game : Player
+    Game "1" --> "0...*" Maze : allMaze
+    Maze --> Cell
+    Maze --> Difficulty
+    Game --> Direction
+
 ```
