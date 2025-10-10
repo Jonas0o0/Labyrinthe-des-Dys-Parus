@@ -68,19 +68,18 @@ classDiagram
 
     class Difficulty {
         <<enumeration>>
-        Easy(0.20)
-        Normal(0.50)
-        Hard(0.60)
+        Easy
+        Normal
+        Hard
     }
 
     class Direction {
         <<enumeration>>
-        Droite(int 0, int 1)
-        Gauche(int 0, int -1)
-        Haut(int -1, int 0)
-        Bas(int 1, int 0)
+        Right
+        Left
+        Up
+        Down
     }
-
     Player  --> "1" Game : Player
     Game  --> "0...*" Maze : allMaze
     Maze --> Cell
