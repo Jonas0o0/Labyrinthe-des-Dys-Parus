@@ -40,3 +40,10 @@ la méthode vue on analyse. L’image du diagramme doit être de
 résolution suffisante permettant de zoomer et lire le texte qui y
 figure.
 
+```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+```
