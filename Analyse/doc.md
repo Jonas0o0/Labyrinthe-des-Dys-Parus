@@ -32,6 +32,7 @@ Des images des prototypes seront inclus dans le rapport (pas de lien
 externe). Les images doivent être lisibles et avec une résolution
 suffisante pour qu’on puisse zoomer et lire le texte qui s’y trouve.
 
+[Lien vers nos prototypes d'interface](https://www.figma.com/proto/kwxQXSqtpFqXN9b9fdYFxa/Paper-Wireframe-Kit--Community-?node-id=7579-480&t=zaWp66CjFgyRk41b-1)
 
 # Diagramme de classes
 

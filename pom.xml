@@ -3,7 +3,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>fr.univlille.iut.s302</groupId>
-    <artifactId>Le Labyrinthe des DysParus</artifactId>
+    <artifactId>dysparus</artifactId>
     <version>1.0</version>
     <build>
         <plugins>
@@ -26,7 +26,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.4</version>
                 <configuration>
-                    <mainClass>fr.univlille.iut.s302.dys.App</mainClass>
+                    <mainClass>fr.univlille.iut.s302.dysparus.App</mainClass>
                 </configuration>
             </plugin>
         </plugins>
