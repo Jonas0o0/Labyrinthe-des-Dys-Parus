@@ -3,7 +3,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>fr.univlille.iut.s302</groupId>
-    <artifactId>dys</artifactId>
+    <artifactId>Le Labyrinthe des DysParus</artifactId>
     <version>1.0</version>
     <build>
         <plugins>

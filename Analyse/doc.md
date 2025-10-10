@@ -1,13 +1,14 @@
-Titre
+Le Labyrinthe des DysParus
 ===
 
 # Équipe et organisation du travail
 
-Les aménagés (4I) : Mano Lemaire, Evan Delepine, Benjamin Hanquart,
-Jonas Facon
+Les aménagés (4I) : Mano Lemaire, Evan Delepine, Benjamin Hanquart, Jonas Facon
 
-- Benjamin : Réalisation des diagrammes de cas d'utilisations
-- 
+- Benjamin : Réalisation des diagrammes de cas d'utilisations et des diagrammes de classes
+- Mano : Réalisation des diagrammes de cas d'utilisations et des fiches descriptives
+- Jonas : Réalisation des maquettes hautes fidélités sur Figma
+- Evan : Réalisation des maquettes hautes fidélités sur Figma
 
 # Cas d’utilisation
 
