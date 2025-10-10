@@ -54,7 +54,8 @@ classDiagram
     }
 
     class Maze {
-        +GenerateMaze(Difficulty)
+        +GenerateMaze(Difficulty)yer
+1
         +VerifyMaze()
     }
 
@@ -81,8 +82,8 @@ classDiagram
         Bas(int 1, int 0)
     }
 
-    Player "1" --> "1" Game : Player
-    Game "1" --> "0...*" Maze : allMaze
+    Player  --> "1" Game : Player
+    Game  --> "0...*" Maze : allMaze
     Maze --> Cell
     Maze --> Difficulty
     Game --> Direction
