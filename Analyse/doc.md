@@ -54,7 +54,7 @@ classDiagram
     }
 
     class Maze {
-        +GenerateMaze(Difficulty)yer
+        +GenerateMaze(Difficulty)
         +VerifyMaze()
     }
 
