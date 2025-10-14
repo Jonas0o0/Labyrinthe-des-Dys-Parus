@@ -58,13 +58,19 @@ classDiagram
     class Maze {
         +finish  boolean
         +isFinish() boolean
-        +generateMaze(Difficulty,int)
+        +generateMaze(int)
         +generateMaze(int,int,double)
         +verifyMaze()
+        +save()
+        +isWall() boolean
+        +isPath() boolean
+        +mark()
+        +isMarked() boolean
     }
 
     class Stage{
         +canGoNext() boolean
+        +save()
     }
 
     class Cell {
@@ -94,6 +100,7 @@ classDiagram
     Maze --> "0...*" Cell : maze
     Stage --> "3...3" Maze: challenge
     Game --> "0...*" Stage: stages
+    Maze --> "1" Difficulty : -difficulty
 
 
 ```
