@@ -84,7 +84,7 @@ _Scénario alternatif_ :
 
 _Acteur principal_ : Player  
 _Précondition_ : Avoir un profil chargé  
-_Garantie en cas de succès : Lancer une partie en mode progression dans le dernier niveau disponible pour ce profil  
+_Garantie en cas de succès_ : Lancer une partie en mode progression dans le dernier niveau disponible pour ce profil  
 _Garantie minimal_ : Rien ne se passe  
 _Scénario nominal_ :  
     1- La joueuse décide de lancer une partie en mode progression  
