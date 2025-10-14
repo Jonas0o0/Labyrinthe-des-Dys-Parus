@@ -54,7 +54,7 @@ _Scénario nominal_ :
 _Acteur Principal_ : Player  
 _Acteur Secondaire_ : System  
 _Précondition_ : Une partie est lancée  
-_garantie en cas de Succès_ : Déplacement de la joueuse.  
+_Garantie en cas de Succès_ : Déplacement de la joueuse.  
 _Garantie en mininal_ : Le joueur reste a l'état initial.  
 _Scénario nominal_ :
 * **1-** la joueuse actionne ses fléche directionelles.
