@@ -50,12 +50,21 @@ classDiagram
     }
 
     class Game {
-        +move()
+        +move(Direction)
+        +save()
+        +load(Player)
     }
 
     class Maze {
-        +GenerateMaze(Difficulty)
-        +VerifyMaze()
+        +finish  boolean
+        +isFinish() boolean
+        +generateMaze(Difficulty,int)
+        +generateMaze(int,int,double)
+        +verifyMaze()
+    }
+
+    class Stage{
+        +canGoNext() boolean
     }
 
     class Cell {
@@ -81,9 +90,10 @@ classDiagram
         Down
     }
     Player  --> "1" Game : Player
-    Game  --> "0...*" Maze : allMaze
-    Maze --> Cell
-    Maze --> Difficulty
-    Game --> Direction
+    Game  --> "0...*" Maze : MazeLibre
+    Maze --> "0...*" Cell : maze
+    Stage --> "3...3" Maze: challenge
+    Game --> "0...*" Stage: stages
+
 
 ```
