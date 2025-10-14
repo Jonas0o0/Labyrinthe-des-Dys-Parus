@@ -47,6 +47,8 @@ classDiagram
     class Player {
         -nickname: String
         -id: int
+        -y: int
+        -x: int
     }
 
     class Game {
@@ -79,6 +81,7 @@ classDiagram
         End
         Wall
         Empty
+        Player
     }
 
     class Difficulty {
