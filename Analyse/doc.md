@@ -54,7 +54,7 @@ classDiagram
     class Game {
         +move(Direction)
         +save()
-        +load(Player)
+        +load()
     }
 
     class Maze {
