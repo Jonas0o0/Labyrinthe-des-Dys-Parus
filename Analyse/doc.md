@@ -49,6 +49,8 @@ _Scénario nominal_ :
     3- La joueuse indique quel profil elle souhaite  
     4- Le système charge l'état du profil  
 	
+	![charger un profil](Images/charger_profil.png)
+	
 ## System : Labyrinthe
 ### User case : Déplacer Joueuse
 _Acteur Principal_ : Player  
