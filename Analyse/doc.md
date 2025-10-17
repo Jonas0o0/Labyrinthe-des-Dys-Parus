@@ -165,6 +165,6 @@ classDiagram
     Maze --> "0...*" Cell : maze
     Stage --> "3...3" Maze: challenge
     Game --> "0...*" Stage: stages
-    Maze --> "1" Difficulty : -difficulty
-	Player --> "1" Maze : -currentMaze
+    Maze --> "1" Difficulty : difficulty
+	Player --> "1" Maze : currentMaze
 ```
