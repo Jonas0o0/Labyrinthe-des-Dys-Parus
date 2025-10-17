@@ -34,7 +34,7 @@ Les aménagés (4I) : Mano Lemaire, Evan Delepine, Benjamin Hanquart, Jonas Faco
 
 Voici notre diagramme de cas d'utilisation :
 
-![./Images/Capture de diagrame utilisation.png](Capture de diagramme d'utilisation)
+![Capture de diagramme d'utilisation](Images/diagramme_utilisation.png)
 
 [Lien vers nos prototypes d'interface](https://www.figma.com/proto/kwxQXSqtpFqXN9b9fdYFxa/Paper-Wireframe-Kit--Community-?node-id=7579-480&t=zaWp66CjFgyRk41b-1)
 
