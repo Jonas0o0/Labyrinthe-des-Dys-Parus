@@ -159,4 +159,5 @@ classDiagram
     Stage --> "3...3" Maze: challenge
     Game --> "0...*" Stage: stages
     Maze --> "1" Difficulty : -difficulty
+	Player --> "1" Maze : -currentMaze
 ```
