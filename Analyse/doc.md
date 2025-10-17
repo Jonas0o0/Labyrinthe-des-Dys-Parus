@@ -49,7 +49,7 @@ _Scénario nominal_ :
     3- La joueuse indique quel profil elle souhaite  
     4- Le système charge l'état du profil  
 	
-	![charger un profil](Images/charger_profil.png)
+![charger_profil](Images/charger_profil.png)
 	
 ## System : Labyrinthe
 ### User case : Déplacer Joueuse
@@ -64,6 +64,8 @@ _Scénario nominal_ :
 
 _Scénario alternatif_ :
 * **A1- 2** -> Le System verifie que la joueuse peut se déplacer , la joueuse ne peut pas se déplacer et affiche un message d'erreur, la Joueuse ne se déplace pas.
+
+![déplacer joueuse](Images/deplacer_joueuse.png)
 
 ## System : Labyrinthe  
 ### User case : Afficher progression  
@@ -81,6 +83,8 @@ _Scénario alternatif_ :
     A1- 3 -> La joueuse choisit de revenir au menu principal  
     A2- Le système affiche le menu principal  
 
+![afficher progression](Images/afficher_progression.png)
+
 ## System : Labyrinthe  
 ### User case : Lancer mode progression  
 
@@ -94,6 +98,7 @@ _Scénario nominal_ :
     3- La joueuse choisit son niveau de difficulté  
     4- Le système lance une partie avec difficulté choisie  
 
+![lancer mode progression](Images/lancer_mode_progression.png)
 
 # Diagramme de classes
 
