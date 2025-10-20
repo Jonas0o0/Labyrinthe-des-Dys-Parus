@@ -1,9 +1,9 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
 public enum Difficulty {
-    Easy(50),
-	Normal(75),
-	Hard(100);
+    Easy(25),
+	Normal(50),
+	Hard(75);
 
 	private final int DIF;
 	
