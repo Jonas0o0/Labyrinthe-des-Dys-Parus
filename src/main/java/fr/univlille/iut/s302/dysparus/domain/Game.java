@@ -2,7 +2,7 @@ package fr.univlille.iut.s302.dysparus.domain;
 
 public class Game {
     private Maze mazeLibre;
-    private ArryaList<Stage> stages;
+    private ArrayList<Stage> stages;
     private Player player;
 
     public void move(Direction direction) { //
