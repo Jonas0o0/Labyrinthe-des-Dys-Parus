@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="530.0" prefWidth="862.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="LE LABYRINTHE DES DYS-PARUS" textAlignment="CENTER" wrappingWidth="569.83154296875">
+         <font>
+            <Font name="System Bold" size="48.0" />
+         </font>
+      </Text>
+      <VBox alignment="CENTER" fillWidth="false" prefHeight="80.0" prefWidth="862.0">
+         <children>
+            <TextField fx:id="pseudo" onAction="#play" prefHeight="41.0" prefWidth="261.0" promptText="Entrez votre nom">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </TextField>
+         </children>
+         <VBox.margin>
+            <Insets top="30.0" />
+         </VBox.margin>
+      </VBox>
+      <VBox alignment="TOP_CENTER" prefHeight="143.0" prefWidth="862.0">
+         <children>
+            <Button fx:id="freePlay" mnemonicParsing="false" onAction="#startFreePlay" prefHeight="30.0" prefWidth="100.0" text="JEU LIBRE">
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="leave" mnemonicParsing="false" onAction="#quit" prefHeight="30.0" prefWidth="100.0" text="QUITER">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+</VBox>
