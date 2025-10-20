@@ -5,13 +5,13 @@ public enum Difficulty {
 	Normal(50),
 	Hard(75);
 
-	private final int DIF;
+	private final double DIF;
 	
-	Difficulty (int dif){
+	Difficulty (double dif){
 		this.DIF=dif;
 	}
 
-    public int getDif(){
+    public double getDif(){
 		return this.DIF;
 	}
 }
