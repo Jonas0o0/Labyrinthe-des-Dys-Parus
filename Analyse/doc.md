@@ -130,10 +130,10 @@ classDiagram
         +generateMaze(int,int,double)
         +verifyMaze()
         +save()
-        +isWall() boolean
-        +isPath() boolean
-        +mark()
-        +isMarked() boolean
+        +isWall(int, int) boolean
+        +isPath(int,int) boolean
+        +mark(int,int)
+        +isMarked(int,int) boolean
     }
 
     class Stage{
@@ -164,7 +164,7 @@ classDiagram
         Up
         Down
     }
-    Player  --> "1" Game : Player
+    Game  --> "1" Player : Player
     Game  --> "0...*" Maze : MazeLibre
     Maze --> "0...*" Cell : maze
     Stage --> "3...3" Maze: challenge
