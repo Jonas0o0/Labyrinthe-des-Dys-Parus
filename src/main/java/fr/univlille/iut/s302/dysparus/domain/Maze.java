@@ -142,9 +142,24 @@ public class Maze {
     }
 
     public Maze load(String maze){
-
-
-        return null;
+        String[] parts = maze.split(":");
+        Cell[][] grid =new Cell[Integer.parseInt(parts[1])][Integer.parseInt(parts[2])];
+        Difficulty difficulty;
+        if(parts[0].equals("1")){
+            difficulty = Difficulty.EASY;
+        } else if(parts[0].equals("2")){
+            difficulty = Difficulty.MEDIUM;
+        } else if(parts[0].equals("3")){
+            difficulty = Difficulty.HARD;
+        }
+        else{
+            difficulty = null;
+        }
+        for(int i = 0; i< Integer.parseInt(parts[1]);i++){
+            for(int t=0;i<Interger.parInt(parts[2]);t++){
+                
+            }
+        }
     }
 
     public int getHeight() {
