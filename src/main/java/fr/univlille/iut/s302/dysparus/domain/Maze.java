@@ -18,7 +18,6 @@ public class Maze {
 
     public Maze(int a, int b, Difficulty difficulty) {
         this.grid = new Cell[a][b];
-        this.grid = grid;
         this.difficulty = difficulty;
     }
 
