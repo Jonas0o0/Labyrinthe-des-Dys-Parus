@@ -7,8 +7,8 @@ public class Maze {
     Cell[][] maze;
     Difficulty difficulty;
 
-    public Maze(boolean finish, Cell[][] maze, Difficulty difficulty) {
-        this.finish = finish;
+    public Maze(Cell[][] maze, Difficulty difficulty) {
+        this.finish = false;
         this.maze = maze;
         this.difficulty = difficulty;
     }
