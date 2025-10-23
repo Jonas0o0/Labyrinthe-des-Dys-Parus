@@ -1,4 +1,37 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import java.rmi.MarshalException;
+import java.util.HashMap;
+
 public class Stage {
+    private static int count;
+    private Maze[] challenge;
+    private int numStage;
+
+    public Stage(){
+        count++;
+        this.numStage = count;
+        int size = numStage*2+2;
+        Maze easy = new Maze(size, Difficulty.Easy);
+        Maze normal = new Maze(size, Difficulty.Normal);
+        Maze hard = new Maze(size, Difficulty.Hard);
+        this.challenge = new Maze[]{easy,normal,hard};
+    }
+
+    public Maze getChallenge() {
+        return challenge;
+    }
+
+    public boolean canGoNext(){
+        for(int i = 0; i < Maze.length; i++){
+            if(challenge[i].isFinish){
+                return challenge[i].isFinish();
+            }
+        }
+        return false;
+    }
+
+    public void save(){
+
+    }
 }
