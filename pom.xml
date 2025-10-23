@@ -27,6 +27,7 @@
                 <version>0.0.4</version>
                 <configuration>
                     <mainClass>fr.univlille.iut.s302.dysparus.App</mainClass>
+                    <commandlineArgs>src/main/resources/fxml vue1</commandlineArgs>
                 </configuration>
             </plugin>
         </plugins>
@@ -35,13 +36,18 @@
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>14</version>
+            <version>21</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-engine</artifactId>
             <version>5.6.2</version>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.11.0</version>
         </dependency>
     </dependencies>
 </project>

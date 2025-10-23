@@ -1,4 +1,13 @@
 package fr.univlille.iut.s302.dysparus.domain;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.Writer;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Game {
     private Maze mazeLibre;
@@ -18,8 +27,26 @@ public class Game {
         }
     }
 
-    save(){
+    public void save() {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        Map<String, Object> root = new LinkedHashMap<>();
+            Map<String, int> playerMap = new LinkedHashMap<>();
+            playerMap.put("playerId", player.getId());
+            Map<String, Integer> position = new LinkedHashMap<>();
+            position.put("x", player.getX());
+            position.put("y", player.getY());
+            playerMap.put("position", position);
 
+            // a faire stage continuer
+
+            playerMap.put("stage", stageMap);
+            playerMap.put("currentMaze", player.getCurrentMaze());
+            root.put(player.getNickname(), playerMap);
+        try (Writer writer = new FileWriter("src/main/resources/Data/Save.json")) {
+            gson.toJson(root, writer);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
     load(){
 
