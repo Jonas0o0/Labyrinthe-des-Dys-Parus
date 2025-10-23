@@ -12,6 +12,10 @@ public class Maze {
         this.difficulty = difficulty;
     }
 
+    public Maze(int a, Difficulty difficulty){
+        this (a, a, difficulty);
+    }
+
     public Maze(int a, int b, Difficulty difficulty) {
         this.grid = new Cell[a][b];
         this.grid = grid;
