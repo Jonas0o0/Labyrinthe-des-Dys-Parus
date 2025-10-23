@@ -50,8 +50,8 @@ public class Stage {
         return stageSave;
     }
 
-    public List<Stage> load(Map<String, List<String>> stageSave){
-        List<Stage> stageList = new ArrayList<Stage>();
+    public static ArrayList<Stage> load(Map<String, List<String>> stageSave){
+        ArrayList<Stage> stageList = new ArrayList<Stage>();
 
         stageSave.forEach((key, value) -> {
             Maze[] mazes = new Maze[3];

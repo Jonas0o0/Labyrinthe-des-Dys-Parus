@@ -6,10 +6,7 @@ import fr.univlille.iut.s302.dysparus.ui.javafx.View;
 
 import java.io.*;
 import java.lang.reflect.Type;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Game {
     private String gameID;
@@ -23,6 +20,13 @@ public class Game {
         this.mazeLibre = mazeLibre;
         this.stage = stage;
         this.player = null;
+        this.observers = new ArrayList<>();
+    }
+    public Game(String gameID,ArrayList<Stage> stage, Player player){
+        this.gameID = gameID;
+        this.mazeLibre = null;
+        this.stage = stage;
+        this.player = player;
         this.observers = new ArrayList<>();
     }
     public Game(){
@@ -115,17 +119,43 @@ public class Game {
     public static Game load(String nickname, String gameID) {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         File saveFile = new File("src/main/resources/Data/Save.json");
+        List<Map<String, Object>> currentSaveall= new LinkedList<>();
         try (Reader reader = new FileReader(saveFile)) {
             Type type = new TypeToken<Map<String, List<Map<String, Object>>>>() {
             }.getType();
             Map<String, List<Map<String, Object>>> allSaves = gson.fromJson(reader, type);
             List<Map<String, Object>> savesForName = allSaves.get(nickname);
-            return null;
-
+            if(savesForName!=null) {
+                currentSaveall=savesForName;
+            }else{
+                return null;
+            }
         }catch (IOException e) {
             System.err.println(e.getMessage());
         }
-        return null;
+        Map<String, Object> loadingSave=null;
+        int idx =0;
+        while(loadingSave==null && idx <currentSaveall.size() ){
+            Map<String, Object> tmp = currentSaveall.get(idx);
+            if (tmp.get("gameID").toString().equals(gameID)){
+                loadingSave=tmp;
+            }
+            idx++;
+        }
+        if (loadingSave == null) return null;
+        String idString=(String )loadingSave.get("gameID");
+        int id= Integer.parseInt(idString);
+        Map<String, Object> pos = (Map<String, Object>) loadingSave.get("position");
+        int pox = ((Double) pos.get("x")).intValue();
+        int poy = ((Double) pos.get("y")).intValue();
+        Player p=new Player(nickname);
+        p.setX(pox);
+        p.setY(poy);
+        Maze maze = Maze.load(((Map<String, Object>) loadingSave.get("currentMaze")).toString());
+        p.setCurrentMaze(maze);
+        List<Stage> stages= Stage.load((Map<String,List<String>>)loadingSave.get("stage"));
+        Game result= new Game(gameID, (ArrayList<Stage>) stages,p);
+        return result;
     }
 
     public int load(String nickname){
