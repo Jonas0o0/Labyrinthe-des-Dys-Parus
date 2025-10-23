@@ -141,10 +141,30 @@ public class Maze {
         return sb.toString();
     }
 
-    public Maze load(String maze){
+    public static Maze load(String maze){
+        String[] parts = maze.split(":");
+        Cell[][] grid =new Cell[Integer.parseInt(parts[1])][Integer.parseInt(parts[2])];
+        Difficulty difficulty;
+        if(parts[0].equals("1")){
+            difficulty = Difficulty.Easy;
+        } else if(parts[0].equals("2")){
+            difficulty = Difficulty.Normal;
+        } else if(parts[0].equals("3")){
+            difficulty = Difficulty.Hard;
+        }
+        else{
+            difficulty = null;
+        }
+        for(int i = 0; i< Integer.parseInt(parts[1]);i++){
+            for(int t=0;i<Integer.parseInt(parts[2]);t++){
+                char currentcell= parts[3].charAt(0);
+                parts[3].substring(1);
+                grid[i][t]=Cell.fromId(Integer.parseInt(String.valueOf(currentcell)));
+            }
+        }
 
-
-        return null;
+        Maze result = new Maze(grid,difficulty);
+        return result;
     }
 
     public int getHeight() {
