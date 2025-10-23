@@ -29,25 +29,34 @@ public class Game {
 
     public void save() {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
-        Map<String, Object> root = new LinkedHashMap<>();
-            Map<String, int> playerMap = new LinkedHashMap<>();
-            playerMap.put("playerId", player.getId());
-            Map<String, Integer> position = new LinkedHashMap<>();
-            position.put("x", player.getX());
-            position.put("y", player.getY());
-            playerMap.put("position", position);
+        File saveFile = new File("src/main/resources/Data/Save.json");
 
-            // a faire stage continuer
-
-            playerMap.put("stage", stageMap);
-            playerMap.put("currentMaze", player.getCurrentMaze());
-            root.put(player.getNickname(), playerMap);
-        try (Writer writer = new FileWriter("src/main/resources/Data/Save.json")) {
-            gson.toJson(root, writer);
+        Map<String, Object> playerMap = new LinkedHashMap<>();
+        playerMap.put("playerId", player.getId());
+        Map<String, Integer> position = new LinkedHashMap<>();
+        position.put("x", player.getX());
+        position.put("y", player.getY());
+        playerMap.put("position", position);
+        //stageMap a faire
+        playerMap.put("stage", stageMap);
+        playerMap.put("currentMaze", player.getCurrentMaze());
+        Map<String, Object> allsave = new LinkedHashMap<>();
+        if (saveFile.exists()) { // sauvegarde tous le fichier éviter de perdre donnée
+            try (Reader reader = new FileReader(saveFile)) {
+                Type type = new TypeToken<Map<String, Object>>(){}.getType() //TypeToken c'est pour garder les type meme si on save dans le json avec gson
+                allsave = gson.fromJson(reader, type);
+            } catch (IOException e) {
+                System.out.println(e);
+            }
+        }
+        allsave.put(player.getNickname(), playerMap);
+        try (Writer writer = new FileWriter(saveFile)) {
+            gson.toJson(allsave, writer);
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println(e);
         }
     }
+
     load(){
 
     }
