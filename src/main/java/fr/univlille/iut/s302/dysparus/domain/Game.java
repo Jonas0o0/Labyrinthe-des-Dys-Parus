@@ -25,6 +25,13 @@ public class Game {
         this.player = null;
         this.observers = new ArrayList<>();
     }
+    public Game(){
+        this.gameID = null;
+        this.mazeLibre = null;
+        this.stage = null;
+        this.player = null;
+        this.observers = null;
+    }
 
     public void setPlayer(Player player){
         this.player=player;
