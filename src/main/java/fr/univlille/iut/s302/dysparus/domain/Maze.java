@@ -3,12 +3,17 @@ package fr.univlille.iut.s302.dysparus.domain;
 import java.util.*;
 
 public class Maze {
-    private boolean finish;
+    private boolean finish = false;
     Cell[][] grid;
     Difficulty difficulty;
 
     public Maze(Cell[][] grid, Difficulty difficulty) {
-        this.finish = false;
+        this.grid = grid;
+        this.difficulty = difficulty;
+    }
+
+    public Maze(int a, int b, Difficulty difficulty) {
+        this.grid = new Cell[a][b];
         this.grid = grid;
         this.difficulty = difficulty;
     }
