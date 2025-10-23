@@ -111,7 +111,7 @@ public class Maze {
         finish = isPath();
     }
 
-    void save(){}
+    String save(){}
 
     boolean isWall(int x, int y){return grid[x][y].equals(Cell.Wall);}
     boolean isPath(int x, int y){return grid[x][y].equals(Cell.Empty);}
