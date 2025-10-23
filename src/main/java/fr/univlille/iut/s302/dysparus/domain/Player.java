@@ -16,13 +16,21 @@ public class Player {
     }
 
     public void setCurrentMaze(Maze newCurrentMazer){this.currentMaze=newCurrentMazer;}
-    public String getNickname() {return nickname;}//generate by intelleJ
-    public void setNickname(String nickname) {this.nickname = nickname;}//generate by intelleJ
-    public int getId() {return id;}//generate by intelleJ
-    public int getY() {return y;}//generate by intelleJ
-    public void setY(int y) {this.y = y;}//generate by intelleJ
-    public int getX() {return x;}//generate by intelleJ
-    public void setX(int x) {this.x = x;}//generate by intelleJ
-    public Maze getCurentMaze() {return currentMaze;}//generate by intelleJ
+
+    public String getNickname() {return nickname;}
+
+    public void setNickname(String nickname) {this.nickname = nickname;}
+
+    public int getId() {return id;}
+
+    public int getY() {return y;}
+
+    public void setY(int y) {this.y = y;}
+
+    public int getX() {return x;}
+
+    public void setX(int x) {this.x = x;}
+
+    public Maze getCurrentMaze() {return currentMaze;}
 
 }
