@@ -25,7 +25,7 @@ public class Game {
         this.player = player;
         this.observers = new ArrayList<>();
     }
-    public void AdabonObserver(View view){
+    public void addAboObserver(View view){
         this.observers.add(view);
     }
     public void notifyAbobserver(){
