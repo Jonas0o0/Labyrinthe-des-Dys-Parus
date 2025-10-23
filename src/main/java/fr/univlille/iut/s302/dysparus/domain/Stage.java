@@ -7,8 +7,8 @@ import java.util.HashMap;
 
 public class Stage {
     private static int count;
-    private Maze[] challenge;
-    private int numStage;
+    private final Maze[] challenge;
+    private final int numStage;
 
     public Stage(){
         count++;
@@ -20,7 +20,7 @@ public class Stage {
         this.challenge = new Maze[]{easy,normal,hard};
     }
 
-    public Maze getChallenge() {
+    public Maze[] getChallenge() {
         return challenge;
     }
 
