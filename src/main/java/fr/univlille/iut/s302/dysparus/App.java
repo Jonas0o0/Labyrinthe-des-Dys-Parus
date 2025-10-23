@@ -3,6 +3,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 
+import fr.univlille.iut.s302.dysparus.ui.javafx.View;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -10,7 +11,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 
-public class App {
+public class App extends Application {
     public static String fxmlDir;
     public static View vue;
 
