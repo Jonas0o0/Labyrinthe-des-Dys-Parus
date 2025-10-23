@@ -7,6 +7,12 @@ public class Maze {
     Cell[][] maze;
     Difficulty difficulty;
 
+    public Maze(boolean finish, Cell[][] maze, Difficulty difficulty) {
+        this.finish = finish;
+        this.maze = maze;
+        this.difficulty = difficulty;
+    }
+
     boolean isFinish(){
         return finish;
     }
@@ -50,7 +56,6 @@ public class Maze {
                 for (int j = 0; j < width; j++) {
                     if (maze[i][j] == Cell.Start || maze[i][j] == Cell.End) continue;
                     if (maze[i][j] == Cell.Empty) continue;
-                    // décider mur ou vide
                     if (alea.nextDouble() < wallPercentage) maze[i][j] = Cell.Wall;
                     else maze[i][j] = Cell.Empty;
                 }
