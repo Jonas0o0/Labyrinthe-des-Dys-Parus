@@ -105,16 +105,14 @@ public class Maze {
         return false;
     }
 
-    void verifyMaze(){}
     void save(){}
+
     boolean isWall(int x, int y){return maze[x][y].equals(Cell.Wall);}
     boolean isPath(int x, int y){return maze[x][y].equals(Cell.Empty);}
-    void mark(){}
-    boolean isMarked(){
-        return false;
-    }
+    void mark(int x, int y){maze[x][y].setMarked(true);};
+    boolean isMarked(int x, int y){return maze[x][y].getMarked();};
 
-    public String   toString(){
+    public String toString(){
         StringBuilder sb = new StringBuilder();
         for (Cell[] cells : maze) {
             for (Cell cell : cells) {

@@ -8,4 +8,8 @@ public enum Cell {
     public boolean getMarked() {
         return marked;
     }
+
+    public void setMarked(boolean marked) {
+        this.marked = marked;
+    }
 }
