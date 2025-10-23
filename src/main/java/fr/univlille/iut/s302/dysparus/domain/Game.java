@@ -47,6 +47,9 @@ public class Game {
     public void addAboObserver(View view){
         this.observers.add(view);
     }
+    public void removeAboObserver(View view){
+        this.observers.remove(view);
+    }
     public void notifyAbobserver(){
         for (View view : this.observers) {
             view.update(this);
