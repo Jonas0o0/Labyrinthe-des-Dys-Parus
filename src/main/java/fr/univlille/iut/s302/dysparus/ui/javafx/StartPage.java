@@ -63,7 +63,7 @@ public class StartPage implements View{
 
                 Scene scene = new Scene(root);
                 stage.setScene(scene);
-                stage.setTitle("Bienvenue");
+                stage.setTitle("Mode Progression");
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
@@ -95,7 +95,7 @@ public class StartPage implements View{
 
             Scene scene = new Scene(root);
             stage.setScene(scene);
-            stage.setTitle("Bienvenue");
+            stage.setTitle("Mode Libre");
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();

@@ -56,6 +56,14 @@ public class Game {
         }
     }
 
+    public void startFreePlay(int width, int height, Double wall){
+        this.mazeLibre = new Maze(width, height);
+        this.mazeLibre.generateMaze(width, height, wall);
+        this.player.setCurrentMaze(this.mazeLibre);
+        this.player.setX(this.mazeLibre.getStart()[0]);
+        this.player.setY(this.mazeLibre.getStart()[1]);
+    }
+
     public void move(Direction direction) { //
 
         int[] currentPlayerCell = new int[]{player.getX(), player.getY()};
