@@ -11,75 +11,54 @@ public class Maze {
         return finish;
     }
 
-    void generateMaze(int a){
+    public void generateMaze(int a){
         generateMaze(a, a, difficulty.getDif());
     }
 
+    public void generateMaze(int a, int b){
+        generateMaze(a, b, difficulty.getDif());
+    }
+
     public void generateMaze(int width, int height, double wallPercentage) {
-        maze = new Cell[height][width];
-        Random rand = new Random();
-        for (int i = 0; i < height; i++) {
-            for (int j = 0; j < width; j++) {
-                maze[i][j] = Cell.Empty;
+        Random alea = new Random();
+        int attempts = 0;
+        int maxAttempts = 5;
+        do {
+            attempts++;
+            maze = new Cell[height][width];
+            for (int i = 0; i < height; i++)
+                for (int j = 0; j < width; j++)
+                    maze[i][j] = Cell.Wall;
+            int x = 0;
+            int y = 0;
+            maze[0][0] = Cell.Start;
+            int tx = height - 1;
+            int ty = width - 1;
+            while (x != tx || y != ty) {
+                if (x == tx) {
+                    y++;
+                } else if (y == ty) {
+                    x++;
+                } else {
+                    if (alea.nextBoolean()) x++;
+                    else y++;
+                }
+                maze[x][y] = Cell.Empty;
             }
-        }
-        maze[0][0] = Cell.Start;
-        maze[height - 1][width - 1] = Cell.End;
-        generatePath(0, 0, height - 1, width - 1);
-        int totalCells = width * height;
-        int wallsToAdd = (int) (totalCells * wallPercentage);
-
-        for (int i = 0; i < wallsToAdd; i++) {
-            int r = rand.nextInt(height);
-            int c = rand.nextInt(width);
-            if (maze[r][c] == Cell.Empty) {
-                Cell[][] backup = copyMaze();
-                maze[r][c] = Cell.Wall;
-
-                if (!isPath()) {
-                    maze = backup;
+            maze[tx][ty] = Cell.End;
+            for (int i = 0; i < height; i++) {
+                for (int j = 0; j < width; j++) {
+                    if (maze[i][j] == Cell.Start || maze[i][j] == Cell.End) continue;
+                    if (maze[i][j] == Cell.Empty) continue;
+                    // décider mur ou vide
+                    if (alea.nextDouble() < wallPercentage) maze[i][j] = Cell.Wall;
+                    else maze[i][j] = Cell.Empty;
                 }
             }
-        }
-        finish = false;
+            verifyMaze();
+        } while (!isFinish() && attempts < maxAttempts);
     }
 
-    // DFS
-    private void generatePath(int sx, int sy, int ex, int ey) {
-        Stack<int[]> stack = new Stack<>();
-        boolean[][] visited = new boolean[maze.length][maze[0].length];
-        stack.push(new int[]{sx, sy});
-
-        while (!stack.isEmpty()) {
-            int[] pos = stack.pop();
-            int x = pos[0], y = pos[1];
-            visited[x][y] = true;
-            if (x == ex && y == ey) break;
-            List<int[]> directions = Arrays.asList(
-                    new int[]{1, 0}, new int[]{-1, 0},
-                    new int[]{0, 1}, new int[]{0, -1}
-            );
-            Collections.shuffle(directions);
-
-            for (int[] d : directions) {
-                int nx = x + d[0], ny = y + d[1];
-                if (nx >= 0 && ny >= 0 && nx < maze.length && ny < maze[0].length && !visited[nx][ny]) {
-                    maze[nx][ny] = Cell.Empty;
-                    stack.push(new int[]{nx, ny});
-                }
-            }
-        }
-    }
-
-    private Cell[][] copyMaze() {
-        int h = maze.length, w = maze[0].length;
-        Cell[][] copy = new Cell[h][w];
-        for (int i = 0; i < h; i++)
-            copy[i] = maze[i].clone();
-        return copy;
-    }
-
-    // BFS
     private boolean isPath() {
         int h = maze.length, w = maze[0].length;
         boolean[][] visited = new boolean[h][w];
@@ -103,6 +82,19 @@ public class Maze {
             }
         }
         return false;
+    }
+
+    void verifyMaze(){
+        if (maze == null || maze.length == 0 || maze[0].length == 0) {
+            finish = false;
+            return;
+        }
+        int h = maze.length, w = maze[0].length;
+        if (maze[0][0] != Cell.Start || maze[h - 1][w - 1] != Cell.End) {
+            finish = false;
+            return;
+        }
+        finish = isPath();
     }
 
     void save(){}
