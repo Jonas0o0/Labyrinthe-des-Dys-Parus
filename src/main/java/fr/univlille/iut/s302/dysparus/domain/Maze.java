@@ -110,7 +110,19 @@ public class Maze {
         finish = isPath();
     }
 
-    String save(){}
+    String save(){
+        StringBuilder finalSave = new StringBuilder();
+        int difficultyValue = (int)this.difficulty.getDif()/25;
+        int largeur = this.grid.length;
+        int longueur = this.grid[0].length;
+        finalSave.append(difficultyValue).append(":").append(largeur).append(":").append(longueur).append(":");
+        for(int i = 0; i<largeur; i++){
+            for(int j = 0; j<longueur; j++){
+                finalSave.append(grid[i][j]);
+            }
+        }
+        return finalSave.toString();
+    }
 
     boolean isWall(int x, int y){return grid[x][y].equals(Cell.Wall);}
     boolean isPath(int x, int y){return grid[x][y].equals(Cell.Empty);}
