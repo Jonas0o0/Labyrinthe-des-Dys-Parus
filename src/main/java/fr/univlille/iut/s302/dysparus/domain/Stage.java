@@ -7,7 +7,7 @@ import java.util.HashMap;
 
 public class Stage {
     private static int count;
-    private final Maze[3] challenge;
+    private final Maze[] challenge;
     private final int numStage;
 
     public Stage(){
@@ -27,18 +27,18 @@ public class Stage {
     public int getNumStage() {return numStage;}
 
     public boolean canGoNext(){
-        for(int i = 0; i < Maze.length; i++){
-            if(challenge[i].isFinish){
-                return challenge[i].isFinish();
+        for (Maze maze : challenge) {
+            if (maze.isFinish()) {
+                return maze.isFinish();
             }
         }
         return false;
     }
 
     public ArrayList<String> save(){
-        ArrayList<String> stageSave = new ArrayList<>();
+        ArrayList<String> stageSave = new ArrayList<String>();
         for (Maze maze : challenge) {
-            maze.save().put(stageSave);
+            stageSave.add(maze.save());
         }
         return stageSave;
     }

@@ -21,4 +21,6 @@ public enum Cell {
     public void setMarked(boolean marked) {
         this.marked = marked;
     }
+
+
 }
