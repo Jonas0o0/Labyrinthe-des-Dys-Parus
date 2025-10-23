@@ -59,7 +59,7 @@ public class Stage {
                 mazes[i] = Maze.load(value.get(i));
             }
             stageList.add(new Stage(mazes,Integer.parseInt(key)));
-        }
+        });
         return stageList;
     }
 }
