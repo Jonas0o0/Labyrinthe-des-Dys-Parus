@@ -158,10 +158,13 @@ public class Maze {
         for(int i = 0; i< Integer.parseInt(parts[1]);i++){
             for(int t=0;i<Integer.parseInt(parts[2]);t++){
                 char currentcell= parts[3].charAt(0);
-
-                grid[i][t]=Cell.fromId(Integer.parseInt());
+                parts[3].substring(1);
+                grid[i][t]=Cell.fromId(Integer.parseInt(String.valueOf(currentcell)));
             }
         }
+
+        Maze result = new Maze(grid,difficulty);
+        return result;
     }
 
     public int getHeight() {
