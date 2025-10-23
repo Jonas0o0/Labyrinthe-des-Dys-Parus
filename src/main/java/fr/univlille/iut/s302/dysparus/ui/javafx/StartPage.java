@@ -40,7 +40,7 @@ public class StartPage implements View{
     public void play(ActionEvent actionEvent) {
         String pseudoValide = "^[a-zA-Z0-9_]{3,15}$";
         String pseudo = this.pseudo.getText();
-        if (pseudo.equals(pseudoValide)){
+        if (pseudo.matches(pseudoValide)){
             this.game.setPlayer(new Player(pseudo));
 
             Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();

@@ -21,9 +21,9 @@
             <Font size="18.0" />
          </font>
       </TextField>
-      <TableView fx:id="saves" prefHeight="166.0" prefWidth="393.0">
+      <TableView fx:id="savesTable" prefHeight="166.0" prefWidth="393.0">
         <columns>
-          <TableColumn prefWidth="75.0" text="Saves" />
+          <TableColumn fx:id="savesColumn" prefWidth="75.0" text="Saves" />
         </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

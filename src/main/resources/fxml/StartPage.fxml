@@ -16,7 +16,7 @@
       </Text>
       <VBox alignment="CENTER" fillWidth="false" prefHeight="80.0" prefWidth="862.0">
          <children>
-            <TextField fx:id="pseudo" onAction="#play" prefHeight="41.0" prefWidth="261.0" promptText="Entrez votre nom">
+            <TextField fx:id="pseudo" onAction="#play" prefHeight="41.0" prefWidth="261.0" promptText="Entrez votre nom (press entrer)">
                <font>
                   <Font size="18.0" />
                </font>

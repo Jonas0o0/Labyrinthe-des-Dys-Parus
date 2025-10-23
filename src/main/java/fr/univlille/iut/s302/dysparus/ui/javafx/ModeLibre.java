@@ -51,6 +51,7 @@ public class ModeLibre implements View{
 
     }
 
+    @FXML
     public void goBack(ActionEvent actionEvent) {
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
 
@@ -78,6 +79,7 @@ public class ModeLibre implements View{
         }
     }
 
+    @FXML
     public void play(ActionEvent actionEvent) {
         this.game.startFreePlay(Integer.parseInt(this.width.getText()), Integer.parseInt(this.height.getText()), Double.parseDouble(this.wall.getText()));
 
