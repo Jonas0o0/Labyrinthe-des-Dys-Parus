@@ -127,4 +127,23 @@ public class Game {
         }
         return null;
     }
+
+    public int load(String nickname){
+        Gson gson = new GsonBuilder().create();
+        File saveFile = new File("src/main/resources/Data/Save.json");
+        Map<String, List<Map<String, Object>>> allSave = new LinkedHashMap<>();
+        try (Reader reader = new FileReader(saveFile)) {
+            Type type = new TypeToken<Map<String, List<Map<String, Object>>>>() {}.getType(); //TypeToken c'est pour garder les type meme si on save dans le json avec gson
+            allSave = gson.fromJson(reader, type);
+            if (allSave == null){
+                return 0;
+            }
+        } catch (IOException e) {
+            System.err.println(e.getMessage());
+        }
+        List<Map<String, Object>> nameSave =   allSave.getOrDefault(nickname, new ArrayList<>());
+        int result=0;
+        result= nameSave.size();
+        return result;
+    }
 }
