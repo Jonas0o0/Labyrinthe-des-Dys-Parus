@@ -1,6 +1,8 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import java.lang.reflect.Array;
 import java.rmi.MarshalException;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Stage {
@@ -22,6 +24,8 @@ public class Stage {
         return challenge;
     }
 
+    public int getNumStage() {return numStage;}
+
     public boolean canGoNext(){
         for(int i = 0; i < Maze.length; i++){
             if(challenge[i].isFinish){
@@ -31,7 +35,11 @@ public class Stage {
         return false;
     }
 
-    public void save(){
-
+    public ArrayList<String> save(){
+        ArrayList<String> stageSave = new ArrayList<>();
+        for (Maze maze : challenge) {
+            maze.save().put(stageSave);
+        }
+        return stageSave;
     }
 }
