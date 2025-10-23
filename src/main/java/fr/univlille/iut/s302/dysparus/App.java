@@ -3,7 +3,8 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 
-import fr.univlille.iut.s302.dysparus.ui.javafx.View;
+import fr.univlille.iut.s302.dysparus.domain.Game;
+import fr.univlille.iut.s302.dysparus.ui.javafx.*;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -14,8 +15,11 @@ import javafx.stage.Stage;
 public class App extends Application {
     public static String fxmlDir;
     public static View vue;
+    public Game game;
 
     public void start(Stage stage) throws IOException {
+        this.game = new Game();
+
         FXMLLoader loader = new FXMLLoader();
         String path = System.getProperty("user.dir") + File.separator + fxmlDir + File.separator + "StartPage.fxml";
         File fxmlFile = new File(path);
@@ -27,14 +31,28 @@ public class App extends Application {
         loader.setLocation(fxmlFileUrl);
         Parent root = loader.load();
 
+        StartPage controller = loader.getController();
+        controller.setGame(this.game);
+
         Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.setTitle("Bienvenue");
         stage.show();
     }
 
+    @Override
+    public void stop() {
+        try {
+            this.game.save();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        System.out.println("Bip... Bop... BiliBoup...");
+    }
+
 
     public static void main(String[] args) {
+
         try {
             fxmlDir = args[0];
             //vue = args[1]
