@@ -18,13 +18,21 @@ public class Game {
     private Player player;
     private final List<View> observers ;
 
-    public Game(String gameID, Maze mazeLibre, ArrayList<Stage> stage, Player player) {
+    public Game(String gameID, Maze mazeLibre, ArrayList<Stage> stage) {
         this.gameID = gameID;
         this.mazeLibre = mazeLibre;
         this.stage = stage;
-        this.player = player;
+        this.player = null;
         this.observers = new ArrayList<>();
     }
+
+    public void setPlayer(Player player){
+        this.player=player;
+    }
+    public Player getPlayer(){
+        return this.player;
+    }
+
     public void addAboObserver(View view){
         this.observers.add(view);
     }
@@ -97,14 +105,19 @@ public class Game {
             System.err.println(e.getMessage());
         }
     }
-    void load(String nickname,int gameID){
-        Gson gson = new GsonBuilder().create();
+    public static Game load(String nickname, String gameID) {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
         File saveFile = new File("src/main/resources/Data/Save.json");
         try (Reader reader = new FileReader(saveFile)) {
-            Type type = new TypeToken<Map<String, List<Map<String, Object>>>>() {}.getType(); //TypeToken c'est pour garder les type meme si on save dans le json avec gson
-            Map<String, List<Map<String, Object>>> read = gson.fromJson(reader, type);
-        } catch (IOException e) {
+            Type type = new TypeToken<Map<String, List<Map<String, Object>>>>() {
+            }.getType();
+            Map<String, List<Map<String, Object>>> allSaves = gson.fromJson(reader, type);
+            List<Map<String, Object>> savesForName = allSaves.get(nickname);
+            return null;
+
+        }catch (IOException e) {
             System.err.println(e.getMessage());
         }
+        return null;
     }
 }

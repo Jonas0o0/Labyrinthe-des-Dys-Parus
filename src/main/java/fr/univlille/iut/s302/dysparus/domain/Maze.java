@@ -140,4 +140,10 @@ public class Maze {
         }
         return sb.toString();
     }
+
+    public Maze load(String maze){
+
+
+        return null;
+    }
 }
