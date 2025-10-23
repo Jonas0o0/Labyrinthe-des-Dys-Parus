@@ -30,10 +30,10 @@ public class LocalVuePane implements View {
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
                 StackPane cell = new StackPane();
-                if(game.getPlayer().getCurrentMaze().getCell(row, col).equals(Cell.Start)){
+                if(game.getPlayer().getCurrentMaze().getStart().equals(Cell.Start)){
                     Circle cir = new Circle(50, Color.BLUE);
                     cell.getChildren().add(cir);
-                }else if(game.getPlayer().getCurrentMaze().getCell(row, col).equals(Cell.End)){
+                }else if(game.getPlayer().getCurrentMaze().getEnd().equals(Cell.End)){
                     Circle cir = new Circle(50, Color.RED);
                     cell.getChildren().add(cir);
                 }else{
@@ -47,10 +47,16 @@ public class LocalVuePane implements View {
         for (int row = game.getPlayer().getY()-1; row < game.getPlayer().getY()+2; row++) {
             for (int col = game.getPlayer().getX()-1; col < game.getPlayer().getX()+2; col++) {
                 StackPane cell = new StackPane();
-                if (game.getPlayer().getX() == col && game.getPlayer().getY() == row) {
+                if(game.getPlayer().getX() == col && game.getPlayer().getY() == row) {
                     Polygon pol = new Polygon(25, 0, 0, 50, 50, 50);
                     cell.getChildren().add(pol);
-                } else {
+                }else if(game.getPlayer().getCurrentMaze().getStart().equals(Cell.Start)){
+                    Circle cir = new Circle(50, Color.BLUE);
+                    cell.getChildren().add(cir);
+                }else if(game.getPlayer().getCurrentMaze().getEnd().equals(Cell.End)){
+                    Circle cir = new Circle(50, Color.RED);
+                    cell.getChildren().add(cir);
+                }else{
                     Rectangle rect = new Rectangle(50, 50);
                     cell.getChildren().add(rect);
                 }

@@ -6,6 +6,8 @@ public class Maze {
     private boolean finish = false;
     Cell[][] grid;
     Difficulty difficulty;
+    private int[] start;
+    private int[] end;
 
     public Maze(Cell[][] grid, Difficulty difficulty) {
         this.grid = grid;
@@ -46,6 +48,7 @@ public class Maze {
             int x = 0;
             int y = 0;
             grid[0][0] = Cell.Start;
+            this.start = new int[]{0, 0};
             int tx = height - 1;
             int ty = width - 1;
             while (x != tx || y != ty) {
@@ -60,6 +63,7 @@ public class Maze {
                 grid[x][y] = Cell.Empty;
             }
             grid[tx][ty] = Cell.End;
+            this.start = new int[]{tx, ty};
             for (int i = 0; i < height; i++) {
                 for (int j = 0; j < width; j++) {
                     if (grid[i][j] == Cell.Start || grid[i][j] == Cell.End) continue;
@@ -177,5 +181,13 @@ public class Maze {
 
     public Cell getCell(int row, int col) {
         return grid[row][col];
+    }
+
+    public int[] getStart() {
+        return start;
+    }
+
+    public int[] getEnd() {
+        return end;
     }
 }
