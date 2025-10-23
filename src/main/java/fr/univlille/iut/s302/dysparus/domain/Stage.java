@@ -4,6 +4,8 @@ import java.lang.reflect.Array;
 import java.rmi.MarshalException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Stage {
     private static int count;
@@ -18,6 +20,11 @@ public class Stage {
         Maze normal = new Maze(size, Difficulty.Normal);
         Maze hard = new Maze(size, Difficulty.Hard);
         this.challenge = new Maze[]{easy,normal,hard};
+    }
+
+    public Stage(Maze[] challenge,  int numStage){
+        this.challenge = challenge;
+        this.numStage = numStage;
     }
 
     public Maze[] getChallenge() {
@@ -41,5 +48,18 @@ public class Stage {
             stageSave.add(maze.save());
         }
         return stageSave;
+    }
+
+    public List<Stage> load(Map<String, List<String>> stageSave){
+        List<Stage> stageList = new ArrayList<Stage>();
+
+        stageSave.forEach((key, value) -> {
+            Maze[] mazes = new Maze[3];
+            for(int i = 0;i<3;i++){
+                mazes[i] = Maze.load(value.get(i));
+            }
+            stageList.add(new Stage(mazes,Integer.parseInt(key)));
+        }
+        return stageList;
     }
 }
