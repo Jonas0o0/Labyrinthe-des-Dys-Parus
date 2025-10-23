@@ -146,4 +146,12 @@ public class Maze {
 
         return null;
     }
+
+    public int getHeight() {
+        return grid.length;
+    }
+
+    public int getWidth() {
+        return grid[0].length;
+    }
 }
