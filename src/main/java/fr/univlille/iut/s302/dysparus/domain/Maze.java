@@ -4,12 +4,12 @@ import java.util.*;
 
 public class Maze {
     private boolean finish;
-    Cell[][] maze;
+    Cell[][] grid;
     Difficulty difficulty;
 
-    public Maze(Cell[][] maze, Difficulty difficulty) {
+    public Maze(Cell[][] grid, Difficulty difficulty) {
         this.finish = false;
-        this.maze = maze;
+        this.grid = grid;
         this.difficulty = difficulty;
     }
 
@@ -31,13 +31,13 @@ public class Maze {
         int maxAttempts = 5;
         do {
             attempts++;
-            maze = new Cell[height][width];
+            grid = new Cell[height][width];
             for (int i = 0; i < height; i++)
                 for (int j = 0; j < width; j++)
-                    maze[i][j] = Cell.Wall;
+                    grid[i][j] = Cell.Wall;
             int x = 0;
             int y = 0;
-            maze[0][0] = Cell.Start;
+            grid[0][0] = Cell.Start;
             int tx = height - 1;
             int ty = width - 1;
             while (x != tx || y != ty) {
@@ -49,15 +49,15 @@ public class Maze {
                     if (alea.nextBoolean()) x++;
                     else y++;
                 }
-                maze[x][y] = Cell.Empty;
+                grid[x][y] = Cell.Empty;
             }
-            maze[tx][ty] = Cell.End;
+            grid[tx][ty] = Cell.End;
             for (int i = 0; i < height; i++) {
                 for (int j = 0; j < width; j++) {
-                    if (maze[i][j] == Cell.Start || maze[i][j] == Cell.End) continue;
-                    if (maze[i][j] == Cell.Empty) continue;
-                    if (alea.nextDouble() < wallPercentage) maze[i][j] = Cell.Wall;
-                    else maze[i][j] = Cell.Empty;
+                    if (grid[i][j] == Cell.Start || grid[i][j] == Cell.End) continue;
+                    if (grid[i][j] == Cell.Empty) continue;
+                    if (alea.nextDouble() < wallPercentage) grid[i][j] = Cell.Wall;
+                    else grid[i][j] = Cell.Empty;
                 }
             }
             verifyMaze();
@@ -65,7 +65,7 @@ public class Maze {
     }
 
     private boolean isPath() {
-        int h = maze.length, w = maze[0].length;
+        int h = grid.length, w = grid[0].length;
         boolean[][] visited = new boolean[h][w];
         Queue<int[]> queue = new LinkedList<>();
         queue.add(new int[]{0, 0});
@@ -74,13 +74,13 @@ public class Maze {
         while (!queue.isEmpty()) {
             int[] p = queue.poll();
             int x = p[0], y = p[1];
-            if (maze[x][y] == Cell.End)
+            if (grid[x][y] == Cell.End)
                 return true;
             int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
             for (int[] d : dirs) {
                 int nx = x + d[0], ny = y + d[1];
                 if (nx >= 0 && ny >= 0 && nx < h && ny < w &&
-                        !visited[nx][ny] && maze[nx][ny] != Cell.Wall) {
+                        !visited[nx][ny] && grid[nx][ny] != Cell.Wall) {
                     visited[nx][ny] = true;
                     queue.add(new int[]{nx, ny});
                 }
@@ -90,12 +90,12 @@ public class Maze {
     }
 
     void verifyMaze(){
-        if (maze == null || maze.length == 0 || maze[0].length == 0) {
+        if (grid == null || grid.length == 0 || grid[0].length == 0) {
             finish = false;
             return;
         }
-        int h = maze.length, w = maze[0].length;
-        if (maze[0][0] != Cell.Start || maze[h - 1][w - 1] != Cell.End) {
+        int h = grid.length, w = grid[0].length;
+        if (grid[0][0] != Cell.Start || grid[h - 1][w - 1] != Cell.End) {
             finish = false;
             return;
         }
@@ -104,14 +104,15 @@ public class Maze {
 
     void save(){}
 
-    boolean isWall(int x, int y){return maze[x][y].equals(Cell.Wall);}
-    boolean isPath(int x, int y){return maze[x][y].equals(Cell.Empty);}
-    void mark(int x, int y){maze[x][y].setMarked(true);};
-    boolean isMarked(int x, int y){return maze[x][y].getMarked();};
+    boolean isWall(int x, int y){return grid[x][y].equals(Cell.Wall);}
+    boolean isPath(int x, int y){return grid[x][y].equals(Cell.Empty);}
+    void mark(int x, int y){
+        grid[x][y].setMarked(true);};
+    boolean isMarked(int x, int y){return grid[x][y].getMarked();};
 
     public String toString(){
         StringBuilder sb = new StringBuilder();
-        for (Cell[] cells : maze) {
+        for (Cell[] cells : grid) {
             for (Cell cell : cells) {
                 sb.append(cell.toString().charAt(0)).append(" ");
             }
