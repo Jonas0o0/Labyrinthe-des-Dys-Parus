@@ -7,7 +7,7 @@ import java.util.HashMap;
 
 public class Stage {
     private static int count;
-    private final Maze[] challenge;
+    private final Maze[3] challenge;
     private final int numStage;
 
     public Stage(){
