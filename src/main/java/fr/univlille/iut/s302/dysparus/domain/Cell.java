@@ -12,6 +12,15 @@ public enum Cell {
 
     public int getID(){return this.ID;}
 
+    public static Cell fromId(int id) {
+        for (Cell c : values()) {
+            if (c.getID() == id) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException("Aucune cellule avec l'id " + id+" :/ ");
+    }
+
     private boolean marked = false;
 
     public boolean getMarked() {
