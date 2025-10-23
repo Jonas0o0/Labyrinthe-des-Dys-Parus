@@ -30,7 +30,7 @@ public class Game {
         this.mazeLibre = null;
         this.stage = null;
         this.player = null;
-        this.observers = null;
+        this.observers = new ArrayList<>();
     }
 
     public void setPlayer(Player player){

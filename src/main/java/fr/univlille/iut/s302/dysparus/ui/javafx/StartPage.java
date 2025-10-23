@@ -11,8 +11,8 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.scene.control.TextField;
 
-import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
