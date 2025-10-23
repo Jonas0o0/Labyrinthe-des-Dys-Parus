@@ -1,11 +1,10 @@
 package fr.univlille.iut.s302.dysparus.domain;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.Writer;
+import java.io.*;
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -43,16 +42,16 @@ public class Game {
         position.put("y", player.getY());
         playerMap.put("position", position);
 
-        Map<String,String> stageMap=new LinkedHashMap<>();
+        Map<String,ArrayList<String>> stageMap=new LinkedHashMap<>();
         for (Stage stage : stage) {
-            stageMap.put("stage" + stage.getNumStage(), stage.save());
+            stageMap.put(""+stage.getNumStage(),stage.save());
         }
         playerMap.put("stage", stageMap);
         playerMap.put("currentMaze", player.getCurrentMaze());
         Map<String, Object> allsave = new LinkedHashMap<>();
         if (saveFile.exists()) { // sauvegarde tous le fichier éviter de perdre donnée
             try (Reader reader = new FileReader(saveFile)) {
-                Type type = new TypeToken<Map<String, Object>>(){}.getType() //TypeToken c'est pour garder les type meme si on save dans le json avec gson
+                Type type = new TypeToken<Map<String, Object>>(){}.getType();//TypeToken c'est pour garder les type meme si on save dans le json avec gson
                 allsave = gson.fromJson(reader, type);
             } catch (IOException e) {
                 System.out.println(e);
@@ -66,7 +65,7 @@ public class Game {
         }
     }
 
-    load(){
+    void load(String nickname){
 
     }
 }
