@@ -23,6 +23,6 @@ public class Player {
     public void setY(int y) {this.y = y;}//generate by intelleJ
     public int getX() {return x;}//generate by intelleJ
     public void setX(int x) {this.x = x;}//generate by intelleJ
-    public void getCurentMaze() {return currentMaze;}//generate by intelleJ
+    public Maze getCurentMaze() {return currentMaze;}//generate by intelleJ
 
 }
