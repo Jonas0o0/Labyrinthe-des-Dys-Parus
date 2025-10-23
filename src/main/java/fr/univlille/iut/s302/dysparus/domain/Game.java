@@ -2,17 +2,37 @@ package fr.univlille.iut.s302.dysparus.domain;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
+import fr.univlille.iut.s302.dysparus.ui.javafx.View;
 
 import java.io.*;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Game {
+    private String gameID;
     private Maze mazeLibre;
     private ArrayList<Stage> stage;
     private Player player;
+    private final List<View> observers ;
+
+    public Game(String gameID, Maze mazeLibre, ArrayList<Stage> stage, Player player) {
+        this.gameID = gameID;
+        this.mazeLibre = mazeLibre;
+        this.stage = stage;
+        this.player = player;
+        this.observers = new ArrayList<>();
+    }
+    public void AdabonObserver(View view){
+        this.observers.add(view);
+    }
+    public void notifyAbobserver(){
+        for (View view : this.observers) {
+            view.update(this);
+        }
+    }
 
     public void move(Direction direction) { //
 
@@ -31,41 +51,60 @@ public class Game {
         }
     }
 
-    public void save() {
+    public void save()throws  IOException {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         File saveFile = new File("src/main/resources/Data/Save.json");
 
-        Map<String, Object> playerMap = new LinkedHashMap<>();
-        playerMap.put("playerId", player.getId());
+        //save la game actif
+        Map<String, Object> saveEntry = new LinkedHashMap<>();
+        saveEntry.put("gameID", this.gameID);
         Map<String, Integer> position = new LinkedHashMap<>();
         position.put("x", player.getX());
         position.put("y", player.getY());
-        playerMap.put("position", position);
-
-        Map<String,ArrayList<String>> stageMap=new LinkedHashMap<>();
-        for (Stage stage : stage) {
-            stageMap.put(""+stage.getNumStage(),stage.save());
+        saveEntry.put("position", position);
+        Map<String, ArrayList<String>> stageMap = new LinkedHashMap<>();
+        for (Stage st : stage) {
+            stageMap.put(String.valueOf(st.getNumStage()), st.save());
         }
-        playerMap.put("stage", stageMap);
-        playerMap.put("currentMaze", player.getCurrentMaze());
-        Map<String, Object> allsave = new LinkedHashMap<>();
-        if (saveFile.exists()) { // sauvegarde tous le fichier éviter de perdre donnée
-            try (Reader reader = new FileReader(saveFile)) {
-                Type type = new TypeToken<Map<String, Object>>(){}.getType();//TypeToken c'est pour garder les type meme si on save dans le json avec gson
-                allsave = gson.fromJson(reader, type);
-            } catch (IOException e) {
-                System.out.println(e);
+        saveEntry.put("stage", stageMap);
+        saveEntry.put("currentMaze", player.getCurrentMaze().save());
+        Map<String, List<Map<String, Object>>> allSave = new LinkedHashMap<>();
+        try (Reader reader = new FileReader(saveFile)) {
+            Type type = new TypeToken<Map<String, List<Map<String, Object>>>>() {}.getType(); //TypeToken c'est pour garder les type meme si on save dans le json avec gson
+            Map<String, List<Map<String, Object>>> read = gson.fromJson(reader, type);
+            if (read != null) allSave = read;
+        } catch (IOException e) {
+            System.err.println(e.getMessage());
+        }
+        String name = player.getNickname();
+        List<Map<String, Object>> nameSave = allSave.getOrDefault(name, new ArrayList<>()); // on prend ses saves ou on créer un nouveau endroit ou save si il a pas
+        boolean replaced = false;
+        for (int i = 0; i < nameSave.size(); i++) {
+            Object tmp = nameSave.get(i).get("gameID");
+            if (tmp.toString().equals(this.gameID)) {
+                nameSave.set(i, saveEntry);
+                replaced = true;
+                break;
             }
         }
-        allsave.put(player.getNickname(), playerMap);
+        if (!replaced) {
+            nameSave.add(saveEntry);
+        }
+        allSave.put(name, nameSave);
         try (Writer writer = new FileWriter(saveFile)) {
-            gson.toJson(allsave, writer);
+            gson.toJson(allSave, writer);
         } catch (IOException e) {
-            System.out.println(e);
+            System.err.println(e.getMessage());
         }
     }
-
-    void load(String nickname){
-
+    void load(String nickname,int gameID){
+        Gson gson = new GsonBuilder().create();
+        File saveFile = new File("src/main/resources/Data/Save.json");
+        try (Reader reader = new FileReader(saveFile)) {
+            Type type = new TypeToken<Map<String, List<Map<String, Object>>>>() {}.getType(); //TypeToken c'est pour garder les type meme si on save dans le json avec gson
+            Map<String, List<Map<String, Object>>> read = gson.fromJson(reader, type);
+        } catch (IOException e) {
+            System.err.println(e.getMessage());
+        }
     }
 }
