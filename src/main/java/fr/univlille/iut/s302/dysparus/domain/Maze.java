@@ -174,4 +174,8 @@ public class Maze {
     public int getWidth() {
         return grid[0].length;
     }
+
+    public Cell getCell(int row, int col) {
+        return grid[row][col];
+    }
 }

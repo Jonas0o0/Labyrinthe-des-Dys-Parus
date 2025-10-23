@@ -1,5 +1,6 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
+import com.google.errorprone.annotations.FormatMethod;
 import fr.univlille.iut.s302.dysparus.domain.Cell;
 import fr.univlille.iut.s302.dysparus.domain.Game;
 import javafx.application.Platform;
@@ -20,7 +21,7 @@ public class LocalVuePane implements View {
     @FXML
     private GridPane local;
 
-    @Override
+    @Override @FXML
     public void update(Game game) {
         this.game = game;
         map.getChildren().clear();
@@ -58,9 +59,10 @@ public class LocalVuePane implements View {
         }
     }
 
+    @Override @FXML
     public void setGame(Game game){
         this.game = game;
-        game.addAbo(this);
+        game.addAboObserver(this);
         update(game);
     }
 
