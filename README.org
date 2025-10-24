@@ -25,7 +25,19 @@ modèle et un paquet ui avec notre javafx, dans lequel il y a un paquet
 javafx contenant nos controlleurs/vues.
 
 Tout ceci a été organisé sous les conseils de notre cher M. Clavier,
-car, d'après lui, en java, un MVC est organisé de la sorte.
+car, d'après lui, en java, un MVC est organisé de la sorte. Son
+précieux conseil nous a permis un paquetage propre et efficace
+
+** Comment changer la vue
+
+Pour changer la vue, il faut éditer le fichier [[./pom.xml]], vous verrez
+en bas du fichier une ligne comportant
+
+#+begin_src xml
+  <commandlineArgs>src/main/resources/fxml [vue]</commandlineArgs>
+#+end_src
+
+Il vous faudra alors changer l'argument vue pour vue[1,2,3]
 
 ** Répartiton du travail
 
