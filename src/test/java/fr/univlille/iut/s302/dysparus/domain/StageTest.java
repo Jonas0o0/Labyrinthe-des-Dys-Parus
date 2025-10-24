@@ -2,10 +2,8 @@ package fr.univlille.iut.s302.dysparus.domain;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.lang.reflect.Array;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -36,41 +34,67 @@ class StageTest {
         assertFalse(stage.canGoNext(),
                 "canGoNext() doit retourner false si aucun des labyrinthes n’est terminé");
     }
-
     @Test
-    void save_shouldReturnThreeSerializedMazes() {
+    void save_shouldReturnSavedStringsForFinishedMazesAndZeroForOthers() {
         Maze easy = new Maze(3, Difficulty.Easy);
         Maze normal = new Maze(3, Difficulty.Normal);
         Maze hard = new Maze(3, Difficulty.Hard);
 
-        Stage stage = new Stage(new Maze[]{easy, normal, hard}, 3);
-        ArrayList<String> saveList = stage.save();
+        // Marquer easy et hard comme terminés, normal non terminé
+        easy.setFinish(true);
+        // normal reste non terminé
+        hard.setFinish(true);
 
-        assertEquals(3, saveList.size(),
-                "La sauvegarde d’un stage doit contenir trois chaînes, une par labyrinthe");
-        assertTrue(saveList.getFirst().matches("\\d+:\\d+:\\d+:.*"),
-                "Chaque sauvegarde doit respecter le format attendu");
+        Stage stage = new Stage(new Maze[]{easy, normal, hard}, 1);
+
+        ArrayList<String> saved = stage.save();
+
+        assertEquals(3, saved.size(), "La sauvegarde doit contenir trois entrées");
+        assertEquals(easy.save(), saved.get(0), "La première entrée doit être la sauvegarde du labyrinthe easy");
+        assertEquals("0", saved.get(1), "La deuxième entrée doit être \"0\" pour un labyrinthe non terminé");
+        assertEquals(hard.save(), saved.get(2), "La troisième entrée doit être la sauvegarde du labyrinthe hard");
     }
 
     @Test
-    void load_shouldRecreateStagesFromSavedData() {
-        Maze easy = new Maze(3, Difficulty.Easy);
-        Maze normal = new Maze(3, Difficulty.Normal);
-        Maze hard = new Maze(3, Difficulty.Hard);
+    public void testLoadStageFromMap() {
+        // --- 1️⃣ Création d'une Map de sauvegarde simulée ---
+        Map<String, List<String>> stageSave = new HashMap<>();
 
-        Stage original = new Stage(new Maze[]{easy, normal, hard}, 5);
-        Map<String, List<String>> fakeData = new HashMap<>();
-        fakeData.put(String.valueOf(original.getNumStage()), original.save());
+        // Chaque stage a une clé (le numéro de stage)
+        // et une liste de 3 chaînes représentant les Maze sauvegardés
+        List<String> mazeSaves = new ArrayList<>();
+        // Chaque string doit suivre le format : difficulty:height:width:gridData
+        // Exemple : difficulté 1 (Easy), 2x2, cellules toutes vides ("0" = Empty)
+        mazeSaves.add("1:2:2:0000");
+        mazeSaves.add("2:2:2:0000");
+        mazeSaves.add("3:2:2:0000");
 
-        ArrayList<Stage> loadedStages = Stage.load(fakeData);
+        stageSave.put("1", mazeSaves);
 
-        assertEquals(1, loadedStages.size(),
-                "load() doit recréer exactement un stage à partir des données");
-        Stage loaded = loadedStages.getFirst();
-        assertEquals(original.getNumStage(), loaded.getNumStage(),
-                "Le numéro du stage chargé doit correspondre à celui du stage sauvegardé");
-        assertEquals(3, loaded.getChallenge().length,
-                "Le stage chargé doit contenir trois labyrinthes");
+        // --- 2️⃣ Appel de la méthode à tester ---
+        ArrayList<Stage> stages = Stage.load(stageSave);
+
+        // --- 3️⃣ Vérifications ---
+        assertNotNull(stages, "La liste des stages ne doit pas être nulle");
+        assertEquals(1, stages.size(), "Il doit y avoir un seul stage chargé");
+
+        Stage stage = stages.get(0);
+        assertNotNull(stage, "Le stage chargé ne doit pas être nul");
+
+        // Vérifie que le stage contient bien 3 Maze
+        Maze[] mazes = stage.getChallenge(); // ⚠️ méthode supposée exister
+        assertNotNull(mazes, "Les mazes du stage ne doivent pas être nuls");
+        assertEquals(3, mazes.length, "Le stage doit contenir 3 Maze");
+
+        // Vérifie que chaque Maze a bien les bonnes dimensions
+        for (Maze m : mazes) {
+            assertNotNull(m, "Chaque Maze doit être correctement chargé");
+            assertEquals(2, m.getHeight());
+            assertEquals(2, m.getWidth());
+        }
+
+        // Vérifie que le numéro du stage est bien celui de la clé "1"
+        assertEquals(1, stage.getNumStage());
     }
 
     @Test

@@ -18,15 +18,15 @@ class MazeTest {
         maze.generateMaze(5);
 
         assertNotNull(maze.grid, "La grille ne doit pas être nulle");
-        assertEquals(Cell.Start, maze.getCell(0, 0), "La cellule de départ doit être Start");
-        assertEquals(Cell.End, maze.getCell(maze.getHeight() - 1, maze.getWidth() - 1), "La cellule d'arrivée doit être End");
+        assertEquals(Cell.Start, maze.getCell(1, 1), "La cellule de départ doit être Start");
+        assertEquals(Cell.End, maze.getCell(maze.getHeight() - 2, maze.getWidth() - 2), "La cellule d'arrivée doit être End");
     }
 
     @Test
     void generateMaze_withWidthHeightAndDifficulty() {
         maze.generateMaze(5, 4, 0.3);
-        assertEquals(5, maze.getHeight());
-        assertEquals(4, maze.getWidth());
+        assertEquals(5, maze.getWidth());
+        assertEquals(4, maze.getHeight());
         assertTrue(maze.isFinish() || !maze.isFinish(), "La génération ne doit pas planter");
     }
 

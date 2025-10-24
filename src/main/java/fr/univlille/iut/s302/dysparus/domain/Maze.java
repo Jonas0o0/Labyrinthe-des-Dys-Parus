@@ -144,7 +144,7 @@ public class Maze {
         finalSave.append(difficultyValue).append(":").append(largeur).append(":").append(longueur).append(":");
         for(int i = 0; i<largeur; i++){
             for(int j = 0; j<longueur; j++){
-                finalSave.append(grid[i][j]);
+                finalSave.append(grid[i][j].getID());
             }
         }
         return finalSave.toString();
@@ -180,7 +180,7 @@ public class Maze {
             difficulty = null;
         }
         for(int i = 0; i< Integer.parseInt(parts[1]);i++){
-            for(int t=0;i<Integer.parseInt(parts[2]);t++){
+            for(int t=0;t<Integer.parseInt(parts[2]);t++){
                 char currentcell= parts[3].charAt(0);
                 parts[3].substring(1);
                 grid[i][t]=Cell.fromId(Integer.parseInt(String.valueOf(currentcell)));
