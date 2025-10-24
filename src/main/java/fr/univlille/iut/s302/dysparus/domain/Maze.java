@@ -44,7 +44,9 @@ public class Maze {
     public void generateMaze(int a, int b){
         generateMaze(a, b, difficulty.getDif());
     }
-
+    public Difficulty getDifficulty(){
+        return this.difficulty ;
+    }
     public void generateMaze(int width, int height, double wallPercentage) {
         Random rand = new Random();
         if (width < 3) width = 3-1;
@@ -243,31 +245,33 @@ public class Maze {
         return true;
     }
 
-    public static Maze load(String maze){
+    public static Maze load(String maze) {
         String[] parts = maze.split(":");
-        Cell[][] grid =new Cell[Integer.parseInt(parts[1])][Integer.parseInt(parts[2])];
+        int height = Integer.parseInt(parts[1]);
+        int width = Integer.parseInt(parts[2]);
+        String data = parts[3];
+
         Difficulty difficulty;
-        if(parts[0].equals("1")){
-            difficulty = Difficulty.Easy;
-        } else if(parts[0].equals("2")){
-            difficulty = Difficulty.Normal;
-        } else if(parts[0].equals("3")){
-            difficulty = Difficulty.Hard;
+        switch (parts[0]) {
+            case "1" -> difficulty = Difficulty.Easy;
+            case "2" -> difficulty = Difficulty.Normal;
+            case "3" -> difficulty = Difficulty.Hard;
+            default -> difficulty = null;
         }
-        else{
-            difficulty = null;
-        }
-        for(int i = 0; i< Integer.parseInt(parts[1]);i++){
-            for(int t=0;t<Integer.parseInt(parts[2]);t++){
-                char currentcell= parts[3].charAt(0);
-                parts[3].substring(1);
-                grid[i][t]=Cell.fromId(Integer.parseInt(String.valueOf(currentcell)));
+
+        Cell[][] grid = new Cell[height][width];
+        int index = 0;
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                int cellId = Character.getNumericValue(data.charAt(index++));
+                grid[i][j] = Cell.fromId(cellId);
             }
         }
 
-        Maze result = new Maze(grid,difficulty);
-        return result;
+        return new Maze(grid, difficulty);
     }
+
+
 
     public int getHeight() {
         return grid.length;
