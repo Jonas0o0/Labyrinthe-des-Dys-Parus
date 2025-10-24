@@ -18,6 +18,21 @@ murs* présents sur la carte. Une fois l'un des trois labyrinthes
 terminés, vous pourrez passer à l'étape suivante, chaque étape plus
 grande que la précédente.
 
+** Organisation paquetage
+
+Notre dépôt est organisé grâce à un paquet domain qui contient notre
+modèle et un paquet ui avec notre javafx, dans lequel il y a un paquet
+javafx contenant nos controlleurs/vues.
+
+Tout ceci a été organisé sous les conseils de notre cher M. Clavier,
+car, d'après lui, en java, un MVC est organisé de la sorte.
+
+** Répartiton du travail
+
+Nous avons fait des milestones sur le dépôt gitlab pour montrer
+comment le travail a été réparti dans les grandes lignes.
+
+
 ** Crédits
 
 Un grand merci au corps enseignant :
