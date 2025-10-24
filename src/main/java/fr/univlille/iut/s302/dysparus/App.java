@@ -43,7 +43,9 @@ public class App extends Application {
     @Override
     public void stop() {
         try {
-            this.game.save();
+            if (game != null && game.getPlayer() != null) {
+                this.game.save();
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
