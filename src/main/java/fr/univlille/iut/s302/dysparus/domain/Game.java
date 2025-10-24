@@ -52,11 +52,12 @@ public class Game {
     public void removeAboObserver(View view){
         this.observers.remove(view);
     }
-    public void notifyAbobserver(){
-        for (View view : this.observers) {
-            view.update(this);
+    public void notifyAbobserver() {
+        for (View v : new ArrayList<>(observers)) {
+            v.update(this);
         }
     }
+
 
     // Game.java
     public void startFreePlay(int width, int height, Double wall){

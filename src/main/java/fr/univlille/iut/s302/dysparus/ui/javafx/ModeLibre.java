@@ -84,7 +84,7 @@ public class ModeLibre implements View{
         this.game.startFreePlay(Integer.parseInt(this.width.getText()), Integer.parseInt(this.height.getText()), Double.parseDouble(this.wall.getText()));
 
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-
+        this.game.removeAboObserver(this);
         FXMLLoader loader = new FXMLLoader();
         String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "GamePane.fxml";
         File fxmlFile = new File(path);

@@ -98,6 +98,7 @@ public class ModeProgression implements View{
     }
 
     void lunchGame(Stage stage) {
+        this.game.removeAboObserver(this);
         FXMLLoader loader = new FXMLLoader();
         String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "GamePane.fxml";
         File fxmlFile = new File(path);

@@ -42,7 +42,7 @@ public class StartPage implements View{
         String pseudo = this.pseudo.getText();
         if (pseudo.matches(pseudoValide)){
             this.game.setPlayer(new Player(pseudo));
-
+            this.game.removeAboObserver(this);
             Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
 
             FXMLLoader loader = new FXMLLoader();
@@ -75,7 +75,7 @@ public class StartPage implements View{
     @FXML
     public void startFreePlay(ActionEvent actionEvent) {
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-
+        this.game.removeAboObserver(this);
         FXMLLoader loader = new FXMLLoader();
         String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "ModeLibre.fxml";
         File fxmlFile = new File(path);

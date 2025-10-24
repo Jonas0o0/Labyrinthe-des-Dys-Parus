@@ -86,14 +86,14 @@
       "gameID": "1",
       "counter": 1,
       "position": {
-        "x": 1,
-        "y": 1
+        "x": 2,
+        "y": 2
       },
       "stage": {
         "1": [
           "1:4:4:WallWallWallWallWallStartEmptyWallWallWallEndWallWallWallWallWall",
-          "2:4:4:WallWallWallWallWallStartEmptyWallWallWallEndWallWallWallWallWall",
-          "3:4:4:WallWallWallWallWallStartEmptyWallWallWallEndWallWallWallWallWall"
+          "2:4:4:WallWallWallWallWallStartWallWallWallEmptyEndWallWallWallWallWall",
+          "3:4:4:WallWallWallWallWallStartWallWallWallEmptyEndWallWallWallWallWall"
         ]
       },
       "currentMaze": "1:4:4:WallWallWallWallWallStartEmptyWallWallWallEndWallWallWallWallWall"

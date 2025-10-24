@@ -31,9 +31,7 @@ public class LocalVuePane implements View {
         Cell[][] mazeGrid = game.getPlayer().getCurrentMaze().getGrid();
         int[] start = game.getPlayer().getCurrentMaze().getStart();
         int[] end = game.getPlayer().getCurrentMaze().getEnd();
-
         int size = 15;
-
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
                 StackPane cell = new StackPane();
@@ -42,7 +40,7 @@ public class LocalVuePane implements View {
                     Rectangle rec = new Rectangle(size, size, Color.RED);
                     cell.getChildren().add(rec);
                 } else {
-                    Rectangle rect = new Rectangle(size, size, Color.GREEN);
+                    Rectangle rect = new Rectangle(size, size);
                     rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
                     rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
@@ -50,7 +48,6 @@ public class LocalVuePane implements View {
                 map.add(cell, row, col);
             }
         }
-
         local.getChildren().clear();
         int playerX = game.getPlayer().getX();
         int playerY = game.getPlayer().getY();
@@ -59,9 +56,9 @@ public class LocalVuePane implements View {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[playerX+row][playerY+col];
                 if (0 == col && 0 == row) {
-                    Rectangle rec = new Rectangle(size, size, Color.MAGENTA);
-                    rec.setFill(Color.GREEN);
-                    cell.getChildren().add(rec);
+                    Rectangle rec = new Rectangle(size, size, Color.WHITE);
+                    Circle cir = new Circle((double) size /2, Color.MAGENTA);
+                    cell.getChildren().addAll(rec,cir);
                 } else if (start != null && row == start[1] && col == start[0]) {
                     Rectangle rec = new Rectangle(size, size, Color.BLUE);
                     cell.getChildren().add(rec);
@@ -69,7 +66,7 @@ public class LocalVuePane implements View {
                     Rectangle rec = new Rectangle(size, size, Color.RED);
                     cell.getChildren().add(rec);
                 } else {
-                    Rectangle rect = new Rectangle(size, size, Color.GREY);
+                    Rectangle rect = new Rectangle(size, size);
                     rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
                     rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
