@@ -1,6 +1,8 @@
 package fr.univlille.iut.s302.dysparus.domain;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 import fr.univlille.iut.s302.dysparus.ui.javafx.View;
 
@@ -172,21 +174,22 @@ public class Game {
         }
         if (loadingSave == null) return null;
         Number n = (Number) loadingSave.get("counter");
-        int counter = n.intValue();
-        Stage.count=counter;
+        Stage.count= n.intValue();
         String idString=(String )loadingSave.get("gameID");
         int id= Integer.parseInt(idString);
-        Map<String, Object> pos = (Map<String, Object>) loadingSave.get("position");
-        int pox = ((Double) pos.get("x")).intValue();
-        int poy = ((Double) pos.get("y")).intValue();
+        JsonObject pos = gson.toJsonTree(loadingSave.get("position")).getAsJsonObject();
+        int pox = pos.get("x").getAsInt();
+        int poy = pos.get("y").getAsInt();
         Player p=new Player(nickname);
         p.setX(pox);
         p.setY(poy);
-        Maze maze = Maze.load(((Map<String, Object>) loadingSave.get("currentMaze")).toString());
+        JsonElement currentMazeEl = gson.toJsonTree(loadingSave.get("currentMaze"));
+        Maze maze = Maze.load(gson.toJson(currentMazeEl));
         p.setCurrentMaze(maze);
-        List<Stage> stages= Stage.load((Map<String,List<String>>)loadingSave.get("stage"));
-        Game result= new Game(gameID, (ArrayList<Stage>) stages,p);
-        return result;
+        Type stageType = new TypeToken<Map<String, List<String>>>(){}.getType();
+        Map<String, List<String>> stageMap = gson.fromJson(gson.toJsonTree(loadingSave.get("stage")), stageType);
+        ArrayList<Stage> stages = Stage.load(stageMap);
+        return new Game(gameID, stages,p);
     }
 
     public int load(String nickname){
