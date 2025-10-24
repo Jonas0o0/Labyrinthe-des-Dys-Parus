@@ -5,6 +5,10 @@
 Pour lancer le jeu, il faut avoir installé le paquet [[https://maven.apache.org/][maven]], suite à
 quoi vous devez exécuter le simple script [[./dysparus.sh]].
 
+#+begin_src shell
+sh dysparusu.sh
+#+end_src
+
 ** Le but du jeu
 
 Au commencement, vous serez jeté tête la première dans une *étape*,
