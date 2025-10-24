@@ -59,7 +59,7 @@ public class Game {
     }
 
 
-    // Game.java
+
     public void startFreePlay(int width, int height, Double wall){
         this.player=new Player("");
         if (this.player == null) {
@@ -110,7 +110,7 @@ public class Game {
                     player.setX(orientation[0]);
                     player.setY(orientation[1]);
                     player.setScore(player.getScore() + 1);
-                    System.out.println(end); // == null ???
+                    System.out.println(end);
                     if (player.getX() == end[0] && player.getY() == end[1]) {
                         current.setMazecomplet(true);
                         player.setScore(player.getScore() + (int)current.difficulty.getDif() - 20);
@@ -134,7 +134,6 @@ public class Game {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         File saveFile = new File("src/main/resources/Data/Save.json");
 
-        //save œ
         Map<String, Object> saveEntry = new LinkedHashMap<>();
         saveEntry.put("gameID", this.gameID);
         Map<String, Integer> position = new LinkedHashMap<>();
@@ -223,6 +222,7 @@ public class Game {
         Type stageType = new TypeToken<Map<String, List<String>>>(){}.getType();
         Map<String, List<String>> stageMap = gson.fromJson(gson.toJsonTree(loadingSave.get("stage")), stageType);
         ArrayList<Stage> stages = Stage.load(stageMap);
+
         return new Game(gameID, stages,p);
     }
 

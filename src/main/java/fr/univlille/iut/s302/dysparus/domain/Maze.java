@@ -10,11 +10,15 @@ public class Maze {
     private int[] start;
     private int[] end;
 
-    public Maze(Cell[][] grid, Difficulty difficult, int[] start, int[] end) {
+    public Maze(Cell[][] grid, Difficulty difficulty, int [] start, int[] end, boolean complet) {
         this.grid = grid;
         this.difficulty = difficulty;
         this.start = start;
         this.end = end;
+        this.finish = complet;
+    }
+    public Maze(Cell[][] grid, Difficulty difficult, int[] start, int[] end) {
+        this(grid,difficult,start,end,false);
     }
 
     public Maze(int a, Difficulty difficulty){
@@ -225,10 +229,56 @@ public class Maze {
 
         return true;
     }
+    public static Maze load(String maze){
+        String[] parts = maze.split(":");
+        int height = Integer.parseInt(parts[1]);
+        int width = Integer.parseInt(parts[2]);
+        String data = parts[3];
+        int[] start = null;
+        int[] end = null;
 
-    public static Maze load(String maze) {
+        Difficulty difficulty;
+        switch (parts[0]) {
+            case "1" -> difficulty = Difficulty.Easy;
+            case "2" -> difficulty = Difficulty.Normal;
+            case "3" -> difficulty = Difficulty.Hard;
+            default -> difficulty = null;
+        }
+
+        Cell[][] grid = new Cell[height][width];
+        int index = 0;
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                int cellId = Character.getNumericValue(data.charAt(index++));
+                grid[i][j] = Cell.fromId(cellId);
+                if (grid[i][j] == Cell.Start) {
+                    start = new int[]{i, j};
+                } else if (grid[i][j] == Cell.End) {
+                    end = new int[]{i, j};
+                }
+            }
+        }
+        return new Maze(grid, difficulty,start,end);
+
+    }
+
+
+
+    public static Maze load(String maze,int difficultyLevel,int numStage) {
         System.out.println("Maze reçu = " + maze);
-        if(maze != "0"){
+        if(maze.equals("0")){
+            int size = numStage * 2 + 10;
+            Difficulty difficulty;
+            switch (difficultyLevel) {
+                case 1 -> difficulty = Difficulty.Easy;
+                case 2 -> difficulty = Difficulty.Normal;
+                case 3 -> difficulty = Difficulty.Hard;
+                default -> difficulty = Difficulty.Normal;
+            }
+            return new Maze(size, size, difficulty);
+
+            }
+
         String[] parts = maze.split(":");
         int height = Integer.parseInt(parts[1]);
         int width = Integer.parseInt(parts[2]);
@@ -257,10 +307,8 @@ public class Maze {
                 }
             }
             }
-            return new Maze(grid, difficulty,start,end);
-        }
-
-        return new Maze(grid, difficulty,start,end);
+            boolean complet= Boolean.parseBoolean(parts[4]);
+            return new Maze(grid, difficulty,start,end,complet);
     }
 
 

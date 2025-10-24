@@ -1,9 +1,6 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
-import java.lang.reflect.Array;
-import java.rmi.MarshalException;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -19,7 +16,11 @@ public class Stage {
         Maze easy = new Maze(size, Difficulty.Easy);
         Maze normal = new Maze(size, Difficulty.Normal);
         Maze hard = new Maze(size, Difficulty.Hard);
-        this.challenge = new Maze[]{easy,normal,hard};
+        easy.generateMaze(size, size, Difficulty.Easy.getDif());
+        normal.generateMaze(size, size, Difficulty.Normal.getDif());
+        hard.generateMaze(size, size, Difficulty.Hard.getDif());
+
+        this.challenge = new Maze[]{easy, normal, hard};
     }
 
     public Stage(Maze[] challenge,  int numStage){
@@ -36,18 +37,17 @@ public class Stage {
     public boolean canGoNext() {
         if (challenge == null) return false;
         for (Maze maze : challenge) {
-            if (maze != null && maze.isFinish()) {
+            if (maze != null && maze.isCompleted()) {
                 return true;
             }
         }
         return false;
     }
 
-
-    public ArrayList<String> save(){
-        ArrayList<String> stageSave = new ArrayList<String>();
+    public ArrayList<String> save() {
+        ArrayList<String> stageSave = new ArrayList<>();
         for (Maze maze : challenge) {
-            if(maze.isFinish()){
+            if (maze.isCompleted()) {
                 stageSave.add(maze.save());
             }else{
                 stageSave.add("0");
@@ -57,16 +57,28 @@ public class Stage {
         return stageSave;
     }
 
-    public static ArrayList<Stage> load(Map<String, List<String>> stageSave){
-        ArrayList<Stage> stageList = new ArrayList<Stage>();
+    public static ArrayList<Stage> load(Map<String, List<String>> stageSave) {
+        ArrayList<Stage> stageList = new ArrayList<>();
 
         stageSave.forEach((key, value) -> {
+            int numStage = Integer.parseInt(key);
             Maze[] mazes = new Maze[3];
-            for(int i = 0;i<3;i++){
-                mazes[i] = Maze.load(value.get(i));
+            for (int i = 0; i < 3; i++) {
+                String data = value.get(i);
+                Difficulty diff = Difficulty.values()[i];
+
+                if ("0".equals(data)) {
+                    int size = numStage * 2 + 10;
+                    mazes[i] = new Maze(size, diff);
+                    mazes[i].generateMaze(size, size, diff.getDif());
+                } else {
+                    mazes[i] = Maze.load(data, numStage, i);
+                }
             }
-            stageList.add(new Stage(mazes,Integer.parseInt(key)));
+
+            stageList.add(new Stage(mazes, numStage));
         });
+
         return stageList;
     }
 }
