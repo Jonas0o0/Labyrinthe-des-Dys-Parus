@@ -36,7 +36,7 @@ public class OmniVuePane implements View {
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
                 StackPane cell = new StackPane();
-                Cell cellType = mazeGrid[col][row];
+                Cell cellType = mazeGrid[row][col];
                 if (start != null && row == start[1] && col == start[0]) {
                     Rectangle rec = new Rectangle(size, size, Color.BLUE);
                     cell.getChildren().add(rec);
@@ -49,7 +49,7 @@ public class OmniVuePane implements View {
                     rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
                 }
-                if (pX == col && pY == row) {
+                if (pX == row && pY == col) {
                     Circle cir = new Circle((double) size /2, Color.MAGENTA);
                     cell.getChildren().add(cir);
                 }
