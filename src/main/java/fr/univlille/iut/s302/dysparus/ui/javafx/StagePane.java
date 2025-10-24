@@ -73,6 +73,7 @@ public class StagePane implements View {
             }
         }
     }
+
     @FXML
     private void handleDifficultyClick (MouseEvent event){
         StackPane source = (StackPane) event.getSource();

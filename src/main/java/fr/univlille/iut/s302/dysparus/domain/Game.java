@@ -76,6 +76,7 @@ public class Game {
         this.player.setCurrentMaze(newCurrent);
         this.player.setX(newCurrent.getStart()[0]);
         this.player.setY(newCurrent.getStart()[1]);
+        this.notifyAbobserver();
     }
     public Maze getCurrentMaze(){
             return this.player.getCurrentMaze();
