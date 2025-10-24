@@ -8,8 +8,8 @@ public class Player {
 
     public Player(String nickname) {
         this.nickname = nickname;
-        this.x = 0;
-        this.y = 0;
+        this.x = 1;
+        this.y = 1;
     }
 
     public void setCurrentMaze(Maze newCurrentMazer){this.currentMaze=newCurrentMazer;}

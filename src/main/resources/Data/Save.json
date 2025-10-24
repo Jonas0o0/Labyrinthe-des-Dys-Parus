@@ -86,17 +86,17 @@
       "gameID": "1",
       "counter": 1,
       "position": {
-        "x": 2,
-        "y": 0
+        "x": 1,
+        "y": 1
       },
       "stage": {
         "1": [
-          "1:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull",
-          "2:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull",
-          "3:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull"
+          "1:4:4:WallWallWallWallWallStartEmptyWallWallWallEndWallWallWallWallWall",
+          "2:4:4:WallWallWallWallWallStartEmptyWallWallWallEndWallWallWallWallWall",
+          "3:4:4:WallWallWallWallWallStartEmptyWallWallWallEndWallWallWallWallWall"
         ]
       },
-      "currentMaze": "1:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull"
+      "currentMaze": "1:4:4:WallWallWallWallWallStartEmptyWallWallWallEndWallWallWallWallWall"
     }
   ],
   "ddd": [

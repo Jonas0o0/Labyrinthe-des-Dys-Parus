@@ -38,10 +38,7 @@ public class LocalVuePane implements View {
             for (int col = 0; col < width; col++) {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[row][col];
-                if (start != null && row == start[1] && col == start[0]) {
-                    Rectangle rec = new Rectangle(size, size, Color.BLUE);
-                    cell.getChildren().add(rec);
-                } else if (end != null && row == end[1] && col == end[0]) {
+                if (end != null && row == end[1] && col == end[0]) {
                     Rectangle rec = new Rectangle(size, size, Color.RED);
                     cell.getChildren().add(rec);
                 } else {
@@ -50,20 +47,18 @@ public class LocalVuePane implements View {
                     rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
                 }
-                map.add(cell, col, row);
+                map.add(cell, row, col);
             }
         }
 
         local.getChildren().clear();
         int playerX = game.getPlayer().getX();
         int playerY = game.getPlayer().getY();
-        for (int row = playerY - 1; row <= playerY + 1; row++) {
-            if (row < 0 || row >= height) continue;
-            for (int col = playerX - 1; col <= playerX + 1; col++) {
-                if (col < 0 || col >= width) continue;
+        for (int row = -1 ; row <= 1; row++) {
+            for (int col = -1 ; col <= 1; col++) {
                 StackPane cell = new StackPane();
-                Cell cellType = mazeGrid[row][col];
-                if (playerX == col && playerY == row) {
+                Cell cellType = mazeGrid[playerX+row][playerY+col];
+                if (0 == col && 0 == row) {
                     Rectangle rec = new Rectangle(size, size, Color.MAGENTA);
                     rec.setFill(Color.GREEN);
                     cell.getChildren().add(rec);
@@ -79,7 +74,7 @@ public class LocalVuePane implements View {
                     rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
                 }
-                local.add(cell, col, row);
+                local.add(cell, row+1, col+1);
             }
         }
     }
