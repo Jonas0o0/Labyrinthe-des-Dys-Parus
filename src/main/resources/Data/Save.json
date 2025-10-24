@@ -84,10 +84,10 @@
   "Mano": [
     {
       "gameID": "1",
-      "counter": 1,
+      "counter": 1.0,
       "position": {
-        "x": 1,
-        "y": 1
+        "x": 1.0,
+        "y": 1.0
       },
       "stage": {
         "1": [
@@ -133,6 +133,24 @@
         ]
       },
       "currentMaze": "1:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull"
+    }
+  ],
+  "fusl": [
+    {
+      "gameID": "1",
+      "counter": 1,
+      "position": {
+        "x": 2,
+        "y": 2
+      },
+      "stage": {
+        "1": [
+          "1:4:4:WallWallWallWallWallStartWallWallWallEmptyEndWallWallWallWallWall",
+          "2:4:4:WallWallWallWallWallStartEmptyWallWallWallEndWallWallWallWallWall",
+          "3:4:4:WallWallWallWallWallStartWallWallWallEmptyEndWallWallWallWallWall"
+        ]
+      },
+      "currentMaze": "1:4:4:WallWallWallWallWallStartWallWallWallEmptyEndWallWallWallWallWall"
     }
   ]
 }
