@@ -17,7 +17,7 @@ public class StagePane implements View {
     private Label stage;
 
     @FXML
-    private StackPane esay, medium, hard;
+    private StackPane easy, medium, hard;
 
     private Game game;
     private int nStage;
@@ -37,7 +37,7 @@ public class StagePane implements View {
         String[] label = this.stage.getText().split(" ");
         this.stage.setText(label[0] + " " + this.nStage + " : ");
         Maze current = game.getCurrentMaze();
-        StackPane[] difficult = new StackPane[]{this.esay, this.medium, this.hard};
+        StackPane[] difficult = new StackPane[]{this.easy, this.medium, this.hard};
         for (int i = 0; i < difficult.length; i++) {
             if (difficult[i] == null) {
                 difficult[i] = new StackPane();
@@ -62,7 +62,7 @@ public class StagePane implements View {
 
                     if (maze.equals(current)) {
                         if (circle instanceof Circle circle1) {
-                            circle1.setFill(Color.BLUE);
+                            circle1.setFill(Color.GRAY);
                         }
                     } else {
                         if (circle instanceof Circle circle1) {
