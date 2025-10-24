@@ -50,53 +50,54 @@ public class Maze {
         return this.difficulty ;
     }
     public void generateMaze(int width, int height, double wallPercentage) {
-        Random alea = new Random();
-        int attempts = 0;
-        int maxAttempts = 5;
         do {
-            attempts++;
+            Random rand = new Random();
+            if (width < 3) width = 3 - 1;
+            if (height < 3) height = 3;
             grid = new Cell[height][width];
-            for (int i = 0; i < height; i++) {
-                for (int j = 0; j < width; j++) {
-                    grid[i][j] = Cell.Wall;
+            for (int r = 0; r < height; r++) {
+                for (int c = 0; c < width; c++) {
+                    grid[r][c] = Cell.Wall;
                 }
             }
-            int innerHeight = height - 2;
-            int innerWidth = width - 2;
-            int sx = 1, sy = 1;
-            int ex = height - 2, ey = width - 2;
-            grid[sx][sy] = Cell.Start;
-            this.start = new int[]{sx, sy};
-            this.end = new int[]{ex, ey};
-            int x = sx;
-            int y = sy;
-            while (x != ex || y != ey) {
-                if (x == ex) {
-                    y++;
-                } else if (y == ey) {
-                    x++;
+            int sr = 1, sc = 1;
+            boolean[][] visited = new boolean[height][width];
+            Deque<int[]> stack = new ArrayDeque<>();
+            grid[sr][sc] = Cell.Empty;
+            visited[sr][sc] = true;
+            stack.push(new int[]{sr, sc});
+            int[][] dirs = {{-2, 0}, {2, 0}, {0, -2}, {0, 2}};
+            while (!stack.isEmpty()) {
+                int[] cur = stack.peek();
+                int r = cur[0], c = cur[1];
+                List<int[]> neighbors = new ArrayList<>();
+                for (int[] d : dirs) {
+                    int nr = r + d[0], nc = c + d[1];
+                    if (nr >= 1 && nr <= height - 2 && nc >= 1 && nc <= width - 2 && !visited[nr][nc]) {
+                        neighbors.add(new int[]{nr, nc});
+                    }
+                }
+                if (!neighbors.isEmpty()) {
+                    int[] next = neighbors.get(rand.nextInt(neighbors.size()));
+                    int nr = next[0], nc = next[1];
+                    int wr = r + (nr - r) / 2;
+                    int wc = c + (nc - c) / 2;
+                    grid[wr][wc] = Cell.Empty;
+                    grid[nr][nc] = Cell.Empty;
+                    visited[nr][nc] = true;
+                    stack.push(new int[]{nr, nc});
                 } else {
-                    if (alea.nextBoolean()) x++;
-                    else y++;
-                }
-                grid[x][y] = Cell.Empty;
-            }
-            grid[ex][ey] = Cell.End;
-            for (int i = 1; i < height - 1; i++) {
-                for (int j = 1; j < width - 1; j++) {
-                    if (grid[i][j] == Cell.Start || grid[i][j] == Cell.End || grid[i][j] == Cell.Empty)
-                        continue;
-                    if (alea.nextDouble() < wallPercentage)
-                        grid[i][j] = Cell.Wall;
-                    else
-                        grid[i][j] = Cell.Empty;
+                    stack.pop();
                 }
             }
-            verifyMaze();
-        } while (!isFinish() && attempts < maxAttempts);
+            grid[1][1] = Cell.Start;
+            start = new int[]{1, 1};
+            grid[height - 3][width - 3] = Cell.End;
+            end = new int[]{height - 3, width - 3};
+        } while (!isPath(start, end));
     }
 
-    private boolean isPath(int[] startPos, int[] endPos) {
+        private boolean isPath(int[] startPos, int[] endPos) {
         int h = grid.length;
         int w = grid[0].length;
         boolean[][] visited = new boolean[h][w];
@@ -156,6 +157,8 @@ public class Maze {
                 finalSave.append(grid[i][j].getID());
             }
         }
+        finalSave.append(":");
+        finalSave.append(this.isCompleted());
         return finalSave.toString();
     }
 
@@ -224,6 +227,8 @@ public class Maze {
     }
 
     public static Maze load(String maze) {
+        System.out.println("Maze reçu = " + maze);
+        if(maze != "0"){
         String[] parts = maze.split(":");
         int height = Integer.parseInt(parts[1]);
         int width = Integer.parseInt(parts[2]);
@@ -251,6 +256,8 @@ public class Maze {
                     end = new int[]{i, j};
                 }
             }
+            }
+            return new Maze(grid, difficulty,start,end);
         }
 
         return new Maze(grid, difficulty,start,end);

@@ -89,7 +89,7 @@ public class Game {
         }
 
         public boolean isFinished(){
-            return this.getCurrentMaze().isFinish();
+            return this.getCurrentMaze().isCompleted();
         }
         public void finish(){
             this.getCurrentMaze().setFinish(true);
