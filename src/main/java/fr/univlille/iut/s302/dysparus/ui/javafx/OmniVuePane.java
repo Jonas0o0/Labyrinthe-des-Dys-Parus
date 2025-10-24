@@ -31,6 +31,8 @@ public class OmniVuePane implements View {
         int[] start = game.getPlayer().getCurrentMaze().getStart();
         int[] end = game.getPlayer().getCurrentMaze().getEnd();
         int size = 25;
+        int pX = this.game.getPlayer().getX();
+        int pY = this.game.getPlayer().getY();
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
                 StackPane cell = new StackPane();
@@ -47,7 +49,7 @@ public class OmniVuePane implements View {
                     rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
                 }
-                if (0 == col && 0 == row) {
+                if (pX == col && pY == row) {
                     Circle cir = new Circle((double) size /2, Color.MAGENTA);
                     cell.getChildren().add(cir);
                 }
@@ -59,7 +61,7 @@ public class OmniVuePane implements View {
     @Override @FXML
     public void setGame(Game game){
         this.game = game;
-        game.addAboObserver(this);*$
+        game.addAboObserver(this);
         update(game);
     }
 }
