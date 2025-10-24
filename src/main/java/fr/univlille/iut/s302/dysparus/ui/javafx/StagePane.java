@@ -4,10 +4,12 @@ import fr.univlille.iut.s302.dysparus.domain.Game;
 import fr.univlille.iut.s302.dysparus.domain.Maze;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Circle;
 
-import java.awt.*;
+
 import java.util.ArrayList;
 
 public class StagePane implements View{
@@ -43,9 +45,13 @@ public class StagePane implements View{
             Node circle = difficult[i].getChildren().get(0);
 
             if (maze.isFinish()) {
-                info.setText("✓");
+                if (info instanceof TextField textField) {
+                    textField.setText("✓");
+                }
             }else {
-                info.setText("+");
+                if (info instanceof TextField textField) {
+                    textField.setText("+");
+                }
             }
 
 
