@@ -84,6 +84,42 @@
   "Mano": [
     {
       "gameID": "1",
+      "counter": 1.0,
+      "position": {
+        "x": 0.0,
+        "y": 3.0
+      },
+      "stage": {
+        "1": [
+          "1:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull",
+          "2:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull",
+          "3:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull"
+        ]
+      },
+      "currentMaze": "1:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull"
+    }
+  ],
+  "ddd": [
+    {
+      "gameID": "1",
+      "counter": 1.0,
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "stage": {
+        "1": [
+          "1:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull",
+          "2:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull",
+          "3:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull"
+        ]
+      },
+      "currentMaze": "1:4:4:nullnullnullnullnullnullnullnullnullnullnullnullnullnullnullnull"
+    }
+  ],
+  "sdqs": [
+    {
+      "gameID": "1",
       "counter": 1,
       "position": {
         "x": 0,

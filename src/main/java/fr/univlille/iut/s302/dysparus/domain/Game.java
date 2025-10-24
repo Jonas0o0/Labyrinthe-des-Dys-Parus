@@ -58,7 +58,12 @@ public class Game {
         }
     }
 
+    // Game.java
     public void startFreePlay(int width, int height, Double wall){
+        this.player=new Player("");
+        if (this.player == null) {
+            throw new IllegalStateException("Game.player non initialisé : appelez game.setPlayer(...) avant startFreePlay()");
+        }
         this.mazeLibre = new Maze(width, height);
         this.mazeLibre.generateMaze(width, height, wall);
         this.player.setCurrentMaze(this.mazeLibre);
@@ -66,7 +71,12 @@ public class Game {
         this.player.setY(this.mazeLibre.getStart()[1]);
     }
 
-        public Maze getCurrentMaze(){
+    public void setCurrent(Maze newCurrent){
+        this.player.setCurrentMaze(newCurrent);
+        this.player.setX(newCurrent.getStart()[0]);
+        this.player.setY(newCurrent.getStart()[1]);
+    }
+    public Maze getCurrentMaze(){
             return this.player.getCurrentMaze();
         }
 
@@ -76,29 +86,29 @@ public class Game {
         public void finish(){
             this.getCurrentMaze().setFinish(true);
         }
-    public void move(Direction direction) { //
-
+    public void move(Direction direction) {
         int[] currentPlayerCell = new int[]{player.getX(), player.getY()};
-
         int[] orientation = new int[]{
                 currentPlayerCell[0] + direction.getDir()[0],
-                currentPlayerCell[1] - direction.getDir()[1]
+                currentPlayerCell[1] + direction.getDir()[1]
         };
 
-        Maze current = this.player.getCurrentMaze(); // recupere le maze courant du joueur
-        if((orientation[0] > 0) && orientation[0]<this.getCurrentMaze().getWidth() && orientation[1] > 0 && orientation[1]<this.getCurrentMaze().getHeight()){
-        if (!current.isWall(orientation[0], orientation[1]) || !this.isFinished()) {
-            if(orientation==this.getCurrentMaze().getEnd()){
+        Maze current = this.player.getCurrentMaze();
+        if (orientation[0] >= 0 && orientation[0] < current.getHeight()
+                && orientation[1] >= 0 && orientation[1] < current.getWidth()) {
+
+            if (!current.isWall(orientation[0], orientation[1])) {
                 player.setX(orientation[0]);
                 player.setY(orientation[1]);
-                this.finish();
-            }
-            player.setX(orientation[0]);
-            player.setY(orientation[1]);
+
+                if (java.util.Arrays.equals(orientation, current.getEnd())) {
+                    this.finish();
+                }
             }
         }
         this.notifyAbobserver();
     }
+
 
     public ArrayList<Stage> getStage(){
         return this.stage;
@@ -108,7 +118,7 @@ public class Game {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         File saveFile = new File("src/main/resources/Data/Save.json");
 
-        //save la game actif
+        //save œ
         Map<String, Object> saveEntry = new LinkedHashMap<>();
         saveEntry.put("gameID", this.gameID);
         Map<String, Integer> position = new LinkedHashMap<>();
