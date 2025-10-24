@@ -33,6 +33,8 @@ public class LocalVuePane implements View {
         map.getChildren().clear();
         int width = game.getPlayer().getCurrentMaze().getWidth();
         int height = game.getPlayer().getCurrentMaze().getHeight();
+        if(width%2==0) width--;
+        if(height%2==0) height--;
         Cell[][] mazeGrid = game.getPlayer().getCurrentMaze().getGrid();
         int[] start = game.getPlayer().getCurrentMaze().getStart();
         int[] end = game.getPlayer().getCurrentMaze().getEnd();

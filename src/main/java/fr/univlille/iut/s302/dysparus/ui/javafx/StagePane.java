@@ -47,8 +47,8 @@ public class StagePane implements View {
             Maze maze = game.getStage().get(this.nStage).getChallenge()[i];
             if (!difficult[i].getChildren().isEmpty()) {
                 if (!difficult[i].getChildren().isEmpty()) {
-                    Node info = difficult[i].getChildren().get(difficult[i].getChildren().size() - 1);
-                    Node circle = difficult[i].getChildren().get(0);
+                    Node info = difficult[i].getChildren().getLast();
+                    Node circle = difficult[i].getChildren().getFirst();
 
                     if (maze.isFinish()) {
                         if (info instanceof TextField textField) {
@@ -62,7 +62,7 @@ public class StagePane implements View {
 
                     if (maze.equals(current)) {
                         if (circle instanceof Circle circle1) {
-                            circle1.setFill(Color.GRAY);
+                            circle1.setFill(Color.GREY);
                         }
                     } else {
                         if (circle instanceof Circle circle1) {
