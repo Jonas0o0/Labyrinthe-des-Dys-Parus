@@ -27,7 +27,7 @@ public class Maze {
         this.difficulty = difficulty;
     }
 
-    public boolean isFinish(){
+    boolean isFinish(){
         return finish;
     }
     public void setFinish(boolean finish){this.finish = finish;}
