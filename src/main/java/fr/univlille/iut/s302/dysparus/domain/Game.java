@@ -141,6 +141,7 @@ public class Game {
         position.put("x", player.getX());
         position.put("y", player.getY());
         saveEntry.put("position", position);
+        saveEntry.put("score", player.getScore());
         Map<String, ArrayList<String>> stageMap = new LinkedHashMap<>();
         for (Stage st : stage) {
             stageMap.put(String.valueOf(st.getNumStage()), st.save());
@@ -213,6 +214,8 @@ public class Game {
         Player p=new Player(nickname);
         p.setX(pox);
         p.setY(poy);
+        int score = ((Number) loadingSave.get("score")).intValue();
+        p.setScore(score);
         JsonElement currentMazeEl = gson.toJsonTree(loadingSave.get("currentMaze"));
         Maze maze = Maze.load(gson.toJson(currentMazeEl));
         p.setCurrentMaze(maze);
