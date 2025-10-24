@@ -32,8 +32,8 @@ public class LocalVuePane implements View {
         int[] start = game.getPlayer().getCurrentMaze().getStart();
         int[] end = game.getPlayer().getCurrentMaze().getEnd();
         int size = 25;
-        for (int row = 0; row < height; row++) {
-            for (int col = 0; col < width; col++) {
+        for (int row = 0; row < height-1; row++) {
+            for (int col = 0; col < width-1; col++) {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[row][col];
                 if (end != null && row == end[1] && col == end[0]) {

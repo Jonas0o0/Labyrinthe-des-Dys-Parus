@@ -25,8 +25,8 @@ public class OmniVuePane implements View {
     public void update(Game game) {
         this.game = game;
         map.getChildren().clear();
-        int width = game.getPlayer().getCurrentMaze().getWidth();
-        int height = game.getPlayer().getCurrentMaze().getHeight();
+        int width = game.getPlayer().getCurrentMaze().getWidth()-1;
+        int height = game.getPlayer().getCurrentMaze().getHeight()-1;
         Cell[][] mazeGrid = game.getPlayer().getCurrentMaze().getGrid();
         int[] start = game.getPlayer().getCurrentMaze().getStart();
         int[] end = game.getPlayer().getCurrentMaze().getEnd();
