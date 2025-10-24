@@ -96,19 +96,24 @@ public class Game {
         };
 
         Maze current = this.player.getCurrentMaze();
+        int[] end = current.getEnd();
         if (orientation[0] >= 0 && orientation[0] < current.getHeight()
                 && orientation[1] >= 0 && orientation[1] < current.getWidth()) {
+            if (!current.getMazecomplet()) {
+                if (!current.isWall(orientation[0], orientation[1])) {
+                    player.setX(orientation[0]);
+                    player.setY(orientation[1]);
+                    if (player.getX() == end[0] && player.getY() == end[1]) {
+                        current.setMazecomplet(true);
+                        if(stage.getLast().canGoNext()){
+                            stage.add(new Stage());
+                        }
+                    }
 
-            if (!current.isWall(orientation[0], orientation[1])) {
-                player.setX(orientation[0]);
-                player.setY(orientation[1]);
-
-                if (java.util.Arrays.equals(orientation, current.getEnd())) {
-                    this.finish();
                 }
             }
+            this.notifyAbobserver();
         }
-        this.notifyAbobserver();
     }
 
 

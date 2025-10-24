@@ -4,6 +4,7 @@ import java.util.*;
 
 public class Maze {
     private boolean finish = false;
+    private boolean mazecomplet =false;
     Cell[][] grid;
     Difficulty difficulty;
     private int[] start;
@@ -31,7 +32,11 @@ public class Maze {
     public boolean isFinish(){
         return finish;
     }
+    public boolean isCompleted(){
+        return mazecomplet;
+    }
     public void setFinish(boolean finish){this.finish = finish;}
+    public void setMazecomplet(boolean mazecomplet){this.mazecomplet = mazecomplet;}
     public void generateMaze(int a){
         generateMaze(a, a, difficulty.getDif());
     }
@@ -255,6 +260,11 @@ public class Maze {
     public int[] getStart() {if(this.start!=null){return this.start;}else{return null;}}
 
     public int[] getEnd() {if(this.end!=null){return this.end;}else{return null;}}
-
+    public boolean getFinish(){return this.finish;}
+    public boolean getMazecomplet(){return this.mazecomplet;}
     public Cell[][] getGrid() {return grid;}
+
+    public boolean isEnd(int[] position) {
+        return this.getEnd()[0] == position[0] && this.getEnd()[1] == position[1];
+    }
 }
