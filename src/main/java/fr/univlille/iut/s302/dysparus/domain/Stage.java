@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 public class Stage {
-    private static int count;
+    protected static int count=0;
     private final Maze[] challenge;
     private final int numStage;
 

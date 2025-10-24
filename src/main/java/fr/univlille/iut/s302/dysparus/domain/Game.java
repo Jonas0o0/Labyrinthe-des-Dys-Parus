@@ -89,6 +89,7 @@ public class Game {
         Map<String, Object> saveEntry = new LinkedHashMap<>();
         saveEntry.put("gameID", this.gameID);
         Map<String, Integer> position = new LinkedHashMap<>();
+        saveEntry.put("counter", Stage.count);
         position.put("x", player.getX());
         position.put("y", player.getY());
         saveEntry.put("position", position);
@@ -154,6 +155,9 @@ public class Game {
             idx++;
         }
         if (loadingSave == null) return null;
+        Number n = (Number) loadingSave.get("counter");
+        int counter = n.intValue();
+        Stage.count=counter;
         String idString=(String )loadingSave.get("gameID");
         int id= Integer.parseInt(idString);
         Map<String, Object> pos = (Map<String, Object>) loadingSave.get("position");
@@ -186,5 +190,25 @@ public class Game {
         int result=0;
         result= nameSave.size();
         return result;
+    }
+    public void resetCount(){
+        Stage.count=0;
+    }
+
+    public void clear(){
+        this.resetCount();
+        this.stage=null;
+        this.gameID="1";
+        this.mazeLibre=null;
+    }
+
+    public void startModeProgression(){
+        this.clear();
+        Stage newStage = new Stage();
+        if(this.stage==null){
+            this.stage = new ArrayList<>();
+        }
+        stage.add(newStage);
+        player.setCurrentMaze(newStage.getChallenge()[0]);
     }
 }
