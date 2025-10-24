@@ -105,7 +105,7 @@ public class Game {
                     player.setY(orientation[1]);
                     if (player.getX() == end[0] && player.getY() == end[1]) {
                         current.setMazecomplet(true);
-                        if(stage.getLast().canGoNext()){
+                        if(this.stage.getLast().canGoNext()){
                             stage.add(new Stage());
                         }
                     }

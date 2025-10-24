@@ -35,7 +35,7 @@ public class Stage {
 
     public boolean canGoNext(){
         for (Maze maze : challenge) {
-            if (maze.isFinish()) {
+            if (maze.isCompleted()) {
                 return maze.isFinish();
             }
         }
