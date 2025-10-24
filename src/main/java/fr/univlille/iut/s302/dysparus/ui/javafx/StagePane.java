@@ -47,26 +47,28 @@ public class StagePane implements View{
         }
         for (int i = 0; i < 3; i++) {
             Maze maze = game.getStage().get(this.nStage).getChallenge()[i];
-            Node info = difficult[i].getChildren().get(difficult[i].getChildren().size() - 1);
-            Node circle = difficult[i].getChildren().get(0);
+            if (!difficult[i].getChildren().isEmpty()) {
+                Node info = difficult[i].getChildren().get(difficult[i].getChildren().size() - 1);
+                Node circle = difficult[i].getChildren().get(0);
 
-            if (maze.isFinish()) {
-                if (info instanceof TextField textField) {
-                    textField.setText("✓");
+                if (maze.isFinish()) {
+                    if (info instanceof TextField textField) {
+                        textField.setText("✓");
+                    }
+                } else {
+                    if (info instanceof TextField textField) {
+                        textField.setText("+");
+                    }
                 }
-            }else {
-                if (info instanceof TextField textField) {
-                    textField.setText("+");
-                }
-            }
 
-            if (maze.equals(current)) {
-                if (circle instanceof Circle circle1) {
-                    circle1.setFill(Color.BLUE);
-                }
-            }else {
-                if (circle instanceof Circle circle1) {
-                    circle1.setFill(Color.BLACK);
+                if (maze.equals(current)) {
+                    if (circle instanceof Circle circle1) {
+                        circle1.setFill(Color.BLUE);
+                    }
+                } else {
+                    if (circle instanceof Circle circle1) {
+                        circle1.setFill(Color.BLACK);
+                    }
                 }
             }
         }

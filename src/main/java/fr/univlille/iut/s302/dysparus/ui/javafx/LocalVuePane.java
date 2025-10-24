@@ -37,13 +37,13 @@ public class LocalVuePane implements View {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[row][col];
                 if (start != null && row == start[1] && col == start[0]) {
-                    Circle cir = new Circle(25, Color.BLUE);
-                    cell.getChildren().add(cir);
+                    Rectangle rec = new Rectangle(25, 25, Color.BLUE);
+                    cell.getChildren().add(rec);
                 } else if (end != null && row == end[1] && col == end[0]) {
-                    Circle cir = new Circle(25, Color.RED);
-                    cell.getChildren().add(cir);
+                    Rectangle rec = new Rectangle(25, 25, Color.RED);
+                    cell.getChildren().add(rec);
                 } else {
-                    Rectangle rect = new Rectangle(50, 50);
+                    Rectangle rect = new Rectangle(25, 25, Color.GREEN);
                     rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
                     rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
@@ -62,17 +62,17 @@ public class LocalVuePane implements View {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[row][col];
                 if (playerX == col && playerY == row) {
-                    Polygon pol = new Polygon(25, 0, 0, 50, 50, 50);
-                    pol.setFill(Color.GREEN);
-                    cell.getChildren().add(pol);
+                    Rectangle rec = new Rectangle(25, 25, Color.MAGENTA);
+                    rec.setFill(Color.GREEN);
+                    cell.getChildren().add(rec);
                 } else if (start != null && row == start[1] && col == start[0]) {
-                    Circle cir = new Circle(20, Color.BLUE);
-                    cell.getChildren().add(cir);
+                    Rectangle rec = new Rectangle(25, 25, Color.BLUE);
+                    cell.getChildren().add(rec);
                 } else if (end != null && row == end[1] && col == end[0]) {
-                    Circle cir = new Circle(20, Color.RED);
-                    cell.getChildren().add(cir);
+                    Rectangle rec = new Rectangle(25, 25, Color.RED);
+                    cell.getChildren().add(rec);
                 } else {
-                    Rectangle rect = new Rectangle(50, 50);
+                    Rectangle rect = new Rectangle(25, 25, Color.GREY);
                     rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
                     rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
