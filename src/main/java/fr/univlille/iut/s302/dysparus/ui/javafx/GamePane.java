@@ -101,12 +101,12 @@ public class GamePane implements View{
                 URL fxmlFileUrl = fxmlFile.toURI().toURL();
                 omniLoader.setLocation(fxmlFileUrl);
 
-                Parent omniPane = omniLoader.load();
+                Parent fogPane = omniLoader.load();
 
-                OmniVuePane controller = omniLoader.getController();
+                FogVuePane controller = omniLoader.getController();
                 controller.setGame(this.game);
 
-                rootHBox.getChildren().add(omniPane);
+                rootHBox.getChildren().add(fogPane);
 
             } catch (Exception e) {
                 e.printStackTrace();
