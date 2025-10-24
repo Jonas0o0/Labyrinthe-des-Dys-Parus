@@ -17,6 +17,7 @@ public class Stage {
         this.numStage = count;
         int size = numStage*2+2;
         Maze easy = new Maze(size, Difficulty.Easy);
+        easy.generateMaze();
         Maze normal = new Maze(size, Difficulty.Normal);
         Maze hard = new Maze(size, Difficulty.Hard);
         this.challenge = new Maze[]{easy,normal,hard};
@@ -45,7 +46,12 @@ public class Stage {
     public ArrayList<String> save(){
         ArrayList<String> stageSave = new ArrayList<String>();
         for (Maze maze : challenge) {
-            stageSave.add(maze.save());
+            if(maze.isFinish()){
+                stageSave.add(maze.save());
+            }else{
+                stageSave.add("0");
+            }
+
         }
         return stageSave;
     }
