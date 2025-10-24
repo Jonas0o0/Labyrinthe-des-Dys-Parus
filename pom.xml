@@ -71,6 +71,7 @@
                         <option>--add-modules</option>
                         <option>javafx.controls,javafx.fxml</option>
                     </options>
+                    <commandlineArgs>src/main/resources/fxml vue1</commandlineArgs>
                 </configuration>
             </plugin>
         </plugins>
