@@ -11,6 +11,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
@@ -21,9 +22,14 @@ public class OmniVuePane implements View {
     @FXML
     private GridPane map;
 
+    @FXML
+    private Label info;
+
     @Override @FXML
     public void update(Game game) {
         this.game = game;
+        String win = this.game.getCurrentMaze().isCompleted() ? " Bien joué, tu as gagné ! " : "";
+        this.info.setText(this.info.getText().split(" ")[0] + " : " +game.getPlayer().getScore()+ win);
         map.getChildren().clear();
         int width = game.getPlayer().getCurrentMaze().getWidth();
         int height = game.getPlayer().getCurrentMaze().getHeight();
