@@ -1,0 +1,48 @@
+* Le labyrinthe des dysparus
+
+** Comment jouer
+
+Pour lancer le jeu, il faut avoir installé le paquet [[https://maven.apache.org/][maven]], suite à
+quoi vous devez exécuter le simple script [[./dysparus.sh]].
+
+#+begin_src shell
+sh dysparus.sh
+#+end_src
+
+** Le but du jeu
+
+Au commencement, vous serez jeté tête la première dans une *étape*,
+chaque étape contient trois *labyrinthes*, un *facile*, un *moyen* et un
+*difficile*. La difficulté ayant une influence sur le *pourcentage de
+murs* présents sur la carte. Une fois l'un des trois labyrinthes
+terminés, vous pourrez passer à l'étape suivante, chaque étape plus
+grande que la précédente.
+
+** Crédits
+
+Un grand merci au corps enseignant :
+
+- M. Clavier
+- M. Delecroix
+- M. Nongaillard
+- M. Place
+- Mme Boneva
+- Mme Evraere
+
+Et un grand merci à tous les programmeurs de qualité ayant travaillé
+sur ce projet ;)
+
+- Benjamin HANQUART
+- Evan DELEPINE
+- Jonas FACON
+- Mano LEMAIRE
+
+Outils utilisés :
+
+- VSCode
+- Intellij IDEA
+- Emacs
+- SceneBuilder
+- Java
+- JavaFX
+- La machine à café
