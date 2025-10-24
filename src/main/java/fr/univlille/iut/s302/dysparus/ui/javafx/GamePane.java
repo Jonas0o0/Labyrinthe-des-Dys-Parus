@@ -1,11 +1,13 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
 import fr.univlille.iut.s302.dysparus.App;
+import fr.univlille.iut.s302.dysparus.domain.Direction;
 import fr.univlille.iut.s302.dysparus.domain.Game;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
 
 import java.io.File;
@@ -62,7 +64,7 @@ public class GamePane implements View{
     public void setVue(){
         FXMLLoader loader = new FXMLLoader();
         String path;
-        if (App.vue = "vue1"){
+        if (App.vue.equals("vue1")){
             try {
                 path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "OmniVuePane.fxml";
                 File fxmlFile = new File(path);
@@ -111,11 +113,31 @@ public class GamePane implements View{
         }
     }
 
+    @FXML
+    private void initialize() {
+        // Donne le focus au VBox pour recevoir les touches
+        Platform.runLater(() -> rootVBox.requestFocus());
+    }
+
     @Override
     public void update(Game model) {
 
     }
 
-
+    @FXML
+    private void handleKeyReleased(KeyEvent event) {
+        if (event.getCode().toString().equalsIgnoreCase("Z")) {
+            this.game.move(Direction.HAUT);
+        }
+        if (event.getCode().toString().equalsIgnoreCase("Q")) {
+            this.game.move(Direction.HAUT);
+        }
+        if (event.getCode().toString().equalsIgnoreCase("S")) {
+            this.game.move(Direction.HAUT);
+        }
+        if (event.getCode().toString().equalsIgnoreCase("D")) {
+            this.game.move(Direction.HAUT);
+        }
+    }
 
 }
