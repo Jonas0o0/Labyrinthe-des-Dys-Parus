@@ -46,19 +46,23 @@ public class Maze {
         do {
             attempts++;
             grid = new Cell[height][width];
-            for (int i = 0; i < height; i++)
-                for (int j = 0; j < width; j++)
+            for (int i = 0; i < height; i++) {
+                for (int j = 0; j < width; j++) {
                     grid[i][j] = Cell.Wall;
-            int x = 0;
-            int y = 0;
-            grid[0][0] = Cell.Start;
-            this.start = new int[]{0, 0};
-            int tx = height - 1;
-            int ty = width - 1;
-            while (x != tx || y != ty) {
-                if (x == tx) {
+                }
+            }
+            int innerHeight = height - 2;
+            int innerWidth = width - 2;
+            int sx = 1, sy = 1;
+            int ex = height - 2, ey = width - 2;
+            grid[sx][sy] = Cell.Start;
+            this.start = new int[]{sx, sy};
+            int x = sx;
+            int y = sy;
+            while (x != ex || y != ey) {
+                if (x == ex) {
                     y++;
-                } else if (y == ty) {
+                } else if (y == ey) {
                     x++;
                 } else {
                     if (alea.nextBoolean()) x++;
@@ -66,31 +70,32 @@ public class Maze {
                 }
                 grid[x][y] = Cell.Empty;
             }
-            grid[tx][ty] = Cell.End;
-            this.start = new int[]{tx, ty};
-            for (int i = 0; i < height; i++) {
-                for (int j = 0; j < width; j++) {
-                    if (grid[i][j] == Cell.Start || grid[i][j] == Cell.End) continue;
-                    if (grid[i][j] == Cell.Empty) continue;
-                    if (alea.nextDouble() < wallPercentage) grid[i][j] = Cell.Wall;
-                    else grid[i][j] = Cell.Empty;
+            grid[ex][ey] = Cell.End;
+            for (int i = 1; i < height - 1; i++) {
+                for (int j = 1; j < width - 1; j++) {
+                    if (grid[i][j] == Cell.Start || grid[i][j] == Cell.End || grid[i][j] == Cell.Empty)
+                        continue;
+                    if (alea.nextDouble() < wallPercentage)
+                        grid[i][j] = Cell.Wall;
+                    else
+                        grid[i][j] = Cell.Empty;
                 }
             }
             verifyMaze();
         } while (!isFinish() && attempts < maxAttempts);
     }
 
-    private boolean isPath() {
-        int h = grid.length, w = grid[0].length;
+    private boolean isPath(int[] startPos, int[] endPos) {
+        int h = grid.length;
+        int w = grid[0].length;
         boolean[][] visited = new boolean[h][w];
         Queue<int[]> queue = new LinkedList<>();
-        queue.add(new int[]{0, 0});
-        visited[0][0] = true;
-
+        queue.add(startPos);
+        visited[startPos[0]][startPos[1]] = true;
         while (!queue.isEmpty()) {
             int[] p = queue.poll();
             int x = p[0], y = p[1];
-            if (grid[x][y] == Cell.End)
+            if (x == endPos[0] && y == endPos[1])
                 return true;
             int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
             for (int[] d : dirs) {
@@ -105,17 +110,28 @@ public class Maze {
         return false;
     }
 
-    void verifyMaze(){
+    void verifyMaze() {
         if (grid == null || grid.length == 0 || grid[0].length == 0) {
             finish = false;
             return;
         }
-        int h = grid.length, w = grid[0].length;
-        if (grid[0][0] != Cell.Start || grid[h - 1][w - 1] != Cell.End) {
+        int h = grid.length;
+        int w = grid[0].length;
+        int[] startPos = null;
+        int[] endPos = null;
+        for (int i = 0; i < h; i++) {
+            for (int j = 0; j < w; j++) {
+                if (grid[i][j] == Cell.Start)
+                    startPos = new int[]{i, j};
+                else if (grid[i][j] == Cell.End)
+                    endPos = new int[]{i, j};
+            }
+        }
+        if (startPos == null || endPos == null) {
             finish = false;
             return;
         }
-        finish = isPath();
+        finish = isPath(startPos, endPos);
     }
 
     String save(){
@@ -133,9 +149,7 @@ public class Maze {
     }
 
     boolean isWall(int x, int y){return grid[x][y]!=null && grid[x][y].equals(Cell.Wall);}
-    boolean isPath(int x, int y){return grid[x][y]!=null && grid[x][y].equals(Cell.Empty);}
-    void mark(int x, int y){
-        grid[x][y].setMarked(true);};
+    void mark(int x, int y){grid[x][y].setMarked(true);};
     boolean isMarked(int x, int y){return grid[x][y].getMarked();};
 
     public String toString(){
