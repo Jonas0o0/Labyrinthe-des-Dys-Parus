@@ -62,12 +62,35 @@ public class GamePane implements View{
         }
     }
 
-    public void setVue(){
+    public void setVue() {
         FXMLLoader loader = new FXMLLoader();
         String path;
-        if (App.vue.equals("vue1")){
+        if (App.vue.equals("vue1")) {
             try {
                 path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "OmniVuePane.fxml";
+                File fxmlFile = new File(path);
+
+                if (!fxmlFile.exists()) {
+                    System.out.println("Le fichier FXML n'existe pas : " + path);
+                    System.exit(-1);
+                }
+                FXMLLoader omniLoader = new FXMLLoader();
+                URL fxmlFileUrl = fxmlFile.toURI().toURL();
+                omniLoader.setLocation(fxmlFileUrl);
+
+                Parent omniPane = omniLoader.load();
+
+                OmniVuePane controller = omniLoader.getController();
+                controller.setGame(this.game);
+
+                rootHBox.getChildren().add(omniPane);
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }else if (App.vue.equals("vue2")) {
+            try {
+                path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "FogVuePane.fxml";
                 File fxmlFile = new File(path);
 
                 if (!fxmlFile.exists()) {
