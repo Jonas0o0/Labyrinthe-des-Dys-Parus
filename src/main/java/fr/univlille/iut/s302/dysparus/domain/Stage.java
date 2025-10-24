@@ -33,14 +33,16 @@ public class Stage {
 
     public int getNumStage() {return numStage;}
 
-    public boolean canGoNext(){
+    public boolean canGoNext() {
+        if (challenge == null) return false;
         for (Maze maze : challenge) {
-            if (maze.isCompleted()) {
-                return maze.isFinish();
+            if (maze != null && maze.isFinish()) {
+                return true;
             }
         }
         return false;
     }
+
 
     public ArrayList<String> save(){
         ArrayList<String> stageSave = new ArrayList<String>();

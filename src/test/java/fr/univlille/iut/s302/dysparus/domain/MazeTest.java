@@ -8,6 +8,18 @@ import static org.junit.jupiter.api.Assertions.*;
 class MazeTest {
     private Maze maze;
 
+    private Maze createMaze(Cell[][] grid, Difficulty difficulty) {
+        int[] start = null;
+        int[] end = null;
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[0].length; j++) {
+                if (grid[i][j] == Cell.Start) start = new int[]{i, j};
+                if (grid[i][j] == Cell.End) end = new int[]{i, j};
+            }
+        }
+        return new Maze(grid, difficulty, start, end);
+    }
+
     @BeforeEach
     void setUp() {
         maze = new Maze(5, Difficulty.Easy);
@@ -37,7 +49,7 @@ class MazeTest {
                 {Cell.Wall, Cell.Empty, Cell.Wall},
                 {Cell.Wall, Cell.Empty, Cell.Wall}
         };
-        Maze m = new Maze(grid, Difficulty.Easy);
+        Maze m = createMaze(grid, Difficulty.Easy);
         m.verifyMaze();
         assertTrue(m.isFinish(), "Le chemin doit être valide");
     }
@@ -49,7 +61,7 @@ class MazeTest {
                 {Cell.Wall, Cell.Wall, Cell.Wall},
                 {Cell.Wall, Cell.Wall, Cell.Wall}
         };
-        Maze m = new Maze(grid, Difficulty.Hard);
+        Maze m = createMaze(grid, Difficulty.Hard);
         m.verifyMaze();
         assertFalse(m.isFinish(), "Le chemin doit être invalide");
     }
@@ -60,7 +72,7 @@ class MazeTest {
                 {Cell.Start, Cell.Empty},
                 {Cell.Empty, Cell.End}
         };
-        Maze m = new Maze(grid, Difficulty.Normal);
+        Maze m = createMaze(grid, Difficulty.Normal);
         String save = m.save();
 
         assertTrue(save.contains("2:"), "La sauvegarde doit contenir la difficulté");
@@ -73,7 +85,7 @@ class MazeTest {
                 {Cell.Empty, Cell.Empty},
                 {Cell.Start, Cell.End}
         };
-        Maze m = new Maze(grid, Difficulty.Easy);
+        Maze m = createMaze(grid, Difficulty.Easy);
 
         assertFalse(m.isMarked(0, 0));
         m.mark(0, 0);
@@ -86,7 +98,7 @@ class MazeTest {
                 {Cell.Start, Cell.Empty},
                 {Cell.Empty, Cell.End}
         };
-        Maze m1 = new Maze(grid, Difficulty.Normal);
+        Maze m1 = createMaze(grid, Difficulty.Normal);
 
         // Sauvegarde du labyrinthe
         String saved = m1.save();
@@ -117,17 +129,15 @@ class MazeTest {
         assertArrayEquals(m1.getEnd(), m2.getEnd());
     }
 
-
     @Test
     void toString_shouldReturnReadableMaze() {
         Cell[][] grid = {
                 {Cell.Start, Cell.Empty},
                 {Cell.Empty, Cell.End}
         };
-        Maze m = new Maze(grid, Difficulty.Easy);
+        Maze m = createMaze(grid, Difficulty.Easy);
         String result = m.toString();
 
         assertTrue(result.contains("S") || result.contains("E"), "La représentation texte doit contenir S et E");
     }
-
 }
