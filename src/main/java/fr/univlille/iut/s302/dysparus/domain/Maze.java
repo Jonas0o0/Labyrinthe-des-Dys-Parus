@@ -27,7 +27,7 @@ public class Maze {
         this.difficulty = difficulty;
     }
 
-    boolean isFinish(){
+    public boolean isFinish(){
         return finish;
     }
     public void setFinish(boolean finish){this.finish = finish;}
@@ -132,8 +132,8 @@ public class Maze {
         return finalSave.toString();
     }
 
-    boolean isWall(int x, int y){return grid[x][y].equals(Cell.Wall);}
-    boolean isPath(int x, int y){return grid[x][y].equals(Cell.Empty);}
+    boolean isWall(int x, int y){return grid[x][y]!=null && grid[x][y].equals(Cell.Wall);}
+    boolean isPath(int x, int y){return grid[x][y]!=null && grid[x][y].equals(Cell.Empty);}
     void mark(int x, int y){
         grid[x][y].setMarked(true);};
     boolean isMarked(int x, int y){return grid[x][y].getMarked();};
@@ -187,11 +187,9 @@ public class Maze {
         return grid[row][col];
     }
 
-    public int[] getStart() {
-        return start;
-    }
+    public int[] getStart() {if(this.start!=null){return this.start;}else{return null;}}
 
-    public int[] getEnd() {
-        return end;
-    }
+    public int[] getEnd() {if(this.end!=null){return this.end;}else{return null;}}
+
+    public Cell[][] getGrid() {return grid;}
 }

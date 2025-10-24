@@ -86,7 +86,7 @@ public class Game {
         };
 
         Maze current = this.player.getCurrentMaze(); // recupere le maze courant du joueur
-
+        if((orientation[0] > 0) && orientation[0]<this.getCurrentMaze().getWidth() && orientation[1] > 0 && orientation[1]<this.getCurrentMaze().getHeight()){
         if (!current.isWall(orientation[0], orientation[1]) || !this.isFinished()) {
             if(orientation==this.getCurrentMaze().getEnd()){
                 player.setX(orientation[0]);
@@ -95,6 +95,7 @@ public class Game {
             }
             player.setX(orientation[0]);
             player.setY(orientation[1]);
+            }
         }
         this.notifyAbobserver();
     }

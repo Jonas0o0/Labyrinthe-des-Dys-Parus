@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import java.io.File;
@@ -18,7 +19,7 @@ public class GamePane implements View{
     private Game game;
 
     @FXML
-    private VBox rootHBox;
+    private HBox rootHBox;
 
     @Override
     public void setGame(Game game) {
@@ -51,7 +52,7 @@ public class GamePane implements View{
 
             Parent stagePane = stageLoader.load();
 
-            StagePane controller = stageLoader.getController();
+            ProgressionPane controller = stageLoader.getController();
             controller.setGame(this.game);
 
             rootHBox.getChildren().add(stagePane);
@@ -130,13 +131,13 @@ public class GamePane implements View{
             this.game.move(Direction.HAUT);
         }
         if (event.getCode().toString().equalsIgnoreCase("Q")) {
-            this.game.move(Direction.HAUT);
+            this.game.move(Direction.GAUCHE);
         }
         if (event.getCode().toString().equalsIgnoreCase("S")) {
-            this.game.move(Direction.HAUT);
+            this.game.move(Direction.BAS);
         }
         if (event.getCode().toString().equalsIgnoreCase("D")) {
-            this.game.move(Direction.HAUT);
+            this.game.move(Direction.DROITE);
         }
     }
 
