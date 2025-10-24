@@ -7,11 +7,11 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.control.TextField;
+import javafx.scene.Node;
 
 import java.io.File;
 import java.io.IOException;
@@ -57,8 +57,7 @@ public class StartPage implements View{
                 loader.setLocation(fxmlFileUrl);
                 Parent root = loader.load();
 
-
-                ModeProgression controller = loader.getController();
+                ModeProgression controller = loader.getController(); // <- type correct
                 controller.setGame(this.game);
 
                 Scene scene = new Scene(root);
@@ -68,7 +67,7 @@ public class StartPage implements View{
             } catch (IOException e) {
                 e.printStackTrace();
             }
-        }else {
+        } else {
             AlertPopup.show("Pseudo invalide","Votre pseudo doit contenir entre 3 et 15 caractères et ne peut contenir que des lettres et des chiffres");
         }
     }
@@ -89,8 +88,7 @@ public class StartPage implements View{
             loader.setLocation(fxmlFileUrl);
             Parent root = loader.load();
 
-
-            ModeLibre controller = loader.getController();
+            ModeLibre controller = loader.getController(); // <- type correct
             controller.setGame(this.game);
 
             Scene scene = new Scene(root);
@@ -101,6 +99,7 @@ public class StartPage implements View{
             e.printStackTrace();
         }
     }
+
 
     @FXML
     public void quit(ActionEvent actionEvent) {

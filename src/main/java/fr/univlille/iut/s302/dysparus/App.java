@@ -14,7 +14,7 @@ import javafx.stage.Stage;
 
 public class App extends Application {
     public static String fxmlDir;
-    public static View vue;
+    public static String vue;
     public Game game;
 
     public void start(Stage stage) throws IOException {
@@ -57,10 +57,10 @@ public class App extends Application {
 
         try {
             fxmlDir = args[0];
-            //vue = args[1]
+            vue = args[1];
         } catch (ArrayIndexOutOfBoundsException e) {
             fxmlDir = "src"+File.separator+"main"+File.separator+"resources" + File.separator + "fxml";
-            //vue = null;
+            vue = "vue1";
         }
         Application.launch(args);
     }
