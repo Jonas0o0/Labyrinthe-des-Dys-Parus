@@ -16,6 +16,7 @@ public class Maze {
 
     public Maze(int a, Difficulty difficulty){
         this (a, a, difficulty);
+        generateMaze(a,a);
     }
 
     public Maze(int a, int b) {

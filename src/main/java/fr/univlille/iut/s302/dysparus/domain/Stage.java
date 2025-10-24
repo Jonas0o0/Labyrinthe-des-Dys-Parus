@@ -17,7 +17,6 @@ public class Stage {
         this.numStage = count;
         int size = numStage*2+2;
         Maze easy = new Maze(size, Difficulty.Easy);
-        easy.generateMaze();
         Maze normal = new Maze(size, Difficulty.Normal);
         Maze hard = new Maze(size, Difficulty.Hard);
         this.challenge = new Maze[]{easy,normal,hard};
