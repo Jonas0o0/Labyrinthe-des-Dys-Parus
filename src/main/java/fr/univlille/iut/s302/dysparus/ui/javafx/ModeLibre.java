@@ -86,7 +86,7 @@ public class ModeLibre implements View{
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
 
         FXMLLoader loader = new FXMLLoader();
-        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "StagePane.fxml";
+        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "GamePane.fxml";
         File fxmlFile = new File(path);
         if (!fxmlFile.exists()) {
             System.out.println("Le fichier FXML n'existe pas : " + path);
@@ -97,8 +97,9 @@ public class ModeLibre implements View{
             loader.setLocation(fxmlFileUrl);
             Parent root = loader.load();
 
-            StartPage controller = loader.getController();
+            GamePane controller = loader.getController();
             controller.setGame(this.game);
+            controller.setModeLibre();
 
             Scene scene = new Scene(root);
             stage.setScene(scene);

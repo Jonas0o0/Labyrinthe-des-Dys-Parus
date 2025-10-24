@@ -9,7 +9,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="114.0" prefWidth="400.0" fx:controller="fr.univlille.iut.s302.dysparus.ui.javafx.StagePane" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="114.0" prefWidth="400.0" fx:controller="fr.univlille.iut.s302.dysparus.ui.javafx.GamePane" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <Label text="Étape 1 :">
          <VBox.margin>

@@ -58,7 +58,7 @@ public class StartPage implements View{
                 Parent root = loader.load();
 
 
-                StartPage controller = loader.getController();
+                ModeProgression controller = loader.getController();
                 controller.setGame(this.game);
 
                 Scene scene = new Scene(root);
@@ -90,7 +90,7 @@ public class StartPage implements View{
             Parent root = loader.load();
 
 
-            StartPage controller = loader.getController();
+            ModeLibre controller = loader.getController();
             controller.setGame(this.game);
 
             Scene scene = new Scene(root);

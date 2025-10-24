@@ -85,11 +85,42 @@ public class ModeProgression implements View{
     }
 
     private void onSaveClicked(String saveName, MouseEvent event) {
-        System.out.println("Sauvegarde sélectionnée : " + saveName);
+        this.game.load(this.game.getPlayer().getNickname(), saveName.split(" ")[1]);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        this.lunchGame(stage);
     }
 
     @FXML
     public void startNewGame(ActionEvent actionEvent) {
+        this.game.startModeProgression();
+        Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+        this.lunchGame(stage);
+    }
+
+    void lunchGame(Stage stage) {
+        FXMLLoader loader = new FXMLLoader();
+        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "GamePane.fxml";
+        File fxmlFile = new File(path);
+        if (!fxmlFile.exists()) {
+            System.out.println("Le fichier FXML n'existe pas : " + path);
+            System.exit(-1);
+        }
+        try {
+            URL fxmlFileUrl = fxmlFile.toURI().toURL();
+            loader.setLocation(fxmlFileUrl);
+            Parent root = loader.load();
+
+            GamePane controller = loader.getController();
+            controller.setGame(this.game);
+            controller.setModeProgression();
+
+            Scene scene = new Scene(root);
+            stage.setScene(scene);
+            stage.setTitle("Mode Progression");
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
