@@ -74,8 +74,14 @@ public class Game {
 
     public void setCurrent(Maze newCurrent){
         this.player.setCurrentMaze(newCurrent);
-        this.player.setX(newCurrent.getStart()[0]);
-        this.player.setY(newCurrent.getStart()[1]);
+        if (!newCurrent.isCompleted()){
+            this.player.setX(newCurrent.getStart()[0]);
+            this.player.setY(newCurrent.getStart()[1]);
+        }else {
+            this.player.setX(newCurrent.getEnd()[0]);
+            this.player.setY(newCurrent.getEnd()[1]);
+        }
+
         this.notifyAbobserver();
     }
     public Maze getCurrentMaze(){
