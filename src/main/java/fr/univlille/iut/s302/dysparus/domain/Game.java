@@ -98,6 +98,9 @@ public class Game {
         }
         this.notifyAbobserver();
     }
+    public ArrayList<Stage> getStage(){
+        return this.stage;
+    }
 
     public void save()throws  IOException {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
