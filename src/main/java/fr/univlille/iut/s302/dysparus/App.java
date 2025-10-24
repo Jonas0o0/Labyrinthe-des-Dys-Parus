@@ -60,7 +60,7 @@ public class App extends Application {
             vue = args[1];
         } catch (ArrayIndexOutOfBoundsException e) {
             fxmlDir = "src"+File.separator+"main"+File.separator+"resources" + File.separator + "fxml";
-            vue = "vue1";
+            vue = "vue2";
         }
         Application.launch(args);
     }
