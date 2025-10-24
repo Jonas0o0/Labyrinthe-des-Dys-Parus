@@ -10,9 +10,11 @@ public class Maze {
     private int[] start;
     private int[] end;
 
-    public Maze(Cell[][] grid, Difficulty difficulty) {
+    public Maze(Cell[][] grid, Difficulty difficult, int[] start, int[] end) {
         this.grid = grid;
         this.difficulty = difficulty;
+        this.start = start;
+        this.end = end;
     }
 
     public Maze(int a, Difficulty difficulty){
@@ -226,6 +228,8 @@ public class Maze {
         int height = Integer.parseInt(parts[1]);
         int width = Integer.parseInt(parts[2]);
         String data = parts[3];
+        int[] start = null;
+        int[] end = null;
 
         Difficulty difficulty;
         switch (parts[0]) {
@@ -241,11 +245,17 @@ public class Maze {
             for (int j = 0; j < width; j++) {
                 int cellId = Character.getNumericValue(data.charAt(index++));
                 grid[i][j] = Cell.fromId(cellId);
+                if (grid[i][j] == Cell.Start) {
+                    start = new int[]{i, j};
+                } else if (grid[i][j] == Cell.End) {
+                    end = new int[]{i, j};
+                }
             }
         }
 
-        return new Maze(grid, difficulty);
+        return new Maze(grid, difficulty,start,end);
     }
+
 
 
 

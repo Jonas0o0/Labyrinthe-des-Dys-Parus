@@ -110,6 +110,7 @@ public class Game {
                     player.setX(orientation[0]);
                     player.setY(orientation[1]);
                     player.setScore(player.getScore() + 1);
+                    System.out.println(end); // == null ???
                     if (player.getX() == end[0] && player.getY() == end[1]) {
                         current.setMazecomplet(true);
                         player.setScore(player.getScore() + (int)current.difficulty.getDif() - 20);
