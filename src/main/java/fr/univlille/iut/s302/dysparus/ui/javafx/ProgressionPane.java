@@ -5,6 +5,7 @@ import fr.univlille.iut.s302.dysparus.domain.Game;
 import fr.univlille.iut.s302.dysparus.domain.Stage;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.layout.VBox;
 
@@ -27,11 +28,15 @@ public class ProgressionPane implements View {
 
     public void update(Game game) {
         this.game = game;
+        Node first = rootVBox.getChildren().isEmpty() ? null : rootVBox.getChildren().get(0);
+        rootVBox.getChildren().clear();
+        if (first != null) {
+            rootVBox.getChildren().add(first);
+        }
         ArrayList<Stage> stages = game.getStage();
         for (int i  = 0; i < stages.size(); i++) {
             addStage(i);
         }
-
     }
 
     public void addStage(int nStage){
