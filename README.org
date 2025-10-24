@@ -6,7 +6,7 @@ Pour lancer le jeu, il faut avoir installé le paquet [[https://maven.apache.org
 quoi vous devez exécuter le simple script [[./dysparus.sh]].
 
 #+begin_src shell
-sh dysparusu.sh
+sh dysparus.sh
 #+end_src
 
 ** Le but du jeu
