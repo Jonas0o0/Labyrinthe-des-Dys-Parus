@@ -1,6 +1,10 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
 import fr.univlille.iut.s302.dysparus.domain.Game;
+import fr.univlille.iut.s302.dysparus.domain.Maze;
+import fr.univlille.iut.s302.dysparus.domain.Stage;
+
+import java.util.ArrayList;
 
 public class StagePane implements View{
 
@@ -12,5 +16,8 @@ public class StagePane implements View{
         this.update(this.game);
     }
 
-    public void update(Game game) {}
+    public void update(Game game) {
+
+
+    }
 }

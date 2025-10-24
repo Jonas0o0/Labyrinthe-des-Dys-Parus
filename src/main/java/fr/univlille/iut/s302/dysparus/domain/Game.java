@@ -98,6 +98,7 @@ public class Game {
         }
         this.notifyAbobserver();
     }
+
     public ArrayList<Stage> getStage(){
         return this.stage;
     }

@@ -18,7 +18,7 @@ public class GamePane implements View{
     private Game game;
 
     @FXML
-    private VBox rootVBox;
+    private VBox rootHBox;
 
     @Override
     public void setGame(Game game) {
@@ -38,7 +38,7 @@ public class GamePane implements View{
 
     public void setStage(){
         try {
-            String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "StagePane.fxml";
+            String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "ProgressionPane.fxml";
             File fxmlFile = new File(path);
 
             if (!fxmlFile.exists()) {
@@ -54,7 +54,7 @@ public class GamePane implements View{
             StagePane controller = stageLoader.getController();
             controller.setGame(this.game);
 
-            rootVBox.getChildren().add(stagePane);
+            rootHBox.getChildren().add(stagePane);
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -82,7 +82,7 @@ public class GamePane implements View{
                 OmniVuePane controller = omniLoader.getController();
                 controller.setGame(this.game);
 
-                rootVBox.getChildren().add(omniPane);
+                rootHBox.getChildren().add(omniPane);
 
             } catch (Exception e) {
                 e.printStackTrace();
@@ -105,7 +105,7 @@ public class GamePane implements View{
                 LocalVuePane controller = localLoader.getController();
                 controller.setGame(this.game);
 
-                rootVBox.getChildren().add(localPane);
+                rootHBox.getChildren().add(localPane);
 
             } catch (Exception e) {
                 e.printStackTrace();
@@ -116,7 +116,7 @@ public class GamePane implements View{
     @FXML
     private void initialize() {
         // Donne le focus au VBox pour recevoir les touches
-        Platform.runLater(() -> rootVBox.requestFocus());
+        Platform.runLater(() -> rootHBox.requestFocus());
     }
 
     @Override
