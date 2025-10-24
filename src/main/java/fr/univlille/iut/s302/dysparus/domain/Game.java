@@ -255,8 +255,11 @@ public class Game {
         this.mazeLibre=null;
     }
 
-    public void startModeProgression(){
-        this.clear();
+    public void startModeProgression(int nbgame){
+        if(nbgame == 0) {
+            this.clear();
+        }
+        this.gameID=""+nbgame;
         Stage newStage = new Stage();
         if(this.stage==null){
             this.stage = new ArrayList<>();

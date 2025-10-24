@@ -92,13 +92,19 @@ public class ModeProgression implements View{
 
     @FXML
     public void startNewGame(ActionEvent actionEvent) {
-        this.game.startModeProgression();
+        int nbGames = 0;
+        if (this.game != null && this.game.getPlayer() != null) {
+            nbGames = this.game.load(this.game.getPlayer().getNickname());
+        }
+        this.game.startModeProgression(nbGames);
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         this.lunchGame(stage);
     }
 
     void lunchGame(Stage stage) {
-        this.game.removeAboObserver(this);
+        if (this.game != null) {
+            this.game.removeAboObserver(this);
+        }
         FXMLLoader loader = new FXMLLoader();
         String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "GamePane.fxml";
         File fxmlFile = new File(path);
