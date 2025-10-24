@@ -131,13 +131,13 @@ public class GamePane implements View{
             this.game.move(Direction.HAUT);
         }
         if (event.getCode().toString().equalsIgnoreCase("Q")) {
-            this.game.move(Direction.HAUT);
+            this.game.move(Direction.GAUCHE);
         }
         if (event.getCode().toString().equalsIgnoreCase("S")) {
-            this.game.move(Direction.HAUT);
+            this.game.move(Direction.BAS);
         }
         if (event.getCode().toString().equalsIgnoreCase("D")) {
-            this.game.move(Direction.HAUT);
+            this.game.move(Direction.DROITE);
         }
     }
 

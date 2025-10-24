@@ -2,13 +2,24 @@ package fr.univlille.iut.s302.dysparus.ui.javafx;
 
 import fr.univlille.iut.s302.dysparus.domain.Game;
 import fr.univlille.iut.s302.dysparus.domain.Maze;
-import fr.univlille.iut.s302.dysparus.domain.Stage;
+import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Circle;
 
+import java.awt.*;
 import java.util.ArrayList;
 
 public class StagePane implements View{
 
+    @FXML
+    private Label stage;
+
+    @FXML
+    private StackPane esay, medium, hard;
+
     private Game game;
+    private int nStage;
 
     public void setGame(Game game) {
         this.game = game;
@@ -16,8 +27,28 @@ public class StagePane implements View{
         this.update(this.game);
     }
 
+    public void setNStage(int nStage) {
+        this.nStage = nStage;
+    }
+
     public void update(Game game) {
+        this.game = game;
+        String[] label = this.stage.getText().split(" ");
+        this.stage.setText(label[0]+" "+this.nStage+" : ");
+        Maze current = game.getCurrentMaze();
+        StackPane[] difficult = new StackPane[]{this.esay, this.medium, this.hard};
+        for (int i = 0; i < 3; i++) {
+            Maze maze = game.getStage().get(this.nStage).getChallenge()[i];
+            Node info = difficult[i].getChildren().get(difficult[i].getChildren().size() - 1);
+            Node circle = difficult[i].getChildren().get(0);
+
+            if (maze.isFinish()) {
+                info.setText("✓");
+            }else {
+                info.setText("+");
+            }
 
 
+        }
     }
 }

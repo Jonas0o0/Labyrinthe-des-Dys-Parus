@@ -11,7 +11,7 @@
 
 <VBox prefHeight="114.0" prefWidth="400.0" fx:controller="fr.univlille.iut.s302.dysparus.ui.javafx.StagePane" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Label text="Étape 1 :">
+      <Label fx:id="stage" text="Étape 1 :">
          <VBox.margin>
             <Insets left="20.0" />
          </VBox.margin>
@@ -23,7 +23,7 @@
          <children>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <StackPane layoutX="150.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                  <StackPane fx:id="easy" layoutX="150.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
                      <children>
                         <Circle radius="30.0" stroke="BLACK" strokeType="INSIDE" />
                         <Label text="+" textFill="WHITE">
@@ -34,7 +34,7 @@
                      </children>
                   </StackPane>
                   <Line endX="15.0" startX="-15.0" strokeWidth="10.0" />
-                  <StackPane layoutX="90.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                  <StackPane fx:id="medium" layoutX="90.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
                      <children>
                         <Circle radius="30.0" stroke="BLACK" strokeType="INSIDE" />
                         <Label text="+" textFill="WHITE">
@@ -45,7 +45,7 @@
                      </children>
                   </StackPane>
                   <Line endX="15.0" layoutX="90.0" layoutY="58.0" startX="-15.0" strokeWidth="10.0" />
-                  <StackPane prefHeight="150.0" prefWidth="200.0">
+                  <StackPane fx:id="hard" prefHeight="150.0" prefWidth="200.0">
                      <children>
                         <Circle radius="30.0" stroke="BLACK" strokeType="INSIDE" />
                         <Label text="+" textFill="WHITE">
