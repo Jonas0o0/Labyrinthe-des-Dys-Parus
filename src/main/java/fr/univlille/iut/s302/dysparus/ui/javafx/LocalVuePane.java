@@ -22,9 +22,14 @@ public class LocalVuePane implements View {
     @FXML
     private GridPane local;
 
+    @FXML
+    private Label info;
+
     @Override @FXML
     public void update(Game game) {
         this.game = game;
+        String win = this.game.getCurrentMaze().isCompleted() ? " Bien joué, tu as gagné ! " : "";
+        this.info.setText(this.info.getText().split(" ")[0] + " : " +game.getPlayer().getScore()+ win);
         map.getChildren().clear();
         int width = game.getPlayer().getCurrentMaze().getWidth();
         int height = game.getPlayer().getCurrentMaze().getHeight();
