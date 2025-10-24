@@ -36,16 +36,22 @@ public class FogVuePane implements View {
         int size = 25;
         int pX = this.game.getPlayer().getX();
         int pY = this.game.getPlayer().getY();
+        int visibleDistance = 3;
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[row][col];
-                if ((row+1 == pX || row-1 == pX) && (col+1 == pY || col-1 == pY)) {
+
+                boolean visible = Math.abs(row - pX) <= visibleDistance && Math.abs(col - pY) <= visibleDistance;
+
+                if (visible) {
                     if (start != null && row == start[1] && col == start[0]) {
                         Rectangle rec = new Rectangle(size, size, Color.BLUE);
+                        rec.setStroke(Color.BLACK);
                         cell.getChildren().add(rec);
                     } else if (end != null && row == end[1] && col == end[0]) {
                         Rectangle rec = new Rectangle(size, size, Color.RED);
+                        rec.setStroke(Color.BLACK);
                         cell.getChildren().add(rec);
                     } else {
                         Rectangle rect = new Rectangle(size, size);
@@ -53,16 +59,21 @@ public class FogVuePane implements View {
                         rect.setStroke(Color.BLACK);
                         cell.getChildren().add(rect);
                     }
-                    if (pX == row && pY == col) {
-                        Circle cir = new Circle((double) size /2, Color.MAGENTA);
-                        cell.getChildren().add(cir);
-                    }
-                }else{
+                } else {
                     Rectangle rect = new Rectangle(size, size);
                     rect.setFill(Color.BLACK);
                     rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
                 }
+
+                // dessiner le joueur toujours (au-dessus)
+                if (pX == row && pY == col) {
+                    Circle cir = new Circle((double) size / 2 - 3, Color.MAGENTA);
+                    cir.setStroke(Color.BLACK);
+                    cir.setStrokeWidth(1);
+                    cell.getChildren().add(cir);
+                }
+
 
                 map.add(cell, row, col);
             }
