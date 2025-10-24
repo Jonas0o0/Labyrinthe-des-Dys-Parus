@@ -64,6 +64,16 @@ public class Game {
         this.player.setY(this.mazeLibre.getStart()[1]);
     }
 
+        public Maze getCurrentMaze(){
+            return this.player.getCurrentMaze();
+        }
+
+        public boolean isFinished(){
+            return this.getCurrentMaze().isFinish();
+        }
+        public void finish(){
+            this.getCurrentMaze().setFinish(true);
+        }
     public void move(Direction direction) { //
 
         int[] currentPlayerCell = new int[]{player.getX(), player.getY()};
@@ -75,10 +85,16 @@ public class Game {
 
         Maze current = this.player.getCurrentMaze(); // recupere le maze courant du joueur
 
-        if (!current.isWall(orientation[0], orientation[1])) {
+        if (!current.isWall(orientation[0], orientation[1]) || !this.isFinished()) {
+            if(orientation==this.getCurrentMaze().getEnd()){
+                player.setX(orientation[0]);
+                player.setY(orientation[1]);
+                this.finish();
+            }
             player.setX(orientation[0]);
             player.setY(orientation[1]);
         }
+        this.notifyAbobserver();
     }
 
     public void save()throws  IOException {

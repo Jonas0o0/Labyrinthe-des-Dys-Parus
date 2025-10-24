@@ -30,7 +30,7 @@ public class Maze {
     boolean isFinish(){
         return finish;
     }
-
+    public void setFinish(boolean finish){this.finish = finish;}
     public void generateMaze(int a){
         generateMaze(a, a, difficulty.getDif());
     }
