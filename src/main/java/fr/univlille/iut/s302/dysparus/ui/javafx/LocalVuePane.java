@@ -31,7 +31,7 @@ public class LocalVuePane implements View {
         Cell[][] mazeGrid = game.getPlayer().getCurrentMaze().getGrid();
         int[] start = game.getPlayer().getCurrentMaze().getStart();
         int[] end = game.getPlayer().getCurrentMaze().getEnd();
-        int size = 15;
+        int size = 25;
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
                 StackPane cell = new StackPane();
@@ -55,14 +55,10 @@ public class LocalVuePane implements View {
             for (int col = -1 ; col <= 1; col++) {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[playerX+row][playerY+col];
-                if (0 == col && 0 == row) {
-                    Rectangle rec = new Rectangle(size, size, Color.WHITE);
-                    Circle cir = new Circle((double) size /2, Color.MAGENTA);
-                    cell.getChildren().addAll(rec,cir);
-                } else if (start != null && row == start[1] && col == start[0]) {
+                if (start != null && playerX+row == start[1] && playerY+col == start[0]) {
                     Rectangle rec = new Rectangle(size, size, Color.BLUE);
                     cell.getChildren().add(rec);
-                } else if (end != null && row == end[1] && col == end[0]) {
+                } else if (end != null && playerX+row == end[1] && playerY+col == end[0]) {
                     Rectangle rec = new Rectangle(size, size, Color.RED);
                     cell.getChildren().add(rec);
                 } else {
@@ -70,6 +66,10 @@ public class LocalVuePane implements View {
                     rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
                     rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
+                }
+                if (0 == col && 0 == row) {
+                    Circle cir = new Circle((double) size /2, Color.MAGENTA);
+                    cell.getChildren().add(cir);
                 }
                 local.add(cell, row+1, col+1);
             }

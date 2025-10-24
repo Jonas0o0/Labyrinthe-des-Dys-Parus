@@ -58,6 +58,7 @@ public class Maze {
             int ex = height - 2, ey = width - 2;
             grid[sx][sy] = Cell.Start;
             this.start = new int[]{sx, sy};
+            this.end = new int[]{ex, ey};
             int x = sx;
             int y = sy;
             while (x != ex || y != ey) {

@@ -85,7 +85,7 @@ public class ModeProgression implements View{
     }
 
     private void onSaveClicked(String saveName, MouseEvent event) {
-        this.game.load(this.game.getPlayer().getNickname(), saveName.split(" ")[1]);
+        this.game=Game.load(this.game.getPlayer().getNickname(), saveName.split(" ")[1]);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         this.lunchGame(stage);
     }

@@ -15,7 +15,7 @@ public class Stage {
     public Stage(){
         count++;
         this.numStage = count;
-        int size = numStage*2+2;
+        int size = numStage*2+10;
         Maze easy = new Maze(size, Difficulty.Easy);
         Maze normal = new Maze(size, Difficulty.Normal);
         Maze hard = new Maze(size, Difficulty.Hard);
