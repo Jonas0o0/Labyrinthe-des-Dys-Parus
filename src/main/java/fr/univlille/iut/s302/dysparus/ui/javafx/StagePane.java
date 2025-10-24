@@ -7,6 +7,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 
@@ -39,6 +40,11 @@ public class StagePane implements View{
         this.stage.setText(label[0]+" "+this.nStage+" : ");
         Maze current = game.getCurrentMaze();
         StackPane[] difficult = new StackPane[]{this.esay, this.medium, this.hard};
+        for(int i=0; i<difficult.length; i++){
+            if(difficult[i] == null){
+                difficult[i] = new StackPane();
+            }
+        }
         for (int i = 0; i < 3; i++) {
             Maze maze = game.getStage().get(this.nStage).getChallenge()[i];
             Node info = difficult[i].getChildren().get(difficult[i].getChildren().size() - 1);
@@ -54,7 +60,15 @@ public class StagePane implements View{
                 }
             }
 
-
+            if (maze.equals(current)) {
+                if (circle instanceof Circle circle1) {
+                    circle1.setFill(Color.BLUE);
+                }
+            }else {
+                if (circle instanceof Circle circle1) {
+                    circle1.setFill(Color.BLACK);
+                }
+            }
         }
     }
 }
