@@ -23,7 +23,7 @@
          <children>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <StackPane fx:id="easy" layoutX="150.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                  <StackPane fx:id="easy" userData="0" onMouseClicked="#handleDifficultyClick" layoutX="150.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
                      <children>
                         <Circle radius="30.0" stroke="BLACK" strokeType="INSIDE" />
                         <Label text="+" textFill="WHITE">
@@ -34,7 +34,7 @@
                      </children>
                   </StackPane>
                   <Line endX="15.0" startX="-15.0" strokeWidth="10.0" />
-                  <StackPane fx:id="medium" layoutX="90.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
+                  <StackPane fx:id="medium" userData="1" onMouseClicked="#handleDifficultyClick"  layoutX="90.0" layoutY="10.0" prefHeight="150.0" prefWidth="200.0">
                      <children>
                         <Circle radius="30.0" stroke="BLACK" strokeType="INSIDE" />
                         <Label text="+" textFill="WHITE">
@@ -45,7 +45,7 @@
                      </children>
                   </StackPane>
                   <Line endX="15.0" layoutX="90.0" layoutY="58.0" startX="-15.0" strokeWidth="10.0" />
-                  <StackPane fx:id="hard" prefHeight="150.0" prefWidth="200.0">
+                  <StackPane fx:id="hard" userData="2" onMouseClicked="#handleDifficultyClick"  prefHeight="150.0" prefWidth="200.0">
                      <children>
                         <Circle radius="30.0" stroke="BLACK" strokeType="INSIDE" />
                         <Label text="+" textFill="WHITE">

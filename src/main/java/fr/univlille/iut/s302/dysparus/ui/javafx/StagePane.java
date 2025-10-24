@@ -9,9 +9,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-
-
-import java.util.ArrayList;
+import javafx.scene.input.MouseEvent;
 
 public class StagePane implements View{
 
@@ -47,7 +45,11 @@ public class StagePane implements View{
         }
         for (int i = 0; i < 3; i++) {
             Maze maze = game.getStage().get(this.nStage).getChallenge()[i];
+<<<<<<< HEAD
             if (!difficult[i].getChildren().isEmpty()) {
+=======
+            if(!difficult[i].getChildren().isEmpty()){
+>>>>>>> refs/remotes/origin/master
                 Node info = difficult[i].getChildren().get(difficult[i].getChildren().size() - 1);
                 Node circle = difficult[i].getChildren().get(0);
 
@@ -55,7 +57,11 @@ public class StagePane implements View{
                     if (info instanceof TextField textField) {
                         textField.setText("✓");
                     }
+<<<<<<< HEAD
                 } else {
+=======
+                }else {
+>>>>>>> refs/remotes/origin/master
                     if (info instanceof TextField textField) {
                         textField.setText("+");
                     }
@@ -65,12 +71,26 @@ public class StagePane implements View{
                     if (circle instanceof Circle circle1) {
                         circle1.setFill(Color.BLUE);
                     }
+<<<<<<< HEAD
                 } else {
+=======
+                }else {
+>>>>>>> refs/remotes/origin/master
                     if (circle instanceof Circle circle1) {
                         circle1.setFill(Color.BLACK);
                     }
                 }
             }
+        }
+    }
+
+    @FXML
+    private void handleDifficultyClick(MouseEvent event) {
+        StackPane source = (StackPane) event.getSource();
+        int difficulty = Integer.parseInt((String) source.getUserData());
+        Maze maze = game.getStage().get(this.nStage).getChallenge()[difficulty];
+        if (!maze.equals(this.game.getCurrentMaze())) {
+            this.game.setCurrent(maze);
         }
     }
 }
