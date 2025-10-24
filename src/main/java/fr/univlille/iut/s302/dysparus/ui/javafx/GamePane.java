@@ -26,56 +26,88 @@ public class GamePane implements View{
     }
 
     public void setModeProgression() {
-        FXMLLoader progressionLoader = new FXMLLoader(getClass().getResource("/fxml/ProgressionPane.fxml"));
-        Parent progressionPane = progressionLoader.load();
-        ProgressionPaneController progressionController = progressionLoader.getController();
-
-        // Charger OmniVuePane.fxml
-        FXMLLoader omniLoader = new FXMLLoader(getClass().getResource("/fxml/OmniVuePane.fxml"));
-        Parent omniPane = omniLoader.load();
-        OmniVueController omniController = omniLoader.getController();
-
-        // Si besoin, passe le game aux sous-contrôleurs
-        progressionController.setGame(game);
-        omniController.setGame(game);
-
-        // Ajoute les deux sous-panes dans la VBox
-        rootVBox.getChildren().addAll(progressionPane, omniPane);
+        this.setStage();
+        this.setVue();
     }
 
     public void setModeLibre(){
+        this.setVue();
+    }
 
+    public void setStage(){
+        try {
+            String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "StagePane.fxml";
+            File fxmlFile = new File(path);
+
+            if (!fxmlFile.exists()) {
+                System.out.println("Le fichier FXML n'existe pas : " + path);
+                System.exit(-1);
+            }
+            FXMLLoader stageLoader = new FXMLLoader();
+            URL fxmlFileUrl = fxmlFile.toURI().toURL();
+            stageLoader.setLocation(fxmlFileUrl);
+
+            Parent stagePane = stageLoader.load();
+
+            StagePane controller = stageLoader.getController();
+            controller.setGame(this.game);
+
+            rootVBox.getChildren().add(stagePane);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public void setVue(){
         FXMLLoader loader = new FXMLLoader();
         String path;
         if (App.vue = "vue1"){
-            path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "OmniVuePane.fxml";
+            try {
+                path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "OmniVuePane.fxml";
+                File fxmlFile = new File(path);
+
+                if (!fxmlFile.exists()) {
+                    System.out.println("Le fichier FXML n'existe pas : " + path);
+                    System.exit(-1);
+                }
+                FXMLLoader omniLoader = new FXMLLoader();
+                URL fxmlFileUrl = fxmlFile.toURI().toURL();
+                omniLoader.setLocation(fxmlFileUrl);
+
+                Parent omniPane = omniLoader.load();
+
+                OmniVuePane controller = omniLoader.getController();
+                controller.setGame(this.game);
+
+                rootVBox.getChildren().add(omniPane);
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }else{
-            path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "ProgressionPane.fxml";
-        }
+            try {
+                path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "LocalVuePane.fxml";
+                File fxmlFile = new File(path);
 
-        File fxmlFile = new File(path);
-        if (!fxmlFile.exists()) {
-            System.out.println("Le fichier FXML n'existe pas : " + path);
-            System.exit(-1);
-        }
-        try {
-            URL fxmlFileUrl = fxmlFile.toURI().toURL();
-            loader.setLocation(fxmlFileUrl);
-            Parent root = loader.load();
+                if (!fxmlFile.exists()) {
+                    System.out.println("Le fichier FXML n'existe pas : " + path);
+                    System.exit(-1);
+                }
+                FXMLLoader localLoader = new FXMLLoader();
+                URL fxmlFileUrl = fxmlFile.toURI().toURL();
+                localLoader.setLocation(fxmlFileUrl);
 
-            GamePane controller = loader.getController();
-            controller.setGame(this.game);
-            controller.setModeProgression();
+                Parent localPane = localLoader.load();
 
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
-            stage.setTitle("Mode Progression");
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
+                LocalVuePane controller = localLoader.getController();
+                controller.setGame(this.game);
+
+                rootVBox.getChildren().add(localPane);
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -83,4 +115,7 @@ public class GamePane implements View{
     public void update(Game model) {
 
     }
+
+
+
 }
