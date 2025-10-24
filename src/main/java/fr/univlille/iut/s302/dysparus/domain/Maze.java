@@ -165,6 +165,55 @@ public class Maze {
         return sb.toString();
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Maze other = (Maze) obj;
+
+        // Comparaison de finish
+        if (this.finish != other.finish) {
+            return false;
+        }
+
+        // Comparaison de difficulty
+        if (this.difficulty != other.difficulty) {
+            return false;
+        }
+
+        // Comparaison des tableaux start et end
+        if (!Arrays.equals(this.start, other.start)) {
+            return false;
+        }
+        if (!Arrays.equals(this.end, other.end)) {
+            return false;
+        }
+
+        // Comparaison de la grille (tableau 2D)
+        if (this.grid == null && other.grid == null) {
+            return true;
+        }
+        if (this.grid == null || other.grid == null) {
+            return false;
+        }
+        if (this.grid.length != other.grid.length) {
+            return false;
+        }
+
+        for (int i = 0; i < this.grid.length; i++) {
+            if (!Arrays.equals(this.grid[i], other.grid[i])) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public static Maze load(String maze){
         String[] parts = maze.split(":");
         Cell[][] grid =new Cell[Integer.parseInt(parts[1])][Integer.parseInt(parts[2])];
