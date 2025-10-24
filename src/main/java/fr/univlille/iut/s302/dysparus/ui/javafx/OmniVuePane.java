@@ -36,7 +36,7 @@ public class OmniVuePane implements View {
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
                 StackPane cell = new StackPane();
-                Cell cellType = mazeGrid[row][col];
+                Cell cellType = mazeGrid[col][row];
                 if (start != null && row == start[1] && col == start[0]) {
                     Rectangle rec = new Rectangle(size, size, Color.BLUE);
                     cell.getChildren().add(rec);

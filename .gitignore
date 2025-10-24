@@ -98,4 +98,4 @@ nb-configuration.xml
 ##############################
 ## Save
 ##############################
-./src/main/resources/Data/Save.json
+.src/main/resources/Data/Save.json
