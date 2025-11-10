@@ -8,7 +8,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.TextField;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Spinner;
+import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TextFormatter;
 import javafx.stage.Stage;
 
@@ -22,7 +24,10 @@ public class ModeLibre implements View{
     private  Game game;
 
     @FXML
-    private TextField width, height, wall;
+    private Spinner<Integer> width, height, wall;
+
+    @FXML
+    private ChoiceBox<String> type;
 
     @Override
     public void setGame(Game game) {
@@ -33,17 +38,30 @@ public class ModeLibre implements View{
 
     @FXML
     private void initialize() {
-        int maxLength = 3;
-        UnaryOperator<TextFormatter.Change> filterInt = change -> {
-            String newText = change.getControlNewText();
-            if (newText.matches("\\d*(\\.\\d*)?")&& newText.length() <= maxLength) {
-                return change;
+        width.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(3, 150, 1)
+        );
+        height.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(3, 150, 1)
+        );
+        wall.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 150, 1)
+        );
+
+        width.setEditable(false);
+        height.setEditable(false);
+        wall.setEditable(false);
+
+        type.getItems().addAll("Aléatoire", "Parfait");
+        type.setValue("Aléatoire"); // valeur par défaut
+
+        type.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            if ("Parfait".equals(newVal)) {
+                wall.setDisable(true);
+            } else {
+                wall.setDisable(false);
             }
-            return null;
-        };
-        width.setTextFormatter(new TextFormatter<>(filterInt));
-        height.setTextFormatter(new TextFormatter<>(filterInt));
-        wall.setTextFormatter(new TextFormatter<>(filterInt));
+        });
     }
 
     @Override
@@ -81,7 +99,7 @@ public class ModeLibre implements View{
 
     @FXML
     public void play(ActionEvent actionEvent) {
-        this.game.startFreePlay(Integer.parseInt(this.width.getText()), Integer.parseInt(this.height.getText()), Double.parseDouble(this.wall.getText()));
+        this.game.startFreePlay(Integer.parseInt(this.width.getPromptText()), Integer.parseInt(this.height.getPromptText()), Double.parseDouble(this.wall.getPromptText()), type.getValue());
 
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         this.game.removeAboObserver(this);
