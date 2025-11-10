@@ -26,8 +26,8 @@ class MazeTest {
     }
 
     @Test
-    void generateMaze_shouldCreateGridWithStartAndEnd() {
-        maze.generateMaze(5);
+    void generatePerfectMaze_shouldCreateGridWithStartAndEnd() {
+        maze.generatePerfectMaze(5);
 
         assertNotNull(maze.grid, "La grille ne doit pas être nulle");
         assertEquals(Cell.Start, maze.getCell(1, 1), "La cellule de départ doit être Start");
@@ -35,8 +35,8 @@ class MazeTest {
     }
 
     @Test
-    void generateMaze_withWidthHeightAndDifficulty() {
-        maze.generateMaze(5, 4, 0.3);
+    void generatePerfectMaze_withWidthHeightAndDifficulty() {
+        maze.generatePerfectMaze(5, 4, 0.3);
         assertEquals(5, maze.getWidth());
         assertEquals(4, maze.getHeight());
         assertTrue(maze.isFinish() || !maze.isFinish(), "La génération ne doit pas planter");

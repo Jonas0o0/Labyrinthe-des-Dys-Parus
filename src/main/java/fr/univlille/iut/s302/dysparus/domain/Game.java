@@ -66,7 +66,7 @@ public class Game {
             throw new IllegalStateException("Game.player non initialisé : appelez game.setPlayer(...) avant startFreePlay()");
         }
         this.mazeLibre = new Maze(width, height);
-        this.mazeLibre.generateMaze(width, height, wall);
+        this.mazeLibre.generatePerfectMaze(width, height, wall);
         this.player.setCurrentMaze(this.mazeLibre);
         this.player.setX(this.mazeLibre.getStart()[0]);
         this.player.setY(this.mazeLibre.getStart()[1]);

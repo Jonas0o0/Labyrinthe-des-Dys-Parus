@@ -23,7 +23,7 @@ public class Maze {
 
     public Maze(int a, Difficulty difficulty){
         this (a, a, difficulty);
-        generateMaze(a,a);
+        generatePerfectMaze(a,a);
     }
 
     public Maze(int a, int b) {
@@ -43,17 +43,70 @@ public class Maze {
     }
     public void setFinish(boolean finish){this.finish = finish;}
     public void setMazecomplet(boolean mazecomplet){this.mazecomplet = mazecomplet;}
-    public void generateMaze(int a){
-        generateMaze(a, a, difficulty.getDif());
+    public void generatePerfectMaze(int a){
+        generatePerfectMaze(a, a, difficulty.getDif());
     }
 
-    public void generateMaze(int a, int b){
-        generateMaze(a, b, difficulty.getDif());
+    public void generatePerfectMaze(int a, int b){
+        generatePerfectMaze(a, b, difficulty.getDif());
     }
     public Difficulty getDifficulty(){
         return this.difficulty ;
     }
-    public void generateMaze(int width, int height, double wallPercentage) {
+
+    public void generateRandomMaze(int width, int height, double wallPercentage) {
+        if (width < 3) width = 3;
+        if (height < 3) height = 3;
+        Random rand = new Random();
+        final int MAX_ATTEMPTS = 200;
+        int attempts = 0;
+
+        int sr = Math.min(1, height - 2);
+        int sc = Math.min(1, width - 2);
+        int er = Math.max(1, height - 2);
+        int ec = Math.max(1, width - 2);
+
+        boolean foundPath = false;
+        while (attempts++ < MAX_ATTEMPTS) {
+            grid = new Cell[height][width];
+            for (int r = 0; r < height; r++) {
+                for (int c = 0; c < width; c++) {
+                    if (r == 0 || c == 0 || r == height - 1 || c == width - 1) {
+                        grid[r][c] = Cell.Wall;
+                    } else {
+                        grid[r][c] = rand.nextDouble() < wallPercentage ? Cell.Wall : Cell.Empty;
+                    }
+                }
+            }
+            grid[sr][sc] = Cell.Start;
+            start = new int[]{sr, sc};
+            grid[er][ec] = Cell.End;
+            end = new int[]{er, ec};
+
+            if (isPath(start, end)) {
+                foundPath = true;
+                break;
+            }
+        }
+
+        if (!foundPath) {
+            if (grid == null || grid.length != height || grid[0].length != width) {
+                grid = new Cell[height][width];
+                for (int r = 0; r < height; r++) {
+                    for (int c = 0; c < width; c++) {
+                        grid[r][c] = Cell.Wall;
+                    }
+                }
+            }
+            grid[sr][sc] = Cell.Start;
+            start = new int[]{sr, sc};
+            grid[er][ec] = Cell.End;
+            end = new int[]{er, ec};
+            carveGuaranteedPath(start, end, rand);
+        }
+    }
+
+    public void generatePerfectMaze(int width, int height, double wallPercentage) {
         do {
             Random rand = new Random();
             if (width < 3) width = 3 - 1;
@@ -73,7 +126,8 @@ public class Maze {
             int[][] dirs = {{-2, 0}, {2, 0}, {0, -2}, {0, 2}};
             while (!stack.isEmpty()) {
                 int[] cur = stack.peek();
-                int r = cur[0], c = cur[1];
+                int r = cur[0];
+                int c = cur[1];
                 List<int[]> neighbors = new ArrayList<>();
                 for (int[] d : dirs) {
                     int nr = r + d[0], nc = c + d[1];
@@ -101,7 +155,36 @@ public class Maze {
         } while (!isPath(start, end));
     }
 
-        private boolean isPath(int[] startPos, int[] endPos) {
+    private void carveGuaranteedPath(int[] startPos, int[] endPos, Random rand) {
+        if (startPos == null || endPos == null) return;
+        int r = startPos[0];
+        int c = startPos[1];
+        int tr = endPos[0];
+        int tc = endPos[1];
+        int h = grid.length;
+        int w = grid[0].length;
+        grid[r][c] = Cell.Start;
+        grid[tr][tc] = Cell.End;
+        while (r != tr || c != tc) {
+            boolean moveRow = (r != tr) && (c == tc || rand.nextBoolean());
+            if (moveRow) {
+                r += Integer.compare(tr, r);
+            } else {
+                c += Integer.compare(tc, c);
+            }
+            if (r >= 0 && r < h && c >= 0 && c < w) {
+                if (!(r == tr && c == tc)) grid[r][c] = Cell.Empty;
+                if (r + 1 < h && rand.nextDouble() < 0.25) grid[r + 1][c] = Cell.Empty;
+                if (r - 1 >= 0 && rand.nextDouble() < 0.25) grid[r - 1][c] = Cell.Empty;
+                if (c + 1 < w && rand.nextDouble() < 0.25) grid[r][c + 1] = Cell.Empty;
+                if (c - 1 >= 0 && rand.nextDouble() < 0.25) grid[r][c - 1] = Cell.Empty;
+            }
+        }
+        grid[startPos[0]][startPos[1]] = Cell.Start;
+        grid[endPos[0]][endPos[1]] = Cell.End;
+    }
+
+    private boolean isPath(int[] startPos, int[] endPos) {
         int h = grid.length;
         int w = grid[0].length;
         boolean[][] visited = new boolean[h][w];
