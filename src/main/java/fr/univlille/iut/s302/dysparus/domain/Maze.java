@@ -15,7 +15,7 @@ public class Maze {
         this.difficulty = difficulty;
         this.start = start;
         this.end = end;
-        this.finish = complet;
+        this.mazecomplet = complet;
     }
     public Maze(Cell[][] grid, Difficulty difficult, int[] start, int[] end) {
         this(grid,difficult,start,end,false);
