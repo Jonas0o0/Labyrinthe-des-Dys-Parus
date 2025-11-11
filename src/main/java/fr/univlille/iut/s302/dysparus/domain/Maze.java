@@ -1,5 +1,7 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import fr.univlille.iut.s302.dysparus.App;
+
 import java.util.*;
 
 public class Maze {
@@ -405,8 +407,7 @@ public class Maze {
             }
         }
         boolean complet= Boolean.parseBoolean(parts[4]);
-        String viewtmp= parts[5];
-        String view=App.VueMap.getValue(viewtmp);
+        String view= parts[5];
         return new Maze(grid, difficulty,start,end,complet,view);
     }
 

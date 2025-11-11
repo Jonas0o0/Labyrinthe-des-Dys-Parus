@@ -17,11 +17,6 @@ public class App extends Application {
     public static String fxmlDir;
     public static String vue;
     public Game game;
-    public static final Map<String, String> vueMap = Map.of(
-            "1", "OmniVue",
-            "2", "FogVue",
-            "3", "LocalVue"
-    );
 
 
     public void start(Stage stage) throws IOException {
