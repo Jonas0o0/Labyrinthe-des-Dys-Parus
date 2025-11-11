@@ -18,7 +18,7 @@ import javafx.stage.Stage;
 import java.io.File;
 import java.net.URL;
 
-public class ModeProgression implements View{
+public class ModeProgression implements View<Game>{
 
     private Game game;
 
@@ -32,7 +32,7 @@ public class ModeProgression implements View{
     private TableColumn<String, String> savesColumn;
 
     @Override
-    public void setGame(Game game) {
+    public void set(Game game) {
         this.game = game;
         this.game.addAboObserver(this);
         this.update(game);
@@ -118,7 +118,7 @@ public class ModeProgression implements View{
             Parent root = loader.load();
 
             GamePane controller = loader.getController();
-            controller.setGame(this.game);
+            controller.set(this.game);
             controller.setModeProgression();
 
             Scene scene = new Scene(root);
@@ -147,7 +147,7 @@ public class ModeProgression implements View{
             Parent root = loader.load();
 
             StartPage controller = loader.getController();
-            controller.setGame(this.game);
+            controller.set(this.game);
 
             Scene scene = new Scene(root);
             stage.setScene(scene);

@@ -11,7 +11,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.input.MouseEvent;
 
-public class StagePane implements View {
+public class StagePane implements View<Game> {
 
     @FXML
     private Label stage;
@@ -22,7 +22,7 @@ public class StagePane implements View {
     private Game game;
     private int nStage;
 
-    public void setGame(Game game) {
+    public void set(Game game) {
         this.game = game;
         this.game.addAboObserver(this);
         this.update(this.game);

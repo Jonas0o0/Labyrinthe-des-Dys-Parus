@@ -5,13 +5,14 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 import fr.univlille.iut.s302.dysparus.App;
+import fr.univlille.iut.s302.dysparus.ui.javafx.GamePane;
 import fr.univlille.iut.s302.dysparus.ui.javafx.View;
 
 import java.io.*;
 import java.lang.reflect.Type;
 import java.util.*;
 
-public class Game {
+public class Game extends AbstractModele {
     private String gameID;
     private Maze mazeLibre;
     private ArrayList<Stage> stage;
@@ -46,19 +47,6 @@ public class Game {
     public Player getPlayer(){
         return this.player;
     }
-
-    public void addAboObserver(View view){
-        this.observers.add(view);
-    }
-    public void removeAboObserver(View view){
-        this.observers.remove(view);
-    }
-    public void notifyAbobserver() {
-        for (View v : new ArrayList<>(observers)) {
-            v.update(this);
-        }
-    }
-
 
 
     public void startFreePlay(int width, int height, Double wall, String type) {
@@ -108,15 +96,15 @@ public class Game {
         this.notifyAbobserver();
     }
     public Maze getCurrentMaze(){
-            return this.player.getCurrentMaze();
-        }
+        return this.player.getCurrentMaze();
+    }
 
-        public boolean isFinished(){
-            return this.getCurrentMaze().isCompleted();
-        }
-        public void finish(){
-            this.getCurrentMaze().setFinish(true);
-        }
+    public boolean isCompleted(){
+        return this.getCurrentMaze().isCompleted();
+    }
+    public void complete(){
+        this.getCurrentMaze().setFinish(true);
+    }
     public void move(Direction direction) {
         int[] currentPlayerCell = new int[]{player.getX(), player.getY()};
         int[] orientation = new int[]{
@@ -290,5 +278,10 @@ public class Game {
         }
         stage.add(newStage);
         player.setCurrentMaze(newStage.getChallenge()[0]);
+    }
+
+    @Override
+    protected Game getThis() {
+        return this;
     }
 }

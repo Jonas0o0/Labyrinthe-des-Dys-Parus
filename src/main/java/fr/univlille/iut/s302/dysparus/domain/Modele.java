@@ -1,16 +1,14 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import fr.univlille.iut.s302.dysparus.ui.javafx.View;
+
 public interface Modele {
-    void setPlayer();
+    void setPlayer(Player player);
     Player getPlayer();
-    void notifyAbobserver();
-    void removeAboObserver();
-    void addAboObserver();
-    void setCurrentMaze();
     Maze getMazeLibre();
-    void setCurrent();
+    void setCurrent(Maze maze);
     Maze getCurrentMaze();
-    boolean isfinish();
-    void finish();
-    void move();
+    boolean isCompleted();
+    void complete();
+    void move(Direction direction);
 }

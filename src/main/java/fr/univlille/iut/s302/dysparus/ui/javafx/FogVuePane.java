@@ -10,7 +10,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
-public class FogVuePane implements View {
+public class FogVuePane implements View<Game> {
 
     private Game game;
 
@@ -78,8 +78,8 @@ public class FogVuePane implements View {
         }
     }
 
-    @Override @FXML
-    public void setGame(Game game){
+    @Override
+    public void set(Game game){
         this.game = game;
         game.addAboObserver(this);
         update(game);

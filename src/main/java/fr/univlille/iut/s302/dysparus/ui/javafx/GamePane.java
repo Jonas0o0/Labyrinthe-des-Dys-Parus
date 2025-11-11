@@ -14,7 +14,7 @@ import javafx.scene.layout.VBox;
 import java.io.File;
 import java.net.URL;
 
-public class GamePane implements View{
+public class GamePane implements View<Game> {
 
     private Game game;
     private Object currentViewController;
@@ -23,7 +23,7 @@ public class GamePane implements View{
     private HBox rootHBox;
 
     @Override
-    public void setGame(Game game) {
+    public void set(Game game) {
         this.game = game;
         this.game.addAboObserver(this);
         this.update(this.game);
@@ -49,7 +49,7 @@ public class GamePane implements View{
             Parent stagePane = stageLoader.load();
 
             ProgressionPane controller = stageLoader.getController();
-            controller.setGame(this.game);
+            controller.set(this.game);
 
             rootHBox.getChildren().add(stagePane);
 
@@ -79,7 +79,7 @@ public class GamePane implements View{
 
                 this.currentViewController = controller;
 
-                controller.setGame(this.game);
+                controller.set(this.game);
 
                 rootHBox.getChildren().add(omniPane);
 
@@ -105,7 +105,7 @@ public class GamePane implements View{
 
                 this.currentViewController = controller;
 
-                controller.setGame(this.game);
+                controller.set(this.game);
 
                 rootHBox.getChildren().add(fogPane);
 
@@ -131,7 +131,7 @@ public class GamePane implements View{
 
                 this.currentViewController = controller;
 
-                controller.setGame(this.game);
+                controller.set(this.game);
 
                 rootHBox.getChildren().add(localPane);
 

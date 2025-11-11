@@ -17,14 +17,14 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 
-public class StartPage implements View{
+public class StartPage implements View<Game>{
 
     private Game game;
 
     @FXML
     private TextField pseudo;
 
-    public void setGame(Game game) {
+    public void set(Game game) {
         this.game = game;
         game.addAboObserver(this);
         this.update(game);
@@ -58,7 +58,7 @@ public class StartPage implements View{
                 Parent root = loader.load();
 
                 ModeProgression controller = loader.getController(); // <- type correct
-                controller.setGame(this.game);
+                controller.set(this.game);
 
                 Scene scene = new Scene(root);
                 stage.setScene(scene);
@@ -89,7 +89,7 @@ public class StartPage implements View{
             Parent root = loader.load();
 
             ModeLibre controller = loader.getController(); // <- type correct
-            controller.setGame(this.game);
+            controller.set(this.game);
 
             Scene scene = new Scene(root);
             stage.setScene(scene);

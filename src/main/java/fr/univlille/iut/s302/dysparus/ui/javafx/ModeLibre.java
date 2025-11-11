@@ -19,7 +19,7 @@ import java.net.URL;
 import java.util.function.UnaryOperator;
 
 
-public class ModeLibre implements View{
+public class ModeLibre implements View<Game>{
 
     private  Game game;
 
@@ -30,7 +30,7 @@ public class ModeLibre implements View{
     private ChoiceBox<String> type;
 
     @Override
-    public void setGame(Game game) {
+    public void set(Game game) {
         this.game = game;
         game.addAboObserver(this);
         this.update(game);
@@ -86,7 +86,7 @@ public class ModeLibre implements View{
             Parent root = loader.load();
 
             StartPage controller = loader.getController();
-            controller.setGame(this.game);
+            controller.set(this.game);
 
             Scene scene = new Scene(root);
             stage.setScene(scene);
@@ -116,7 +116,7 @@ public class ModeLibre implements View{
             Parent root = loader.load();
 
             GamePane controller = loader.getController();
-            controller.setGame(this.game);
+            controller.set(this.game);
 
             Scene scene = new Scene(root);
             stage.setScene(scene);

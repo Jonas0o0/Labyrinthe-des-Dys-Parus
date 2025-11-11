@@ -13,14 +13,14 @@ import java.io.File;
 import java.net.URL;
 import java.util.ArrayList;
 
-public class ProgressionPane implements View {
+public class ProgressionPane implements View<Game> {
 
     private Game game;
 
     @FXML
     private VBox rootVBox;
 
-    public void setGame(Game game) {
+    public void set(Game game) {
         this.game = game;
         this.game.addAboObserver(this);
         this.update(this.game);
@@ -62,7 +62,7 @@ public class ProgressionPane implements View {
 
             StagePane controller = stageLoader.getController();
             controller.setNStage(nStage);
-            controller.setGame(this.game);
+            controller.set(this.game);
 
             rootVBox.getChildren().add(stagePane);
 

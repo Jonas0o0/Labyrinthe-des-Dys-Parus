@@ -12,7 +12,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
-public class LocalVuePane implements View {
+public class LocalVuePane implements View<Game> {
 
     private Game game;
 
@@ -83,7 +83,7 @@ public class LocalVuePane implements View {
 
 
     @Override @FXML
-    public void setGame(Game game){
+    public void set(Game game){
         this.game = game;
         game.addAboObserver(this);
         update(game);

@@ -10,7 +10,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
-public class OmniVuePane implements View {
+public class OmniVuePane implements View<Game> {
 
     private Game game;
 
@@ -20,7 +20,7 @@ public class OmniVuePane implements View {
     @FXML
     private Label info;
 
-    @Override @FXML
+    @Override
     public void update(Game game) {
         this.game = game;
         String win = this.game.getCurrentMaze().isCompleted() ? " Bien joué, tu as gagné ! " : "";
@@ -59,8 +59,8 @@ public class OmniVuePane implements View {
         }
     }
 
-    @Override @FXML
-    public void setGame(Game game){
+    @Override
+    public void set(Game game){
         this.game = game;
         game.addAboObserver(this);
         update(game);
