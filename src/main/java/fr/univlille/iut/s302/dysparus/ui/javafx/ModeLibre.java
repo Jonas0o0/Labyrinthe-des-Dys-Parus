@@ -39,10 +39,10 @@ public class ModeLibre implements View{
     @FXML
     private void initialize() {
         width.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(5, 150, 1)
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 150, 1)
         );
         height.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(5, 150, 1)
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 150, 1)
         );
         wall.setValueFactory(
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 100, 1)
