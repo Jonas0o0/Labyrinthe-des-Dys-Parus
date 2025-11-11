@@ -59,7 +59,6 @@ public class GamePane implements View{
     }
 
     public void setVue(String vue) {
-        FXMLLoader loader = new FXMLLoader();
         String path;
         if (vue.equals("OmniVue")) {
             try {
@@ -160,10 +159,10 @@ public class GamePane implements View{
                     rootHBox.getChildren().removeLast();
                 }
 
-                setVue(vue);
+                this.setVue(vue);
             }
         } else {
-            setVue(vue);
+            this.setVue(vue);
         }
     }
 
