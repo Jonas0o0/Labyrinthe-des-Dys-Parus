@@ -199,6 +199,7 @@ public class Game {
             if(savesForName!=null) {
                 currentSaveall=savesForName;
             }else{
+                System.out.printf("Erreur Ligne 202");
                 return null;
             }
         }catch (IOException e) {
@@ -213,7 +214,7 @@ public class Game {
             }
             idx++;
         }
-        if (loadingSave == null) return null;
+        if (loadingSave == null){ System.out.println("erreur ligne 217");return null;}
         Number n = (Number) loadingSave.get("counter");
         Stage.count= n.intValue();
         String idString=(String )loadingSave.get("gameID");
