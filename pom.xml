@@ -71,7 +71,7 @@
                         <option>--add-modules</option>
                         <option>javafx.controls,javafx.fxml</option>
                     </options>
-                    <commandlineArgs>src/main/resources/fxml vue2</commandlineArgs>
+                    <commandlineArgs>src/main/resources/fxml FogVue</commandlineArgs>
                 </configuration>
             </plugin>
         </plugins>

@@ -17,6 +17,7 @@ import java.net.URL;
 public class GamePane implements View{
 
     private Game game;
+    private Object currentViewController;
 
     @FXML
     private HBox rootHBox;
@@ -65,7 +66,7 @@ public class GamePane implements View{
     public void setVue() {
         FXMLLoader loader = new FXMLLoader();
         String path;
-        if (App.vue.equals("vue1")) {
+        if (App.vue.equals("OmniVue")) {
             try {
                 path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "OmniVuePane.fxml";
                 File fxmlFile = new File(path);
@@ -81,6 +82,9 @@ public class GamePane implements View{
                 Parent omniPane = omniLoader.load();
 
                 OmniVuePane controller = omniLoader.getController();
+
+                this.currentViewController = controller;
+
                 controller.setGame(this.game);
 
                 rootHBox.getChildren().add(omniPane);
@@ -88,7 +92,7 @@ public class GamePane implements View{
             } catch (Exception e) {
                 e.printStackTrace();
             }
-        }else if (App.vue.equals("vue2")) {
+        }else if (App.vue.equals("FogVue")) {
             try {
                 path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "FogVuePane.fxml";
                 File fxmlFile = new File(path);
@@ -104,6 +108,9 @@ public class GamePane implements View{
                 Parent fogPane = omniLoader.load();
 
                 FogVuePane controller = omniLoader.getController();
+
+                this.currentViewController = controller;
+
                 controller.setGame(this.game);
 
                 rootHBox.getChildren().add(fogPane);
@@ -127,6 +134,9 @@ public class GamePane implements View{
                 Parent localPane = localLoader.load();
 
                 LocalVuePane controller = localLoader.getController();
+
+                this.currentViewController = controller;
+
                 controller.setGame(this.game);
 
                 rootHBox.getChildren().add(localPane);
@@ -145,7 +155,21 @@ public class GamePane implements View{
 
     @Override
     public void update(Game model) {
+        String vue = model.getCurrentMaze().getView();
 
+        if (currentViewController != null) {
+            String currentVueName = currentViewController.getClass().getSimpleName();
+
+            if (!(vue + "Pane").equals(currentVueName)) {
+                if (!rootHBox.getChildren().isEmpty()) {
+                    rootHBox.getChildren().removeLast();
+                }
+
+                setVue();
+            }
+        } else {
+            setVue();
+        }
     }
 
     @FXML

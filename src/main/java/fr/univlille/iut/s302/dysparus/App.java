@@ -2,6 +2,7 @@ package fr.univlille.iut.s302.dysparus;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.util.Map;
 
 import fr.univlille.iut.s302.dysparus.domain.Game;
 import fr.univlille.iut.s302.dysparus.ui.javafx.*;
@@ -16,6 +17,12 @@ public class App extends Application {
     public static String fxmlDir;
     public static String vue;
     public Game game;
+    public static final Map<String, String> vueMap = Map.of(
+            "1", "OmniVue",
+            "2", "FogVue",
+            "3", "LocalVue"
+    );
+
 
     public void start(Stage stage) throws IOException {
         this.game = new Game();
@@ -60,7 +67,7 @@ public class App extends Application {
             vue = args[1];
         } catch (ArrayIndexOutOfBoundsException e) {
             fxmlDir = "src"+File.separator+"main"+File.separator+"resources" + File.separator + "fxml";
-            vue = "vue2";
+            vue = "FogVue";
         }
         Application.launch(args);
     }

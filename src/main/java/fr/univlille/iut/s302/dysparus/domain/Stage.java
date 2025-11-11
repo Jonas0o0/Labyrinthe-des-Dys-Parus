@@ -20,9 +20,9 @@ public class Stage {
         count++;
         this.numStage = count;
         int size = numStage*2+10;
-        Maze easy = new Maze(size, Difficulty.Easy);
-        Maze normal = new Maze(size, Difficulty.Normal);
-        Maze hard = new Maze(size, Difficulty.Hard);
+        Maze easy = new Maze(size, Difficulty.Easy, vue);
+        Maze normal = new Maze(size, Difficulty.Normal, vue);
+        Maze hard = new Maze(size, Difficulty.Hard, vue);
         easy.generatePerfectMaze(size, size, Difficulty.Easy.getDif());
         normal.generatePerfectMaze(size, size, Difficulty.Normal.getDif());
         hard.generatePerfectMaze(size, size, Difficulty.Hard.getDif());
