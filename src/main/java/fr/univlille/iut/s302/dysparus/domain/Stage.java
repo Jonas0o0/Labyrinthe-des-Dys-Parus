@@ -1,5 +1,7 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import fr.univlille.iut.s302.dysparus.App;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -8,8 +10,13 @@ public class Stage {
     protected static int count=0;
     private final Maze[] challenge;
     private final int numStage;
+    private String vue;
 
-    public Stage(){
+    public Stage() {
+        this(App.vue);
+    }
+
+    public Stage(String vue){
         count++;
         this.numStage = count;
         int size = numStage*2+10;
@@ -19,7 +26,6 @@ public class Stage {
         easy.generatePerfectMaze(size, size, Difficulty.Easy.getDif());
         normal.generatePerfectMaze(size, size, Difficulty.Normal.getDif());
         hard.generatePerfectMaze(size, size, Difficulty.Hard.getDif());
-
         this.challenge = new Maze[]{easy, normal, hard};
     }
 
