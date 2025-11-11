@@ -56,7 +56,7 @@ public class Stage {
             if (maze.isCompleted()) {
                 stageSave.add(maze.save());
             }else{
-                stageSave.add("0");
+                stageSave.add("0:"+maze.getView());
             }
 
         }
@@ -73,9 +73,9 @@ public class Stage {
                 String data = value.get(i);
                 Difficulty diff = Difficulty.values()[i];
 
-                if ("0".equals(data)) {
+                if (data.split(":")[0].equals("0")) {
                     int size = numStage * 2 + 10;
-                    mazes[i] = new Maze(size, diff);
+                    mazes[i] = new Maze(size, diff, data.split(":")[1]);
                     mazes[i].generatePerfectMaze(size, size, diff.getDif());
                 } else {
                     mazes[i] = Maze.load(data, numStage, i);
