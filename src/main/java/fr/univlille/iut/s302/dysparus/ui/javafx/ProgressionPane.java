@@ -35,7 +35,9 @@ public class ProgressionPane implements View {
         }
         ArrayList<Stage> stages = game.getStage();
         for (int i  = 0; i < stages.size(); i++) {
-            addStage(i);
+            if (i != 0 && stages.get(i).canGoNext()){
+                addStage(i);
+            }
         }
     }
 
