@@ -117,7 +117,6 @@ public class ModeLibre implements View{
 
             GamePane controller = loader.getController();
             controller.setGame(this.game);
-            controller.setModeLibre();
 
             Scene scene = new Scene(root);
             stage.setScene(scene);

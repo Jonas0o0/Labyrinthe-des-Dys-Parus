@@ -31,11 +31,6 @@ public class GamePane implements View{
 
     public void setModeProgression() {
         this.setStage();
-        this.setVue();
-    }
-
-    public void setModeLibre(){
-        this.setVue();
     }
 
     public void setStage(){
@@ -63,10 +58,10 @@ public class GamePane implements View{
         }
     }
 
-    public void setVue() {
+    public void setVue(String vue) {
         FXMLLoader loader = new FXMLLoader();
         String path;
-        if (App.vue.equals("OmniVue")) {
+        if (vue.equals("OmniVue")) {
             try {
                 path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "OmniVuePane.fxml";
                 File fxmlFile = new File(path);
@@ -92,7 +87,7 @@ public class GamePane implements View{
             } catch (Exception e) {
                 e.printStackTrace();
             }
-        }else if (App.vue.equals("FogVue")) {
+        }else if (vue.equals("FogVue")) {
             try {
                 path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "FogVuePane.fxml";
                 File fxmlFile = new File(path);
@@ -165,10 +160,10 @@ public class GamePane implements View{
                     rootHBox.getChildren().removeLast();
                 }
 
-                setVue();
+                setVue(vue);
             }
         } else {
-            setVue();
+            setVue(vue);
         }
     }
 
