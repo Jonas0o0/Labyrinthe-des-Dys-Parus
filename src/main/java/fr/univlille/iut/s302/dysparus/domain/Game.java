@@ -60,27 +60,41 @@ public class Game {
 
 
 
-    public void startFreePlay(int width, int height, Double wall,String type){
+    public void startFreePlay(int width, int height, Double wall, String type) {
 
-            this.player = new Player("");
-            if (this.player == null) {
-                throw new IllegalStateException("Game.player non initialisé : appelez game.setPlayer(...) avant startFreePlay()");
-            }
+        this.player = new Player("");
+        if (this.player == null) {
+            throw new IllegalStateException("Game.player non initialisé : appelez game.setPlayer(...) avant startFreePlay()");
+        }
+
         if(type.equals("Parfait")) {
             this.mazeLibre = new Maze(width, height);
             this.mazeLibre.generatePerfectMaze(width, height, wall);
+            this.setCurrentMaze(this.mazeLibre);        // <-- ajouté
             this.player.setCurrentMaze(this.mazeLibre);
-            this.player.setX(this.mazeLibre.getStart()[0]);
-            this.player.setY(this.mazeLibre.getStart()[1]);
-        }else if(type.equals("PasParfait")){
+            int[] start = this.mazeLibre.getStart();
+            if (start == null) {
+                throw new IllegalStateException("Start du labyrinthe non défini !");
+            }
+            this.player.setX(start[1]); // colonne = x
+            this.player.setY(start[0]); // ligne = y
+        } else if(type.equals("PasParfait")){
             this.mazeLibre = new Maze(width, height);
             this.mazeLibre.generateRandomMaze(width, height, wall);
+            this.setCurrentMaze(this.mazeLibre);        // <-- ajouté
             this.player.setCurrentMaze(this.mazeLibre);
-            this.player.setX(this.mazeLibre.getStart()[0]);
-            this.player.setY(this.mazeLibre.getStart()[1]);
+            int[] start = this.mazeLibre.getStart();
+            if (start == null) {
+                throw new IllegalStateException("Start du labyrinthe non défini !");
+            }
+            this.player.setX(start[1]); // colonne = x
+            this.player.setY(start[0]); // ligne = y
         }
-
     }
+
+    public void setCurrentMaze(Maze mazeLibre) { this.mazeLibre=mazeLibre;}
+
+    public Maze getMazeLibre(){return this.mazeLibre;}
 
     public void setCurrent(Maze newCurrent){
         this.player.setCurrentMaze(newCurrent);

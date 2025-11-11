@@ -68,7 +68,7 @@ public class Maze {
 
         boolean foundPath = false;
         while (attempts++ < MAX_ATTEMPTS) {
-            grid = new Cell[height][width];
+            this.grid = new Cell[height][width];
             for (int r = 0; r < height; r++) {
                 for (int c = 0; c < width; c++) {
                     if (r == 0 || c == 0 || r == height - 1 || c == width - 1) {
@@ -78,10 +78,10 @@ public class Maze {
                     }
                 }
             }
-            grid[sr][sc] = Cell.Start;
-            start = new int[]{sr, sc};
-            grid[er][ec] = Cell.End;
-            end = new int[]{er, ec};
+            this.grid[sr][sc] = Cell.Start;
+            this.start = new int[]{sr, sc};
+            this.grid[er][ec] = Cell.End;
+            this.end = new int[]{er, ec};
 
             if (isPath(start, end)) {
                 foundPath = true;
