@@ -87,7 +87,7 @@ public class ModeProgression implements View{
     private void onSaveClicked(String saveName, MouseEvent event) {
         this.game=Game.load(this.game.getPlayer().getNickname(), saveName.split(" ")[1]);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        this.lunchGame(stage);
+        this.launchGame(stage);
     }
 
     @FXML
@@ -98,10 +98,10 @@ public class ModeProgression implements View{
         }
         this.game.startModeProgression(nbGames);
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-        this.lunchGame(stage);
+        this.launchGame(stage);
     }
 
-    void lunchGame(Stage stage) {
+    void launchGame(Stage stage) {
         if (this.game != null) {
             this.game.removeAboObserver(this);
         }
