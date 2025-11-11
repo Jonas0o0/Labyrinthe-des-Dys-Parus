@@ -100,7 +100,7 @@ public class ModeLibre implements View{
     @FXML
     public void play(ActionEvent actionEvent) {
         this.game.startFreePlay(this.width.getValue(),this.height.getValue(),this.wall.getValue().doubleValue()/100, type.getValue());
-        this.game.setCurrentMaze(this.game.getMazeLibre());
+        this.game.setCurrent(this.game.getMazeLibre());
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         this.game.removeAboObserver(this);
         FXMLLoader loader = new FXMLLoader();

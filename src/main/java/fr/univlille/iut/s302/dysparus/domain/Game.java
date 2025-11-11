@@ -71,7 +71,7 @@ public class Game {
         if(type.equals("Parfait")) {
             this.mazeLibre = new Maze(width, height, App.vue);
             this.mazeLibre.generatePerfectMaze(width, height, wall);
-            this.setCurrentMaze(this.mazeLibre);        // <-- ajouté
+            this.setCurrent(this.mazeLibre);        // <-- ajouté
             this.player.setCurrentMaze(this.mazeLibre);
             int[] start = this.mazeLibre.getStart();
             if (start == null) {
@@ -82,7 +82,7 @@ public class Game {
         } else if(type.equals("Aléatoire")){
             this.mazeLibre = new Maze(width, height,App.vue);
             this.mazeLibre.generateRandomMaze(width, height, wall);
-            this.setCurrentMaze(this.mazeLibre);        // <-- ajouté
+            this.setCurrent(this.mazeLibre);        // <-- ajouté
             this.player.setCurrentMaze(this.mazeLibre);
             int[] start = this.mazeLibre.getStart();
             if (start == null) {
@@ -92,8 +92,6 @@ public class Game {
             this.player.setY(start[0]); // ligne = y
         }
     }
-
-    public void setCurrentMaze(Maze mazeLibre) { this.player.setCurrentMaze(mazeLibre);}
 
     public Maze getMazeLibre(){return this.mazeLibre;}
 
