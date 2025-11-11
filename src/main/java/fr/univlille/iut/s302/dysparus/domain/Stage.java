@@ -10,7 +10,6 @@ public class Stage {
     protected static int count=0;
     private final Maze[] challenge;
     private final int numStage;
-    private String vue;
 
     public Stage() {
         this(App.vue);
@@ -76,7 +75,7 @@ public class Stage {
                 if (data.split(":")[0].equals("0")) {
                     int size = numStage * 2 + 10;
                     mazes[i] = new Maze(size, diff, data.split(":")[1]);
-                    mazes[i].generatePerfectMaze(size, size, diff.getDif());
+                    mazes[i].generatePerfectMaze(size, size, diff.getDif()); // attention , soucis logique
                 } else {
                     mazes[i] = Maze.load(data, numStage, i);
                 }
