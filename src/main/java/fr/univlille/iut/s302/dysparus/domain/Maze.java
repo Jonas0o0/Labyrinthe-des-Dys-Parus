@@ -9,30 +9,32 @@ public class Maze {
     Difficulty difficulty;
     private int[] start;
     private int[] end;
+    private String view;
 
-    public Maze(Cell[][] grid, Difficulty difficulty, int [] start, int[] end, boolean complet) {
+    public Maze(Cell[][] grid, Difficulty difficulty, int [] start, int[] end, boolean complet,String view) {
         this.grid = grid;
         this.difficulty = difficulty;
         this.start = start;
         this.end = end;
         this.mazecomplet = complet;
+        this.view=view;
     }
-    public Maze(Cell[][] grid, Difficulty difficult, int[] start, int[] end) {
-        this(grid,difficult,start,end,false);
+    public Maze(Cell[][] grid, Difficulty difficult, int[] start, int[] end,String view) {
+        this(grid,difficult,start,end,false,view);
     }
 
-    public Maze(int a, Difficulty difficulty){
-        this (a, a, difficulty);
+    public Maze(int a, Difficulty difficulty,String view) {
+        this (a, a, difficulty,view);
         generatePerfectMaze(a,a);
     }
 
-    public Maze(int a, int b) {
-        this.grid = new Cell[a][b];
-    }
-
-    public Maze(int a, int b, Difficulty difficulty) {
+    public Maze(int a, int b, Difficulty difficulty,String view) {
         this.grid = new Cell[a][b];
         this.difficulty = difficulty;
+        this.view=view;
+    }
+    public Maze(int a,int b){
+        this.grid = new Cell[a][b];
     }
 
     public boolean isFinish(){
@@ -40,6 +42,12 @@ public class Maze {
     }
     public boolean isCompleted(){
         return mazecomplet;
+    }
+    public String getView(){
+        return this.view;
+    }
+    public void setView(String view){
+        this.view = view;
     }
     public void setFinish(boolean finish){this.finish = finish;}
     public void setMazecomplet(boolean mazecomplet){this.mazecomplet = mazecomplet;}
@@ -246,6 +254,8 @@ public class Maze {
         }
         finalSave.append(":");
         finalSave.append(this.isCompleted());
+        finalSave.append(":");
+        finalSave.append(this.view);
         return finalSave.toString();
     }
 
@@ -341,7 +351,10 @@ public class Maze {
                 }
             }
         }
-        return new Maze(grid, difficulty,start,end);
+
+        String view =parts[5];
+
+        return new Maze(grid, difficulty,start,end,view);
 
     }
 
@@ -358,7 +371,8 @@ public class Maze {
                 case 3 -> difficulty = Difficulty.Hard;
                 default -> difficulty = Difficulty.Normal;
             }
-            return new Maze(size, size, difficulty);
+            String view= "OmniVue";
+            return new Maze(size, size, difficulty,view);
 
             }
 
@@ -389,9 +403,11 @@ public class Maze {
                     end = new int[]{i, j};
                 }
             }
-            }
-            boolean complet= Boolean.parseBoolean(parts[4]);
-            return new Maze(grid, difficulty,start,end,complet);
+        }
+        boolean complet= Boolean.parseBoolean(parts[4]);
+        String viewtmp= parts[5];
+        String view=App.VueMap.getValue(viewtmp);
+        return new Maze(grid, difficulty,start,end,complet,view);
     }
 
 
