@@ -50,12 +50,12 @@ public class StagePane implements View {
                     Node info = difficult[i].getChildren().getLast();
                     Node circle = difficult[i].getChildren().getFirst();
 
-                    if (maze.isFinish()) {
-                        if (info instanceof TextField textField) {
+                    if (maze.isCompleted()) {
+                        if (info instanceof Label textField) {
                             textField.setText("✓");
                         }
                     } else {
-                        if (info instanceof TextField textField) {
+                        if (info instanceof Label textField) {
                             textField.setText("+");
                         }
                     }
