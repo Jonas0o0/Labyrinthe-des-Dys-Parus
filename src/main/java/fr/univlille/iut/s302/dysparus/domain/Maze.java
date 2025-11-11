@@ -35,8 +35,9 @@ public class Maze {
         this.difficulty = difficulty;
         this.view=view;
     }
-    public Maze(int a,int b){
+    public Maze(int a,int b,String view){
         this.grid = new Cell[a][b];
+        this.view=view;
     }
 
     public boolean isFinish(){
@@ -121,9 +122,9 @@ public class Maze {
             Random rand = new Random();
             if (width < 5) width = 5 - 1;
             if (height < 5) height = 5;
-            grid = new Cell[height-1][width-1];
-            for (int r = 0; r < height-1; r++) {
-                for (int c = 0; c < width-1; c++) {
+            grid = new Cell[height][width];
+            for (int r = 0; r < height; r++) {
+                for (int c = 0; c < width; c++) {
                     grid[r][c] = Cell.Wall;
                 }
             }
@@ -160,7 +161,7 @@ public class Maze {
             }
             grid[1][1] = Cell.Start;
             start = new int[]{1, 1};
-            grid[height - 3][width - 3] = Cell.End;
+            grid[height - 1][width-1] = Cell.End;
             end = new int[]{height - 3, width - 3};
         } while (!isPath(start, end));
     }

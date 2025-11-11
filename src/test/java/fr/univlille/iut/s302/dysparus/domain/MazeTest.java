@@ -1,5 +1,6 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import fr.univlille.iut.s302.dysparus.App;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -7,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class MazeTest {
     private Maze maze;
+    private String vue="OmniVue";
 
     private Maze createMaze(Cell[][] grid, Difficulty difficulty) {
         int[] start = null;
@@ -17,12 +19,12 @@ class MazeTest {
                 if (grid[i][j] == Cell.End) end = new int[]{i, j};
             }
         }
-        return new Maze(grid, difficulty, start, end);
+        return new Maze(grid, difficulty, start, end, vue);
     }
 
     @BeforeEach
     void setUp() {
-        maze = new Maze(5, Difficulty.Easy);
+        maze = new Maze(5, Difficulty.Easy,vue);
     }
 
     @Test

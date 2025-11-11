@@ -4,6 +4,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
+import fr.univlille.iut.s302.dysparus.App;
 import fr.univlille.iut.s302.dysparus.ui.javafx.View;
 
 import java.io.*;
@@ -68,7 +69,7 @@ public class Game {
         }
 
         if(type.equals("Parfait")) {
-            this.mazeLibre = new Maze(width, height);
+            this.mazeLibre = new Maze(width, height, App.vue);
             this.mazeLibre.generatePerfectMaze(width, height, wall);
             this.setCurrentMaze(this.mazeLibre);        // <-- ajouté
             this.player.setCurrentMaze(this.mazeLibre);
@@ -79,7 +80,7 @@ public class Game {
             this.player.setX(start[1]); // colonne = x
             this.player.setY(start[0]); // ligne = y
         } else if(type.equals("Aléatoire")){
-            this.mazeLibre = new Maze(width, height);
+            this.mazeLibre = new Maze(width, height,App.vue);
             this.mazeLibre.generateRandomMaze(width, height, wall);
             this.setCurrentMaze(this.mazeLibre);        // <-- ajouté
             this.player.setCurrentMaze(this.mazeLibre);

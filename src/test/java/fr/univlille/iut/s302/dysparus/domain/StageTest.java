@@ -1,5 +1,6 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import fr.univlille.iut.s302.dysparus.App;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Array;
@@ -8,11 +9,12 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class StageTest {
+    private String vue="OmniVue";
     @Test
     void canGoNext_shouldReturnTrueIfAtLeastOneMazeFinished() {
-        Maze easy = new Maze(3, Difficulty.Easy);
-        Maze normal = new Maze(3, Difficulty.Normal);
-        Maze hard = new Maze(3, Difficulty.Hard);
+        Maze easy = new Maze(3, Difficulty.Easy, vue);
+        Maze normal = new Maze(3, Difficulty.Normal,vue);
+        Maze hard = new Maze(3, Difficulty.Hard,vue);
 
         // Simule un seul labyrinthe terminé
         normal.setFinish(true);
@@ -25,9 +27,9 @@ class StageTest {
 
     @Test
     void canGoNext_shouldReturnFalseIfNoMazeFinished() {
-        Maze easy = new Maze(3, Difficulty.Easy);
-        Maze normal = new Maze(3, Difficulty.Normal);
-        Maze hard = new Maze(3, Difficulty.Hard);
+        Maze easy = new Maze(3, Difficulty.Easy,vue);
+        Maze normal = new Maze(3, Difficulty.Normal,vue);
+        Maze hard = new Maze(3, Difficulty.Hard,vue);
 
         Stage stage = new Stage(new Maze[]{easy, normal, hard}, 2);
 
@@ -36,9 +38,9 @@ class StageTest {
     }
     @Test
     void save_shouldReturnSavedStringsForFinishedMazesAndZeroForOthers() {
-        Maze easy = new Maze(3, Difficulty.Easy);
-        Maze normal = new Maze(3, Difficulty.Normal);
-        Maze hard = new Maze(3, Difficulty.Hard);
+        Maze easy = new Maze(3, Difficulty.Easy,vue);
+        Maze normal = new Maze(3, Difficulty.Normal,vue);
+        Maze hard = new Maze(3, Difficulty.Hard,vue);
 
         // Marquer easy et hard comme terminés, normal non terminé
         easy.setFinish(true);
