@@ -28,7 +28,7 @@ public class Player {
 
     public void setX(int x) {this.x = x;}
 
-    public Maze getCurrentMaze() {return currentMaze;}
+    public Maze getCurrentMaze() {return this.currentMaze;}
 
     public int getScore() {return score;}
     public void setScore(int score) {this.score = score;}

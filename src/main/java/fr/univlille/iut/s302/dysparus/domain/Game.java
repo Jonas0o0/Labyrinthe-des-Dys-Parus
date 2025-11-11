@@ -78,7 +78,7 @@ public class Game {
             }
             this.player.setX(start[1]); // colonne = x
             this.player.setY(start[0]); // ligne = y
-        } else if(type.equals("PasParfait")){
+        } else if(type.equals("Aléatoire")){
             this.mazeLibre = new Maze(width, height);
             this.mazeLibre.generateRandomMaze(width, height, wall);
             this.setCurrentMaze(this.mazeLibre);        // <-- ajouté
@@ -92,7 +92,7 @@ public class Game {
         }
     }
 
-    public void setCurrentMaze(Maze mazeLibre) { this.mazeLibre=mazeLibre;}
+    public void setCurrentMaze(Maze mazeLibre) { this.player.setCurrentMaze(mazeLibre);}
 
     public Maze getMazeLibre(){return this.mazeLibre;}
 
