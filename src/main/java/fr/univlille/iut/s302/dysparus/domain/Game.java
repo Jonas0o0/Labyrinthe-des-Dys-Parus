@@ -60,16 +60,26 @@ public class Game {
 
 
 
-    public void startFreePlay(int width, int height, Double wall){
-        this.player=new Player("");
-        if (this.player == null) {
-            throw new IllegalStateException("Game.player non initialisé : appelez game.setPlayer(...) avant startFreePlay()");
+    public void startFreePlay(int width, int height, Double wall,String type){
+
+            this.player = new Player("");
+            if (this.player == null) {
+                throw new IllegalStateException("Game.player non initialisé : appelez game.setPlayer(...) avant startFreePlay()");
+            }
+        if(type.equals("Parfait")) {
+            this.mazeLibre = new Maze(width, height);
+            this.mazeLibre.generatePerfectMaze(width, height, wall);
+            this.player.setCurrentMaze(this.mazeLibre);
+            this.player.setX(this.mazeLibre.getStart()[0]);
+            this.player.setY(this.mazeLibre.getStart()[1]);
+        }else if(type.equals("PasParfait")){
+            this.mazeLibre = new Maze(width, height);
+            this.mazeLibre.generateRandomMaze(width, height, wall);
+            this.player.setCurrentMaze(this.mazeLibre);
+            this.player.setX(this.mazeLibre.getStart()[0]);
+            this.player.setY(this.mazeLibre.getStart()[1]);
         }
-        this.mazeLibre = new Maze(width, height);
-        this.mazeLibre.generatePerfectMaze(width, height, wall);
-        this.player.setCurrentMaze(this.mazeLibre);
-        this.player.setX(this.mazeLibre.getStart()[0]);
-        this.player.setY(this.mazeLibre.getStart()[1]);
+
     }
 
     public void setCurrent(Maze newCurrent){
