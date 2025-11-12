@@ -12,7 +12,7 @@ import java.io.*;
 import java.lang.reflect.Type;
 import java.util.*;
 
-public class Game extends AbstractModele {
+public class Game extends AbstractModele<Game> {
     private String gameID;
     private Maze mazeLibre;
     private ArrayList<Stage> stage;
