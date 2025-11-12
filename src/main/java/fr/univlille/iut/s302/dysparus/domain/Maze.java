@@ -287,7 +287,7 @@ public class Maze {
 
     String save(){
         StringBuilder finalSave = new StringBuilder();
-        int difficultyValue = (int)this.difficulty.getDif()/25;
+        int difficultyValue = (this.difficulty != null) ? (int)this.difficulty.getDif()/25 : 2;
         int largeur = this.grid.length;
         int longueur = this.grid[0].length;
         finalSave.append(difficultyValue).append(":").append(largeur).append(":").append(longueur).append(":");
@@ -379,7 +379,7 @@ public class Maze {
             case "1" -> difficulty = Difficulty.Easy;
             case "2" -> difficulty = Difficulty.Normal;
             case "3" -> difficulty = Difficulty.Hard;
-            default -> difficulty = null;
+            default -> difficulty = Difficulty.Normal; // Valeur par défaut sinon crash !
         }
 
         Cell[][] grid = new Cell[height][width];
@@ -432,7 +432,7 @@ public class Maze {
             case "1" -> difficulty = Difficulty.Easy;
             case "2" -> difficulty = Difficulty.Normal;
             case "3" -> difficulty = Difficulty.Hard;
-            default -> difficulty = null;
+            default -> difficulty = Difficulty.Normal; // Valeur par défaut au lieu de null
         }
 
         Cell[][] grid = new Cell[height][width];

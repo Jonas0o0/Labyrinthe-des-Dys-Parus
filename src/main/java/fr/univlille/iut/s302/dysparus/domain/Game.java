@@ -121,11 +121,13 @@ public class Game extends AbstractModele<Game> {
                     player.setX(orientation[0]);
                     player.setY(orientation[1]);
                     player.setScore(player.getScore() + 1);
-                    System.out.println(end);
+                    System.out.println(Arrays.toString(end));
                     if (player.getX() == end[0] && player.getY() == end[1]) {
                         current.setMazecomplet(true);
-                        player.setScore(player.getScore() + (int)current.difficulty.getDif() - 20);
-                        if(this.stage.getLast().canGoNext()){
+                        if (current.difficulty != null) {
+                            player.setScore(player.getScore() + (int)current.difficulty.getDif() - 20);
+                        }
+                        if(this.stage != null && !this.stage.isEmpty() && this.stage.getLast().canGoNext()){
                             stage.add(new Stage());
                         }
                     }
@@ -154,8 +156,10 @@ public class Game extends AbstractModele<Game> {
         saveEntry.put("position", position);
         saveEntry.put("score", player.getScore());
         Map<String, ArrayList<String>> stageMap = new LinkedHashMap<>();
-        for (Stage st : stage) {
-            stageMap.put(String.valueOf(st.getNumStage()), st.save());
+        if (stage != null) {
+            for (Stage st : stage) {
+                stageMap.put(String.valueOf(st.getNumStage()), st.save());
+            }
         }
         saveEntry.put("stage", stageMap);
         saveEntry.put("currentMaze", player.getCurrentMaze().save());
