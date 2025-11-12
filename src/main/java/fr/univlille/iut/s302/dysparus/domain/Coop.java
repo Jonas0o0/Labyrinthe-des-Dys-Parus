@@ -1,13 +1,29 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import fr.univlille.iut.s302.dysparus.netwok.Host;
+import fr.univlille.iut.s302.dysparus.netwok.Network;
+
 public class Coop extends AbstractModele<Coop> {
     Player[] player;
     Maze currentMaze;
+    boolean Host;
+    private Network network;
 
 
-    public Coop(Maze maze, Player[] player) {
+    public Coop(Maze maze, Player[] player,boolean host ,Network network) {
         this.currentMaze = maze;
         this.player = player;
+        this.network = network;
+        if(network instanceof Host){
+            this.Host = true;
+        }
+    }
+
+    public void setHost(boolean host) {
+        Host = host;
+    }
+    public boolean isHost() {
+        return Host;
     }
 
     public void setPlayers(Player[] player) {
@@ -39,46 +55,68 @@ public class Coop extends AbstractModele<Coop> {
 
     @Override
     public void move(Direction direction) {
-    }
+        Player currentPlayer;
+        if(Host){
+            currentPlayer = this.player[0];
+        }else{
+            currentPlayer = this.player[1];
+        }
+        int[] currentPlayerCell = new int[]{currentPlayer.getX(), currentPlayer.getY()};
+        int[] orientation = new int[]{
+                currentPlayerCell[0] + direction.getDir()[0],
+                currentPlayerCell[1] + direction.getDir()[1]
+        };
 
-    public void refreshPosition(int x, int y, int n) {
-        this.player[n].setX(x);
-        this.player[n].setY(y);
-    }
+        Maze current = this.getCurrentMaze();
+        int[] end = current.getEnd();
+        if (orientation[0] >= 0 && orientation[0] < current.getHeight()
+                && orientation[1] >= 0 && orientation[1] < current.getWidth()) {
+            if (!current.getMazecomplet()) {
+                if (!current.isWall(orientation[0], orientation[1])) {
+                    currentPlayer.setX(orientation[0]);
+                    currentPlayer.setY(orientation[1]);
+                    network.envoyer(coordtoMessage());
+                    currentPlayer.setScore(currentPlayer.getScore() + 1);
+                    System.out.println(end);
+                    if (currentPlayer.getX() == end[0] && currentPlayer.getY() == end[1]) {
+                        current.setMazecomplet(true);
+                        currentPlayer.setScore(currentPlayer.getScore() + (int)current.difficulty.getDif() - 20);
+                    }
 
-    public void sendWhoPlayer(Player player) {
-        for (int i = 0; i < this.player.length; i++) {
-            if (this.player[i] == player) {
-                refreshPosition(player.getX(), player.getY(), i);
-                break;
+                }
             }
+            this.notifyAbobserver();
         }
     }
 
-    public boolean isThereWinner() {
-        int[] end = this.currentMaze.getEnd();
-        for (Player p : player) {
-            int[] pos = {p.getX(), p.getY()};
-            if (pos[0] == end[0] && pos[1] == end[1]) {
-                return true;
-            }
+    public void refreshPosition(int[] i) {
+        int n;
+        if(Host){
+            n=1;
+        }else{
+            n=0;
         }
-        return false;
+        this.player[n].setX(i[0]);
+        this.player[n].setY(i[1]);
     }
-
     public int[] receveidStringtoCoords(String msg) {
-        String[] parts = msg.split(",");
+        String[] parts = msg.split(":");
         int x = Integer.parseInt(parts[0]);
         int y = Integer.parseInt(parts[1]);
         return new int[]{x, y};
     }
-    public String sendMessage(String nickname) {
-        for (Player p : player) {
-            if (p.getNickname().equals(nickname)) {
-                String msg= p.getX() + "," + p.getY();
-                return msg;
-            }
+    public String coordtoMessage() {
+        int n;
+        if (Host) {
+            n=0;
+        }else{
+            n=1;
         }
-        return null;
+            Player p=player[n];
+            String msg= "2:"+p.getX() + ":" + p.getY();
+            return msg;
+
+        }
     }
-}
+
+
