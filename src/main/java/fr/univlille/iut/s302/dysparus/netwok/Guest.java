@@ -9,9 +9,9 @@ public class Guest {
     private static BufferedReader in;
     private static boolean running = false;
 
-    public static void main(String[] args) {
+    public static void start(String ip) {
         try {
-            socket = new Socket("127.0.0.1", 42519); // 4: D 25: Y 19: S
+            socket = new Socket(ip, 42519); // 4: D 25: Y 19: S
             running = true;
             System.out.println("[Client] Connecté au serveur.");
 

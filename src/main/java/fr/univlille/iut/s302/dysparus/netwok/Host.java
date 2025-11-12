@@ -10,7 +10,7 @@ public class Host {
     private static BufferedReader in;
     private static boolean running = false;
 
-    public static void main(String[] args) {
+    public static void start() {
         try {
             serverSocket = new ServerSocket(42519); // 4: D 25: Y 19: S
             running = true;

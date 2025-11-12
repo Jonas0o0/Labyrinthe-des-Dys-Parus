@@ -36,6 +36,14 @@
                   <Font size="14.0" />
                </font>
             </Button>
+             <Button fx:id="coopPlay" mnemonicParsing="false" onAction="#startFreePlay" prefHeight="30.0" prefWidth="100.0" text="MODE COOP">
+                 <VBox.margin>
+                     <Insets top="20.0" />
+                 </VBox.margin>
+                 <font>
+                     <Font size="14.0" />
+                 </font>
+             </Button>
             <Button fx:id="leave" mnemonicParsing="false" onAction="#quit" prefHeight="30.0" prefWidth="100.0" text="QUITER">
                <VBox.margin>
                   <Insets top="10.0" />
