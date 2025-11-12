@@ -119,7 +119,7 @@ public class ModeProgression implements View<Game>{
 
             GamePane controller = loader.getController();
             controller.set(this.game);
-            controller.setModeProgression();
+            controller.setStage();
 
             Scene scene = new Scene(root);
             stage.setScene(scene);

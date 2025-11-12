@@ -7,9 +7,10 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.Priority;
 
 import java.io.File;
 import java.net.URL;
@@ -22,15 +23,17 @@ public class GamePane implements View<Game> {
     @FXML
     private HBox rootHBox;
 
+    @FXML
+    private ScrollPane progressionPos;
+
     @Override
     public void set(Game game) {
         this.game = game;
         this.game.addAboObserver(this);
+        progressionPos.setContent(null);
+        progressionPos.setVisible(false);
+        progressionPos.setManaged(false);
         this.update(this.game);
-    }
-
-    public void setModeProgression() {
-        this.setStage();
     }
 
     public void setStage(){
@@ -51,7 +54,10 @@ public class GamePane implements View<Game> {
             ProgressionPane controller = stageLoader.getController();
             controller.set(this.game);
 
-            rootHBox.getChildren().add(stagePane);
+            progressionPos.setContent(stagePane);
+            progressionPos.setContent(stagePane);
+            progressionPos.setVisible(true);
+            progressionPos.setManaged(true);
 
         } catch (Exception e) {
             e.printStackTrace();
