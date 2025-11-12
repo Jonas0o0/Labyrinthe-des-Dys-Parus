@@ -285,7 +285,7 @@ public class Maze {
         finish = isPath(startPos, endPos);
     }
 
-    String save(){
+    public String save(){
         StringBuilder finalSave = new StringBuilder();
         int difficultyValue = (this.difficulty != null) ? (int)this.difficulty.getDif()/25 : 2;
         int largeur = this.grid.length;

@@ -75,7 +75,7 @@ public class Coop extends AbstractModele<Coop> {
                 if (!current.isWall(orientation[0], orientation[1])) {
                     currentPlayer.setX(orientation[0]);
                     currentPlayer.setY(orientation[1]);
-                    network.envoyer(coordtoMessage());
+                    //network.envoyer(coordtoMessage());
                     currentPlayer.setScore(currentPlayer.getScore() + 1);
                     System.out.println(end);
                     if (currentPlayer.getX() == end[0] && currentPlayer.getY() == end[1]) {
