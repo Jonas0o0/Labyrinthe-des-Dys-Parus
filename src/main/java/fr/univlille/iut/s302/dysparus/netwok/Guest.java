@@ -3,7 +3,7 @@ package fr.univlille.iut.s302.dysparus.netwok;
 import java.io.*;
 import java.net.*;
 
-public class Guest {
+public class Guest implements Network {
     private static Socket socket;
     private static PrintWriter out;
     private static BufferedReader in;
