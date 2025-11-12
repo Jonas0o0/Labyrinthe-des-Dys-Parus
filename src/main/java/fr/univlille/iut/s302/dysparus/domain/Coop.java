@@ -10,11 +10,11 @@ public class Coop extends AbstractModele<Coop> {
     private Network network;
 
 
-    public Coop(Maze maze, Player[] player,boolean host ,Network network) {
+    public Coop(Maze maze, Player[] player, boolean host, Network network) {
         this.currentMaze = maze;
         this.player = player;
         this.network = network;
-        if(network instanceof Host){
+        if (network instanceof Host) {
             this.Host = true;
         }
     }
@@ -22,6 +22,7 @@ public class Coop extends AbstractModele<Coop> {
     public void setHost(boolean host) {
         Host = host;
     }
+
     public boolean isHost() {
         return Host;
     }
@@ -56,9 +57,9 @@ public class Coop extends AbstractModele<Coop> {
     @Override
     public void move(Direction direction) {
         Player currentPlayer;
-        if(Host){
+        if (Host) {
             currentPlayer = this.player[0];
-        }else{
+        } else {
             currentPlayer = this.player[1];
         }
         int[] currentPlayerCell = new int[]{currentPlayer.getX(), currentPlayer.getY()};
@@ -80,7 +81,7 @@ public class Coop extends AbstractModele<Coop> {
                     System.out.println(end);
                     if (currentPlayer.getX() == end[0] && currentPlayer.getY() == end[1]) {
                         current.setMazecomplet(true);
-                        currentPlayer.setScore(currentPlayer.getScore() + (int)current.difficulty.getDif() - 20);
+                        currentPlayer.setScore(currentPlayer.getScore() + (int) current.difficulty.getDif() - 20);
                     }
 
                 }
@@ -91,32 +92,26 @@ public class Coop extends AbstractModele<Coop> {
 
     public void refreshPosition(int[] i) {
         int n;
-        if(Host){
-            n=1;
-        }else{
-            n=0;
+        if (Host) {
+            n = 1;
+        } else {
+            n = 0;
         }
         this.player[n].setX(i[0]);
         this.player[n].setY(i[1]);
     }
+
     public int[] receveidStringtoCoords(String msg) {
         String[] parts = msg.split(":");
         int x = Integer.parseInt(parts[0]);
         int y = Integer.parseInt(parts[1]);
         return new int[]{x, y};
     }
-    public String coordtoMessage() {
-        int n;
-        if (Host) {
-            n=0;
-        }else{
-            n=1;
-        }
-            Player p=player[n];
-            String msg= "2:"+p.getX() + ":" + p.getY();
-            return msg;
 
-        }
+
+    public void startCoop() {
     }
+
+}
 
 
