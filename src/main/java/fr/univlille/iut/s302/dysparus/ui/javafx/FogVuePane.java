@@ -47,7 +47,7 @@ public class FogVuePane implements View<Game> {
                         Rectangle rec = new Rectangle(size, size, Color.BLUE);
                         rec.setStroke(Color.BLACK);
                         cell.getChildren().add(rec);
-                    } else if (end != null && row == end[1] && col == end[0]) {
+                    } else if (end != null && row == end[0] && col == end[1]) {
                         Rectangle rec = new Rectangle(size, size, Color.RED);
                         rec.setStroke(Color.BLACK);
                         cell.getChildren().add(rec);

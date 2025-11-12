@@ -34,7 +34,7 @@ public class App extends Application {
         Parent root = loader.load();
 
         StartPage controller = loader.getController();
-        controller.setGame(this.game);
+        controller.set(this.game);
 
         Scene scene = new Scene(root);
         stage.setScene(scene);

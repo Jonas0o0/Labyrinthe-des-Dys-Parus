@@ -1,8 +1,8 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
-import fr.univlille.iut.s302.dysparus.App;
-
 import java.util.*;
+
+import static java.lang.Math.max;
 
 public class Maze {
     private boolean finish = false;
@@ -65,6 +65,48 @@ public class Maze {
         return this.difficulty ;
     }
 
+    public void placeEndViaABR(){
+        Random rand = new Random();
+        boolean[][] visited = new boolean[grid.length][grid[0].length];
+        Map<Integer, List<int[]>> leavesByDepth = new HashMap<>();
+        exploreABR(start[0], start[1], 0, visited, leavesByDepth, rand);
+        if (!leavesByDepth.isEmpty()) {
+            int maxDepth = Collections.max(leavesByDepth.keySet());
+            List<int[]> deepestLeaves = leavesByDepth.get(maxDepth);
+            int[] selectedLeaf = deepestLeaves.get(rand.nextInt(deepestLeaves.size()));
+            this.grid[selectedLeaf[0]][selectedLeaf[1]] = Cell.End;
+            this.end = new int[]{selectedLeaf[0], selectedLeaf[1]};
+        }else{
+            int er = grid.length - 2;
+            int ec = grid[0].length - 2;
+            this.grid[er][ec] = Cell.End;
+            this.end = new int[]{er, ec};
+        }
+    }
+
+    private void exploreABR(int row, int col, int depth, boolean[][] visited, Map<Integer, List<int[]>> leavesByDepth, Random rand) {
+        visited[row][col] = true;
+        List<int[]> validMoves = new ArrayList<>();
+        for (Direction dir : Direction.values()) {
+            int newRow = row + dir.getDir()[1];
+            int newCol = col + dir.getDir()[0];
+            if (newRow >= 0 && newRow < grid.length &&
+                newCol >= 0 && newCol < grid[0].length &&
+                !visited[newRow][newCol] && grid[newRow][newCol] != Cell.Wall) {
+                validMoves.add(new int[]{newRow, newCol});
+            }
+        }
+        if (validMoves.isEmpty()) {
+            leavesByDepth.computeIfAbsent(depth, k -> new ArrayList<>()).add(new int[]{row, col});
+            return;
+        }
+        Collections.shuffle(validMoves, rand);
+        for (int i = 0; i < Math.min(2, validMoves.size()); i++) {
+            int[] move = validMoves.get(i);
+            exploreABR(move[0], move[1], depth + 1, visited, leavesByDepth, rand);
+        }
+    }
+
     public void generateRandomMaze(int width, int height, double wallPercentage) {
         if (width < 3) width = 3;
         if (height < 3) height = 3;
@@ -74,8 +116,8 @@ public class Maze {
 
         int sr = Math.min(1, height - 2);
         int sc = Math.min(1, width - 2);
-        int er = Math.max(1, height - 2);
-        int ec = Math.max(1, width - 2);
+        int er = max(1, height - 2);
+        int ec = max(1, width - 2);
 
         boolean foundPath = false;
         while (attempts++ < MAX_ATTEMPTS) {
@@ -92,8 +134,7 @@ public class Maze {
             this.grid[sr][sc] = Cell.Start;
             this.start = new int[]{sr, sc};
             this.grid[er][ec] = Cell.End;
-            this.end = new int[]{er, ec};
-
+            this.placeEndViaABR();
             if (isPath(start, end)) {
                 foundPath = true;
                 break;
@@ -112,7 +153,7 @@ public class Maze {
             grid[sr][sc] = Cell.Start;
             start = new int[]{sr, sc};
             grid[er][ec] = Cell.End;
-            end = new int[]{er, ec};
+            this.placeEndViaABR();
             carveGuaranteedPath(start, end, rand);
         }
     }
@@ -162,7 +203,7 @@ public class Maze {
             grid[1][1] = Cell.Start;
             start = new int[]{1, 1};
             grid[height - 1][width-1] = Cell.End;
-            end = new int[]{height - 3, width - 3};
+            this.placeEndViaABR();
         } while (!isPath(start, end));
     }
 
