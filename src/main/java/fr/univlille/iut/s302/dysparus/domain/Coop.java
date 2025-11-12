@@ -2,9 +2,14 @@ package fr.univlille.iut.s302.dysparus.domain;
 
 public class Coop extends AbstractModele<Coop>{
     Player[] player;
+    Maze currentMaze;
 
 
-    public void setPlayer(Player[] player) {
+    public Coop(Maze maze, Player[] player) {
+        this.currentMaze = maze;
+        this.player = player;
+    }
+    public void setPlayers(Player[] player) {
         this.player = player;
     }
 
@@ -28,11 +33,36 @@ public class Coop extends AbstractModele<Coop>{
 
     @Override
     public Maze getCurrentMaze() {
-        return null;
+        return currentMaze;
     }
 
     @Override
     public void move(Direction direction) {
-
     }
+
+    public void refreshPosition(int x, int y, int n) {
+        this.player[n].setX(x);
+        this.player[n].setY(y);
+    }
+    public void sendWhoPlayer(Player player) {
+        for(int i =0; i< this.player.length; i++){
+            if(this.player[i]==player){
+                refreshPosition(player.getX(), player.getY(), i);
+                break;
+            }
+        }
+    }
+
+    public boolean isThereWinner(){
+        int[] end= this.currentMaze.getEnd();
+        for (Player p : player) {
+            int[] pos ={p.getX(), p.getY()};
+            if (pos[0]== end[0] && pos[1]== end[1]){
+                return true;
+            }
+        }
+        return false;
+    }
+
+
 }
