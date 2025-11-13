@@ -7,13 +7,12 @@ import static java.lang.Math.max;
 public class Maze {
     private boolean finish = false;
     private boolean mazecomplet =false;
+    private boolean[][] marked;
     Cell[][] grid;
     Difficulty difficulty;
     private int[] start;
     private int[] end;
     private String view;
-    // Nouveau champ : état de marquage par cellule pour chaque instance de Maze
-    private boolean[][] marked;
 
     public Maze(Cell[][] grid, Difficulty difficulty, int [] start, int[] end, boolean complet,String view) {
         this.grid = grid;
@@ -22,7 +21,6 @@ public class Maze {
         this.end = end;
         this.mazecomplet = complet;
         this.view=view;
-        // Initialise le tableau de marquage à la taille de la grille
         if (grid != null && grid.length > 0 && grid[0].length > 0) {
             this.marked = new boolean[grid.length][grid[0].length];
         } else {
@@ -359,28 +357,19 @@ public class Maze {
         if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
-
         Maze other = (Maze) obj;
-
-        // Comparaison de finish
         if (this.finish != other.finish) {
             return false;
         }
-
-        // Comparaison de difficulty
         if (this.difficulty != other.difficulty) {
             return false;
         }
-
-        // Comparaison des tableaux start et end
         if (!Arrays.equals(this.start, other.start)) {
             return false;
         }
         if (!Arrays.equals(this.end, other.end)) {
             return false;
         }
-
-        // Comparaison de la grille (tableau 2D)
         if (this.grid == null && other.grid == null) {
             return true;
         }
@@ -465,7 +454,7 @@ public class Maze {
             case "1" -> difficulty = Difficulty.Easy;
             case "2" -> difficulty = Difficulty.Normal;
             case "3" -> difficulty = Difficulty.Hard;
-            default -> difficulty = Difficulty.Normal; // Valeur par défaut au lieu de null
+            default -> difficulty = Difficulty.Normal; // Valeur par défaut sinon crash !
         }
 
         Cell[][] grid = new Cell[height][width];
