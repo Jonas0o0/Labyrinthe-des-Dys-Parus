@@ -10,4 +10,17 @@ public class Request {
     public static String toString(Maze m){
         return "1:"+m.save();
     }
+
+    public static Maze toRealMaze(String s){
+
+        return Maze.load(s.substring(2,s.length()-1));
+    }
+    public static int[] toRealPos(String s){
+        int[] res=new int[3];
+        String[] parts=s.split(":");
+        res[0]=Integer.parseInt(parts[2]);
+        res[1]=Integer.parseInt(parts[3]);
+        res[2]=Integer.parseInt(parts[1]);
+        return res;
+    }
 }
