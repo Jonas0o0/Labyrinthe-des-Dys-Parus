@@ -173,7 +173,7 @@ public class GamePane implements View<Game> {
     }
 
     @FXML
-    private void handleKeyReleased(KeyEvent event) {
+    private void handleKeyPressed(KeyEvent event) {
         if (event.getCode().toString().equalsIgnoreCase("Z")) {
             this.game.move(Direction.HAUT);
         }
