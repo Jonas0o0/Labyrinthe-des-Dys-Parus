@@ -18,6 +18,8 @@ public class Game extends AbstractModele<Game> {
     private ArrayList<Stage> stage;
     private Player player;
     private final List<View> observers ;
+    private String vue;
+    private double wallDensity;
 
     public Game(String gameID, Maze mazeLibre, ArrayList<Stage> stage) {
         this.gameID = gameID;
@@ -47,16 +49,20 @@ public class Game extends AbstractModele<Game> {
     public Player getPlayer(){
         return this.player;
     }
+    public String getvue(){return this.vue;}
+    public double getWallDensity(){return this.wallDensity;}
 
 
     public void startFreePlay(int width, int height, Double wall, String type) {
 
         this.player = new Player("");
+        this.wallDensity = wall;
         if (this.player == null) {
             throw new IllegalStateException("Game.player non initialisé : appelez game.setPlayer(...) avant startFreePlay()");
         }
 
         if(type.equals("Parfait")) {
+            this.vue=type;
             this.mazeLibre = new Maze(width, height, App.vue);
             this.mazeLibre.generatePerfectMaze(width, height, wall);
             this.setCurrent(this.mazeLibre);        // <-- ajouté
@@ -68,6 +74,7 @@ public class Game extends AbstractModele<Game> {
             this.player.setX(start[1]); // colonne = x
             this.player.setY(start[0]); // ligne = y
         } else if(type.equals("Aléatoire")){
+            this.vue=type;
             this.mazeLibre = new Maze(width, height,App.vue);
             this.mazeLibre.generateRandomMaze(width, height, wall);
             this.setCurrent(this.mazeLibre);        // <-- ajouté
@@ -122,21 +129,24 @@ public class Game extends AbstractModele<Game> {
                     player.setY(orientation[1]);
                     player.setScore(player.getScore() + 1);
                     if (player.getX() == end[0] && player.getY() == end[1]) {
-                        current.setMazecomplet(true);
-                        if (current.difficulty != null) {
-                            player.setScore(player.getScore() + (int)current.difficulty.getDif() - 20);
-                        }
-                        if(this.stage != null && !this.stage.isEmpty() && this.stage.getLast().canGoNext()){
-                            stage.add(new Stage());
+                        if (this.stage != null) {
+                            current.setMazecomplet(true);
+                            if (current.difficulty != null) {
+                                player.setScore(player.getScore() + (int) current.difficulty.getDif() - 20);
+                            }
+                            if (this.stage != null && !this.stage.isEmpty() && this.stage.getLast().canGoNext()) {
+                                stage.add(new Stage());
+                            }
+                        }else{
+                                System.out.println("Erreur ligne 174");
+                                startFreePlay(current.getWidth(), current.getHeight(),this.wallDensity,this.vue );
                         }
                     }
-
                 }
             }
             this.notifyAbobserver();
         }
     }
-
 
     public ArrayList<Stage> getStage(){
         return this.stage;
