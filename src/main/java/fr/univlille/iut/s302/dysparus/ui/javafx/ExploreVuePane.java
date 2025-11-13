@@ -2,6 +2,7 @@ package fr.univlille.iut.s302.dysparus.ui.javafx;
 
 import fr.univlille.iut.s302.dysparus.domain.Cell;
 import fr.univlille.iut.s302.dysparus.domain.Game;
+import fr.univlille.iut.s302.dysparus.domain.Maze;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -10,7 +11,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 
-public class MapVuePane implements View<Game> {
+public class ExploreVuePane implements View<Game> {
 
     private Game game;
 
@@ -28,6 +29,7 @@ public class MapVuePane implements View<Game> {
         this.game = game;
         String win = this.game.getCurrentMaze().isCompleted() ? " Bien joué, tu as gagné ! " : "";
         this.info.setText(this.info.getText().split(" ")[0] + " : " +game.getPlayer().getScore()+ win);
+        this.game.getPlayer().marckCell();
         map.getChildren().clear();
         int width = game.getPlayer().getCurrentMaze().getWidth();
         int height = game.getPlayer().getCurrentMaze().getHeight();
@@ -35,25 +37,35 @@ public class MapVuePane implements View<Game> {
         int[] start = game.getPlayer().getCurrentMaze().getStart();
         int[] end = game.getPlayer().getCurrentMaze().getEnd();
         int size = 25;
+        int playerX = game.getPlayer().getX();
+        int playerY = game.getPlayer().getY();
+        Maze maze =  game.getPlayer().getCurrentMaze();
         for (int row = 0; row < height-1; row++) {
             for (int col = 0; col < width-1; col++) {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[row][col];
-                if (end != null && row == end[1] && col == end[0]) {
-                    Rectangle rec = new Rectangle(size, size, Color.RED);
-                    cell.getChildren().add(rec);
-                } else {
-                    Rectangle rect = new Rectangle(size, size);
-                    rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
-                    rect.setStroke(Color.BLACK);
-                    cell.getChildren().add(rect);
+                if (maze.getCell(col, row).getMarked()) {
+                    if (start != null && row == start[1] && col == start[0]) {
+                        Rectangle rec = new Rectangle(size, size, Color.BLUE);
+                        cell.getChildren().add(rec);
+                    } else if (end != null && row == end[1] && col == end[0]) {
+                        Rectangle rec = new Rectangle(size, size, Color.RED);
+                        cell.getChildren().add(rec);
+                    } else {
+                        Rectangle rect = new Rectangle(size, size);
+                        rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
+                        rect.setStroke(Color.BLACK);
+                        cell.getChildren().add(rect);
+                    }
+                    if ( playerY == col && playerX == row) {
+                        Circle cir = new Circle((double) size /2, Color.MAGENTA);
+                        cell.getChildren().add(cir);
+                    }
                 }
                 map.add(cell, row, col);
             }
         }
         local.getChildren().clear();
-        int playerX = game.getPlayer().getX();
-        int playerY = game.getPlayer().getY();
         for (int row = -1 ; row <= 1; row++) {
             for (int col = -1 ; col <= 1; col++) {
                 StackPane cell = new StackPane();

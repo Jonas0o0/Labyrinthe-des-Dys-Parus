@@ -1,5 +1,10 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
+
 public class Player {
     private String nickname;
     private int y;
@@ -32,5 +37,13 @@ public class Player {
 
     public int getScore() {return score;}
     public void setScore(int score) {this.score = score;}
+
+    public void marckCell(){
+        for (int row = -1 ; row <= 1; row++) {
+            for (int col = -1 ; col <= 1; col++) {
+                this.getCurrentMaze().getCell(row+getX(), col+getY()).setMarked(true);
+            }
+        }
+    }
 
 }
