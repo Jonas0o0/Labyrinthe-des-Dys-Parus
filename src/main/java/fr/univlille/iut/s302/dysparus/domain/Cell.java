@@ -5,12 +5,16 @@ public enum Cell {
     Empty(0), Wall(1), Start(2), End(4);
 
     private final int ID;
+    private boolean marked;
 
     Cell(int id){
         this.ID = id;
+        this.marked = false;
     }
 
-    public int getID(){return this.ID;}
+    public int getID(){
+        return this.ID;
+    }
 
     public static Cell fromId(int id) {
         for (Cell c : values()) {
@@ -20,8 +24,6 @@ public enum Cell {
         }
         throw new IllegalArgumentException("Aucune cellule avec l'id " + id+" :/ ");
     }
-
-    private boolean marked = false;
 
     public boolean getMarked() {
         return marked;

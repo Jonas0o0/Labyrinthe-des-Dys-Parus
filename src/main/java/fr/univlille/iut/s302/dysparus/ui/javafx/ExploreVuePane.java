@@ -75,10 +75,10 @@ public class ExploreVuePane implements View<Game> {
             for (int col = -1 ; col <= 1; col++) {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[playerX+row][playerY+col];
-                if (start != null && playerX+row == start[1] && playerY+col == start[0]) {
+                if (start != null && playerX+row == start[0] && playerY+col == start[1]) {
                     Rectangle rec = new Rectangle(size, size, Color.BLUE);
                     cell.getChildren().add(rec);
-                } else if (end != null && playerX+row == end[1] && playerY+col == end[0]) {
+                } else if (end != null && playerX+row == end[0] && playerY+col == end[1]) {
                     Rectangle rec = new Rectangle(size, size, Color.RED);
                     cell.getChildren().add(rec);
                 } else {
