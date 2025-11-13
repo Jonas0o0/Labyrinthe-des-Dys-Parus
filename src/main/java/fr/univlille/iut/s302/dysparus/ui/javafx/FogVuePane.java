@@ -10,6 +10,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
+import static fr.univlille.iut.s302.dysparus.utils.Cell.cellSize;
+
 public class FogVuePane implements View<Game> {
 
     private Game game;
@@ -31,7 +33,7 @@ public class FogVuePane implements View<Game> {
         Cell[][] mazeGrid = game.getPlayer().getCurrentMaze().getGrid();
         int[] start = game.getPlayer().getCurrentMaze().getStart();
         int[] end = game.getPlayer().getCurrentMaze().getEnd();
-        int size = 25;
+        int size = cellSize(width, height);
         int pX = this.game.getPlayer().getX();
         int pY = this.game.getPlayer().getY();
         int visibleDistance = 3;

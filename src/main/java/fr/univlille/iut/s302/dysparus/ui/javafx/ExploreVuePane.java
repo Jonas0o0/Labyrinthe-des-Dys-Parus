@@ -11,6 +11,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 
+import static fr.univlille.iut.s302.dysparus.utils.Cell.cellSize;
+
 public class ExploreVuePane implements View<Game> {
 
     private Game game;
@@ -28,8 +30,7 @@ public class ExploreVuePane implements View<Game> {
     public void update(Game game) {
         this.game = game;
         String win = this.game.getCurrentMaze().isCompleted() ? " Bien joué, tu as gagné ! " : "";
-        this.info.setText(this.info.getText().split(" ")[0] + " : " +game.getPlayer().getScore()+ win);;
-        //this.game.getCurrentMaze().clearMark();
+        this.info.setText(this.info.getText().split(" ")[0] + " : " +game.getPlayer().getScore()+ win);
         this.game.getPlayer().markCell();
         map.getChildren().clear();
         int width = game.getPlayer().getCurrentMaze().getWidth();
@@ -37,7 +38,7 @@ public class ExploreVuePane implements View<Game> {
         Cell[][] mazeGrid = game.getPlayer().getCurrentMaze().getGrid();
         int[] start = game.getPlayer().getCurrentMaze().getStart();
         int[] end = game.getPlayer().getCurrentMaze().getEnd();
-        int size = 25;
+        int size = cellSize(width, height);
         int playerX = game.getPlayer().getX();
         int playerY = game.getPlayer().getY();
         Maze maze =  game.getPlayer().getCurrentMaze();
