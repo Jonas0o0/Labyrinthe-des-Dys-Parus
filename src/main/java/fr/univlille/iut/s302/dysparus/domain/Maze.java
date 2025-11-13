@@ -12,6 +12,8 @@ public class Maze {
     private int[] start;
     private int[] end;
     private String view;
+    // Nouveau champ : état de marquage par cellule pour chaque instance de Maze
+    private boolean[][] marked;
 
     public Maze(Cell[][] grid, Difficulty difficulty, int [] start, int[] end, boolean complet,String view) {
         this.grid = grid;
@@ -20,6 +22,12 @@ public class Maze {
         this.end = end;
         this.mazecomplet = complet;
         this.view=view;
+        // Initialise le tableau de marquage à la taille de la grille
+        if (grid != null && grid.length > 0 && grid[0].length > 0) {
+            this.marked = new boolean[grid.length][grid[0].length];
+        } else {
+            this.marked = new boolean[0][0];
+        }
     }
     public Maze(Cell[][] grid, Difficulty difficult, int[] start, int[] end,String view) {
         this(grid,difficult,start,end,false,view);
@@ -34,10 +42,12 @@ public class Maze {
         this.grid = new Cell[a][b];
         this.difficulty = difficulty;
         this.view=view;
+        this.marked = new boolean[a][b];
     }
     public Maze(int a,int b,String view){
         this.grid = new Cell[a][b];
         this.view=view;
+        this.marked = new boolean[a][b];
     }
 
     public boolean isFinish(){
@@ -63,6 +73,15 @@ public class Maze {
     }
     public Difficulty getDifficulty(){
         return this.difficulty ;
+    }
+
+    public void clearMark(){
+        if (marked == null) return;
+        for(int i =0; i<marked.length;i++){
+            for(int j=0;j<marked[0].length;j++){
+                marked[i][j] = false;
+            }
+        }
     }
 
     public void placeEndViaABR(){
@@ -122,6 +141,7 @@ public class Maze {
         boolean foundPath = false;
         while (attempts++ < MAX_ATTEMPTS) {
             this.grid = new Cell[height][width];
+            this.marked = new boolean[height][width];
             for (int r = 0; r < height; r++) {
                 for (int c = 0; c < width; c++) {
                     if (r == 0 || c == 0 || r == height - 1 || c == width - 1) {
@@ -144,6 +164,7 @@ public class Maze {
         if (!foundPath) {
             if (grid == null || grid.length != height || grid[0].length != width) {
                 grid = new Cell[height][width];
+                this.marked = new boolean[height][width];
                 for (int r = 0; r < height; r++) {
                     for (int c = 0; c < width; c++) {
                         grid[r][c] = Cell.Wall;
@@ -164,6 +185,7 @@ public class Maze {
             if (width < 5) width = 5 - 1;
             if (height < 5) height = 5;
             grid = new Cell[height][width];
+            this.marked = new boolean[height][width];
             for (int r = 0; r < height; r++) {
                 for (int c = 0; c < width; c++) {
                     grid[r][c] = Cell.Wall;
@@ -304,8 +326,19 @@ public class Maze {
     }
 
     boolean isWall(int x, int y){return grid[x][y]!=null && grid[x][y].equals(Cell.Wall);}
-    public void mark(int x, int y){grid[x][y].setMarked(true);};
-    public boolean isMarked(int x, int y){return grid[x][y].getMarked();};
+    public void mark(int x, int y){
+        if (marked == null) return;
+        if (x >= 0 && x < marked.length && y >= 0 && y < marked[0].length) {
+            marked[x][y] = true;
+        }
+    }
+    public boolean isMarked(int x, int y){
+        if (marked == null) return false;
+        if (x >= 0 && x < marked.length && y >= 0 && y < marked[0].length) {
+            return marked[x][y];
+        }
+        return false;
+    };
 
     public String toString(){
         StringBuilder sb = new StringBuilder();

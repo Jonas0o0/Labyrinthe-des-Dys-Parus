@@ -28,8 +28,9 @@ public class ExploreVuePane implements View<Game> {
     public void update(Game game) {
         this.game = game;
         String win = this.game.getCurrentMaze().isCompleted() ? " Bien joué, tu as gagné ! " : "";
-        this.info.setText(this.info.getText().split(" ")[0] + " : " +game.getPlayer().getScore()+ win);
-        this.game.getPlayer().marckCell();
+        this.info.setText(this.info.getText().split(" ")[0] + " : " +game.getPlayer().getScore()+ win);;
+        //this.game.getCurrentMaze().clearMark();
+        this.game.getPlayer().markCell();
         map.getChildren().clear();
         int width = game.getPlayer().getCurrentMaze().getWidth();
         int height = game.getPlayer().getCurrentMaze().getHeight();
@@ -63,7 +64,7 @@ public class ExploreVuePane implements View<Game> {
                     }
                 } else {
                     Rectangle rect = new Rectangle(size, size);
-                    rect.setFill(Color.WHITE);
+                    rect.setFill(Color.BLACK);
                     rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
                 }
