@@ -40,15 +40,15 @@ public class ExploreVuePane implements View<Game> {
         int playerX = game.getPlayer().getX();
         int playerY = game.getPlayer().getY();
         Maze maze =  game.getPlayer().getCurrentMaze();
-        for (int row = 0; row < height-1; row++) {
-            for (int col = 0; col < width-1; col++) {
+        for (int row = 0; row < height; row++) {
+            for (int col = 0; col < width; col++) {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[row][col];
-                if (maze.isMarked(col, row)) {
-                    if (start != null && row == start[1] && col == start[0]) {
+                if (maze.isMarked(row, col)) {
+                    if (start != null && col == start[1] && row == start[0]) {
                         Rectangle rec = new Rectangle(size, size, Color.BLUE);
                         cell.getChildren().add(rec);
-                    } else if (end != null && row == end[1] && col == end[0]) {
+                    } else if (end != null && col == end[1] && row == end[0]) {
                         Rectangle rec = new Rectangle(size, size, Color.RED);
                         cell.getChildren().add(rec);
                     } else {
@@ -61,6 +61,11 @@ public class ExploreVuePane implements View<Game> {
                         Circle cir = new Circle((double) size /2, Color.MAGENTA);
                         cell.getChildren().add(cir);
                     }
+                } else {
+                    Rectangle rect = new Rectangle(size, size);
+                    rect.setFill(Color.WHITE);
+                    rect.setStroke(Color.BLACK);
+                    cell.getChildren().add(rect);
                 }
                 map.add(cell, row, col);
             }
