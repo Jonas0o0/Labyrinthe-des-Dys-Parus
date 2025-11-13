@@ -12,19 +12,33 @@ public class Stage {
     private final int numStage;
 
     public Stage() {
-        this(App.vue);
+        this(App.vue, true);
     }
 
-    public Stage(String vue){
+    public Stage(boolean alea) {
+        this(App.vue, alea);
+    }
+
+    public Stage(String vue) {
+        this(vue, true);
+    }
+
+    public Stage(String vue, boolean alea){
         count++;
         this.numStage = count;
         int size = numStage*2+10;
         Maze easy = new Maze(size, Difficulty.Easy, vue);
         Maze normal = new Maze(size, Difficulty.Normal, vue);
         Maze hard = new Maze(size, Difficulty.Hard, vue);
-        easy.generatePerfectMaze(size, size, Difficulty.Easy.getDif());
-        normal.generatePerfectMaze(size, size, Difficulty.Normal.getDif());
-        hard.generatePerfectMaze(size, size, Difficulty.Hard.getDif());
+        if (alea){
+            easy.generateRandomMaze(size, size, Difficulty.Easy.getDif());
+            normal.generateRandomMaze(size, size, Difficulty.Normal.getDif());
+            hard.generateRandomMaze(size, size, Difficulty.Hard.getDif());
+        }else {
+            easy.generatePerfectMaze(size, size, Difficulty.Easy.getDif());
+            normal.generatePerfectMaze(size, size, Difficulty.Normal.getDif());
+            hard.generatePerfectMaze(size, size, Difficulty.Hard.getDif());
+        }
         this.challenge = new Maze[]{easy, normal, hard};
     }
 

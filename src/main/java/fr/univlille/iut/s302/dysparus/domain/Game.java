@@ -275,12 +275,22 @@ public class Game extends AbstractModele<Game> {
             this.clear();
         }
         this.gameID=""+nbgame;
-        Stage newStage = new Stage();
         if(this.stage==null){
             this.stage = new ArrayList<>();
         }
-        stage.add(newStage);
-        player.setCurrentMaze(newStage.getChallenge()[0]);
+        Stage newStage1 = new Stage();
+        Stage newStage2 = new Stage();
+        Stage newStage3 = new Stage("LocalVue", false);
+        Stage newStage4 = new Stage(false);
+        Stage newStage5 = new Stage("FogVue");
+        Stage newStage6 = new Stage("ExploreVue");
+        stage.add(newStage1);
+        stage.add(newStage2);
+        stage.add(newStage3);
+        stage.add(newStage4);
+        stage.add(newStage5);
+        stage.add(newStage6);
+        player.setCurrentMaze(newStage1.getChallenge()[0]);
     }
 
     @Override
