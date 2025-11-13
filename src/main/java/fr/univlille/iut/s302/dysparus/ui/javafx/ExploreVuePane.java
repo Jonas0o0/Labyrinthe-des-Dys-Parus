@@ -44,7 +44,7 @@ public class ExploreVuePane implements View<Game> {
             for (int col = 0; col < width-1; col++) {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[row][col];
-                if (maze.getCell(col, row).getMarked()) {
+                if (maze.isMarked(col, row)) {
                     if (start != null && row == start[1] && col == start[0]) {
                         Rectangle rec = new Rectangle(size, size, Color.BLUE);
                         cell.getChildren().add(rec);

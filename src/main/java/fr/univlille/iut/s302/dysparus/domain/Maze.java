@@ -304,8 +304,8 @@ public class Maze {
     }
 
     boolean isWall(int x, int y){return grid[x][y]!=null && grid[x][y].equals(Cell.Wall);}
-    void mark(int x, int y){grid[x][y].setMarked(true);};
-    boolean isMarked(int x, int y){return grid[x][y].getMarked();};
+    public void mark(int x, int y){grid[x][y].setMarked(true);};
+    public boolean isMarked(int x, int y){return grid[x][y].getMarked();};
 
     public String toString(){
         StringBuilder sb = new StringBuilder();

@@ -41,7 +41,7 @@ public class Player {
     public void marckCell(){
         for (int row = -1 ; row <= 1; row++) {
             for (int col = -1 ; col <= 1; col++) {
-                this.getCurrentMaze().getCell(row+getX(), col+getY()).setMarked(true);
+                this.getCurrentMaze().mark(row+getX(), col+getY());
             }
         }
     }
