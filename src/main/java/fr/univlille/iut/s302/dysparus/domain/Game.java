@@ -121,7 +121,6 @@ public class Game extends AbstractModele<Game> {
                     player.setX(orientation[0]);
                     player.setY(orientation[1]);
                     player.setScore(player.getScore() + 1);
-                    System.out.println(Arrays.toString(end));
                     if (player.getX() == end[0] && player.getY() == end[1]) {
                         current.setMazecomplet(true);
                         if (current.difficulty != null) {
