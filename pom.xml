@@ -71,7 +71,7 @@
                         <option>--add-modules</option>
                         <option>javafx.controls,javafx.fxml</option>
                     </options>
-                    <commandlineArgs>src/main/resources/fxml FogVue</commandlineArgs>
+                    <commandlineArgs>src/main/resources/fxml ExploreVue</commandlineArgs>
                 </configuration>
             </plugin>
         </plugins>
