@@ -118,6 +118,32 @@ public class GamePane implements View<Game> {
             } catch (Exception e) {
                 e.printStackTrace();
             }
+        }else if (vue.equals("ExploreVue")) {
+            try {
+                path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "ExploreVuePane.fxml";
+                File fxmlFile = new File(path);
+
+                if (!fxmlFile.exists()) {
+                    System.out.println("Le fichier FXML n'existe pas : " + path);
+                    System.exit(-1);
+                }
+                FXMLLoader exploreLoader = new FXMLLoader();
+                URL fxmlFileUrl = fxmlFile.toURI().toURL();
+                exploreLoader.setLocation(fxmlFileUrl);
+
+                Parent fogPane = exploreLoader.load();
+
+                ExploreVuePane controller = exploreLoader.getController();
+
+                this.currentViewController = controller;
+
+                controller.set(this.game);
+
+                rootHBox.getChildren().add(fogPane);
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }else{
             try {
                 path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "LocalVuePane.fxml";
