@@ -1,8 +1,10 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
+import fr.univlille.iut.s302.dysparus.domain.AbstractModele;
 import fr.univlille.iut.s302.dysparus.domain.Game;
 
 import fr.univlille.iut.s302.dysparus.domain.Cell;
+import fr.univlille.iut.s302.dysparus.domain.Maze;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -12,9 +14,9 @@ import javafx.scene.shape.*;
 
 import static fr.univlille.iut.s302.dysparus.utils.Cell.cellSize;
 
-public class OmniVuePane implements View<Game> {
+public class OmniVuePane implements View<AbstractModele> {
 
-    private Game game;
+    private AbstractModele game;
 
     @FXML
     private GridPane map;
@@ -23,16 +25,17 @@ public class OmniVuePane implements View<Game> {
     private Label info;
 
     @Override
-    public void update(Game game) {
+    public void update(AbstractModele game) {
         this.game = game;
         String win = this.game.getCurrentMaze().isCompleted() ? " Bien joué, tu as gagné ! " : "";
-        this.info.setText(this.info.getText().split(" ")[0] + " : " +game.getPlayer().getScore()+ win);
+        this.info.setText(this.info.getText().split(" ")[0] + " : " +game.getScore()+ win);
         map.getChildren().clear();
-        int width = game.getPlayer().getCurrentMaze().getWidth();
-        int height = game.getPlayer().getCurrentMaze().getHeight();
-        Cell[][] mazeGrid = game.getPlayer().getCurrentMaze().getGrid();
-        int[] start = game.getPlayer().getCurrentMaze().getStart();
-        int[] end = game.getPlayer().getCurrentMaze().getEnd();
+        Maze maze =  game.getCurrentMaze();
+        int width = maze.getWidth();
+        int height = maze.getHeight();
+        Cell[][] mazeGrid = maze.getGrid();
+        int[] start = maze.getStart();
+        int[] end = maze.getEnd();
         int size = cellSize(width, height);
         int pX = this.game.getPlayer().getX();
         int pY = this.game.getPlayer().getY();
@@ -62,7 +65,7 @@ public class OmniVuePane implements View<Game> {
     }
 
     @Override
-    public void set(Game game){
+    public void set(AbstractModele game){
         this.game = game;
         game.addAboObserver(this);
         update(game);

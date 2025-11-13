@@ -2,28 +2,31 @@ package fr.univlille.iut.s302.dysparus.domain;
 
 import fr.univlille.iut.s302.dysparus.netwok.Host;
 import fr.univlille.iut.s302.dysparus.netwok.Network;
+import fr.univlille.iut.s302.dysparus.utils.Request;
 
 public class Coop extends AbstractModele<Coop> {
     Player[] players;
     Maze currentMaze;
-    boolean Host;
+    boolean host;
     private Network network;
+    private int score;
 
 
     public Coop(boolean host, Network network) {
         this.players = new Player[2];
         this.network = network;
+        this.score = 0;
         if (network instanceof Host) {
-            this.Host = true;
+            this.host = true;
         }
     }
 
     public void setHost(boolean host) {
-        Host = host;
+        this.host = host;
     }
 
     public boolean isHost() {
-        return Host;
+        return host;
     }
 
     public void setPlayers(Player[] player) {
@@ -40,6 +43,10 @@ public class Coop extends AbstractModele<Coop> {
 
     public Player getPlayer(int n) {
         return players[n];
+    }
+
+    public Player getPlayer() {
+        return players[this.host ? 0 : 1];
     }
 
     @Override
@@ -60,7 +67,7 @@ public class Coop extends AbstractModele<Coop> {
     @Override
     public void move(Direction direction) {
         Player currentPlayer;
-        if (Host) {
+        if (host) {
             currentPlayer = this.players[0];
         } else {
             currentPlayer = this.players[1];
@@ -79,7 +86,7 @@ public class Coop extends AbstractModele<Coop> {
                 if (!current.isWall(orientation[0], orientation[1])) {
                     currentPlayer.setX(orientation[0]);
                     currentPlayer.setY(orientation[1]);
-                    //network.envoyer(coordtoMessage());
+                    this.network.envoyer(Request.toString(currentPlayer, this.host ? 0 : 1));
                     currentPlayer.setScore(currentPlayer.getScore() + 1);
                     System.out.println(end);
                     if (currentPlayer.getX() == end[0] && currentPlayer.getY() == end[1]) {
@@ -95,7 +102,7 @@ public class Coop extends AbstractModele<Coop> {
 
     public void refreshPosition(int[] i) {
         int n;
-        if (Host) {
+        if (host) {
             n = 1;
         } else {
             n = 0;
@@ -103,14 +110,6 @@ public class Coop extends AbstractModele<Coop> {
         this.players[n].setX(i[0]);
         this.players[n].setY(i[1]);
     }
-
-    public int[] receveidStringtoCoords(String msg) {
-        String[] parts = msg.split(":");
-        int x = Integer.parseInt(parts[0]);
-        int y = Integer.parseInt(parts[1]);
-        return new int[]{x, y};
-    }
-
 
     public void startCoop() {
 //        Maze maze = new Maze();

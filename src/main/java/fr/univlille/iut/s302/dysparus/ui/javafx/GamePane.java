@@ -1,6 +1,7 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
 import fr.univlille.iut.s302.dysparus.App;
+import fr.univlille.iut.s302.dysparus.domain.AbstractModele;
 import fr.univlille.iut.s302.dysparus.domain.Direction;
 import fr.univlille.iut.s302.dysparus.domain.Game;
 import javafx.application.Platform;
@@ -15,9 +16,9 @@ import javafx.scene.layout.Priority;
 import java.io.File;
 import java.net.URL;
 
-public class GamePane implements View<Game> {
+public class GamePane implements View<AbstractModele> {
 
-    private Game game;
+    private AbstractModele game;
     private Object currentViewController;
 
     @FXML
@@ -27,7 +28,7 @@ public class GamePane implements View<Game> {
     private ScrollPane progressionPos;
 
     @Override
-    public void set(Game game) {
+    public void set(AbstractModele game) {
         this.game = game;
         this.game.addAboObserver(this);
         progressionPos.setContent(null);
@@ -52,7 +53,7 @@ public class GamePane implements View<Game> {
             Parent stagePane = stageLoader.load();
 
             ProgressionPane controller = stageLoader.getController();
-            controller.set(this.game);
+            controller.set((Game) this.game);
 
             progressionPos.setContent(stagePane);
             progressionPos.setContent(stagePane);
@@ -180,7 +181,7 @@ public class GamePane implements View<Game> {
     }
 
     @Override
-    public void update(Game model) {
+    public void update(AbstractModele model) {
         String vue = model.getCurrentMaze().getView();
 
         if (currentViewController != null) {

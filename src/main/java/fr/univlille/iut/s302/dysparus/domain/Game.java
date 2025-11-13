@@ -52,6 +52,9 @@ public class Game extends AbstractModele<Game> {
     public String getvue(){return this.vue;}
     public double getWallDensity(){return this.wallDensity;}
 
+    public int getScore(){
+        return this.player.getScore();
+    }
 
     public void startFreePlay(int width, int height, Double wall, String type) {
 

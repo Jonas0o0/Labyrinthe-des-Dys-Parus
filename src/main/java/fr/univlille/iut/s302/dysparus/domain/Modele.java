@@ -6,4 +6,6 @@ public interface Modele {
     void setCurrent(Maze maze);
     Maze getCurrentMaze();
     void move(Direction direction);
+    public int getScore();
+    public Player getPlayer();
 }
