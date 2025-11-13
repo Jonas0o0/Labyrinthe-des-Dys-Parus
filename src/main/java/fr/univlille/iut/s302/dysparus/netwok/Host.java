@@ -1,6 +1,7 @@
 package fr.univlille.iut.s302.dysparus.netwok;
 
 import fr.univlille.iut.s302.dysparus.domain.Coop;
+import fr.univlille.iut.s302.dysparus.domain.Player;
 import fr.univlille.iut.s302.dysparus.utils.Request;
 
 import javax.swing.plaf.multi.MultiToolTipUI;
@@ -32,8 +33,8 @@ public class Host {
 
             this.coop.startCoop();
             this.envoyer(Request.toString(coop.getCurrentMaze()));
-            this.envoyer(Request.toString(coop.getPlayer()[0], 0));
-            this.envoyer(Request.toString(coop.getPlayer()[1], 1));
+            this.envoyer(Request.toString(coop.getPlayers()[0], 0));
+            this.envoyer(Request.toString(coop.getPlayers()[1], 1));
 
             // Thread d’écoute
             new Thread(() -> {
@@ -46,7 +47,6 @@ public class Host {
                     if (this.running) System.out.println("[Serveur] Erreur de réception : " + e.getMessage());
                 }
             }).start();
-
         } catch (IOException e) {
             System.out.println("[Serveur] Erreur : " + e.getMessage());
         }
@@ -54,8 +54,17 @@ public class Host {
 
     // Fonction appelée quand un message est reçu
     public void onMessageRecu(String msg) {
-        System.out.println("[Serveur] Reçu du client : " + msg);
-        envoyer("Message reçu : " + msg);
+        System.out.println("[Serveur] Reçu du serveur : " + msg);
+        char header = msg.charAt(0);
+        if (header== '1'){
+            int[] player = Request.toRealPos(msg);
+            Player p = this.coop.getPlayer(player[2]);
+            p.setX(player[0]);
+            p.setY(player[1]);
+        }else if (header== '2'){
+            this.coop.setCurrent(Request.toRealMaze(msg));
+        }
+        this.coop.notifyAbobserver();
     }
 
     // Fonction d’envoi

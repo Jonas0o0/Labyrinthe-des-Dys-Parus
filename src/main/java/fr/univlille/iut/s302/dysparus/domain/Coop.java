@@ -4,15 +4,14 @@ import fr.univlille.iut.s302.dysparus.netwok.Host;
 import fr.univlille.iut.s302.dysparus.netwok.Network;
 
 public class Coop extends AbstractModele<Coop> {
-    Player[] player;
+    Player[] players;
     Maze currentMaze;
     boolean Host;
     private Network network;
 
 
-    public Coop(Maze maze, Player[] player, boolean host, Network network) {
-        this.currentMaze = maze;
-        this.player = player;
+    public Coop(boolean host, Network network) {
+        this.players = new Player[2];
         this.network = network;
         if (network instanceof Host) {
             this.Host = true;
@@ -28,15 +27,19 @@ public class Coop extends AbstractModele<Coop> {
     }
 
     public void setPlayers(Player[] player) {
-        this.player = player;
+        this.players = player;
     }
 
     public void setPlayer(Player player, int n) {
-        this.player[n] = player;
+        this.players[n] = player;
     }
 
-    public Player[] getPlayer() {
-        return player;
+    public Player[] getPlayers() {
+        return players;
+    }
+
+    public Player getPlayer(int n) {
+        return players[n];
     }
 
     @Override
@@ -46,7 +49,7 @@ public class Coop extends AbstractModele<Coop> {
 
     @Override
     public void setCurrent(Maze maze) {
-
+        this.currentMaze = maze;
     }
 
     @Override
@@ -58,9 +61,9 @@ public class Coop extends AbstractModele<Coop> {
     public void move(Direction direction) {
         Player currentPlayer;
         if (Host) {
-            currentPlayer = this.player[0];
+            currentPlayer = this.players[0];
         } else {
-            currentPlayer = this.player[1];
+            currentPlayer = this.players[1];
         }
         int[] currentPlayerCell = new int[]{currentPlayer.getX(), currentPlayer.getY()};
         int[] orientation = new int[]{
@@ -97,8 +100,8 @@ public class Coop extends AbstractModele<Coop> {
         } else {
             n = 0;
         }
-        this.player[n].setX(i[0]);
-        this.player[n].setY(i[1]);
+        this.players[n].setX(i[0]);
+        this.players[n].setY(i[1]);
     }
 
     public int[] receveidStringtoCoords(String msg) {
@@ -110,6 +113,9 @@ public class Coop extends AbstractModele<Coop> {
 
 
     public void startCoop() {
+//        Maze maze = new Maze();
+//        maze.genCoopMaze();
+        setPlayers(new Player[]{new Player("bili"), new Player("bop")});
     }
 
 }

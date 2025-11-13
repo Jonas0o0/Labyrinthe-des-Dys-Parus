@@ -12,7 +12,6 @@ public class Request {
     }
 
     public static Maze toRealMaze(String s){
-
         return Maze.load(s.substring(2,s.length()-1));
     }
     public static int[] toRealPos(String s){

@@ -1,7 +1,9 @@
 package fr.univlille.iut.s302.dysparus.netwok;
 
 import fr.univlille.iut.s302.dysparus.domain.Coop;
+import fr.univlille.iut.s302.dysparus.domain.Player;
 import fr.univlille.iut.s302.dysparus.ui.javafx.AlertPopup;
+import fr.univlille.iut.s302.dysparus.utils.Request;
 
 import java.io.*;
 import java.net.*;
@@ -34,9 +36,6 @@ public class Guest implements Network {
                 }
             }).start();
 
-            // Exemple d’envoi automatique
-            this.envoyer("Salut du client !");
-
         } catch (IOException e) {
             AlertPopup.show("Host invalide","Votre pseudo doit contenir entre 3 et 15 caractères et ne peut contenir que des lettres et des chiffres");
         }
@@ -45,6 +44,16 @@ public class Guest implements Network {
     // Fonction appelée quand un message est reçu
     public void onMessageRecu(String msg) {
         System.out.println("[Client] Reçu du serveur : " + msg);
+        char header = msg.charAt(0);
+        if (header== '1'){
+            int[] player = Request.toRealPos(msg);
+            Player p = this.coop.getPlayer(player[2]);
+            p.setX(player[0]);
+            p.setY(player[1]);
+        }else if (header== '2'){
+            this.coop.setCurrent(Request.toRealMaze(msg));
+        }
+        this.coop.notifyAbobserver();
     }
 
     // Fonction d’envoi
