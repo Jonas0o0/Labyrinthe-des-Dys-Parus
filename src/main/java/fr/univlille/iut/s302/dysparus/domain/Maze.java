@@ -21,12 +21,17 @@ public class Maze {
         this.end = end;
         this.mazecomplet = complet;
         this.view=view;
+        clearMarks();
+    }
+
+    private void clearMarks() { //permet d'initialiser ou réinitialiser les cases marquées
         if (grid != null && grid.length > 0 && grid[0].length > 0) {
             this.marked = new boolean[grid.length][grid[0].length];
         } else {
             this.marked = new boolean[0][0];
         }
     }
+
     public Maze(Cell[][] grid, Difficulty difficult, int[] start, int[] end,String view) {
         this(grid,difficult,start,end,false,view);
     }
@@ -41,11 +46,13 @@ public class Maze {
         this.difficulty = difficulty;
         this.view=view;
         this.marked = new boolean[a][b];
+        clearMarks();
     }
     public Maze(int a,int b,String view){
         this.grid = new Cell[a][b];
         this.view=view;
         this.marked = new boolean[a][b];
+        clearMarks();
     }
 
     public boolean isFinish(){
