@@ -16,12 +16,12 @@
       </Text>
       <VBox alignment="CENTER" fillWidth="false" prefHeight="278.0" prefWidth="987.0" style="-fx-spacing: 25;">
          <children>
-            <TextField fx:id="pseudo" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="647.0" text="SAISISSEZ VOTRE PSEUDONYME...">
+            <TextField fx:id="pseudo" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="647.0" promptText="SAISISSEZ VOTRE PSEUDONYME...">
                <font>
                   <Font size="25.0" />
                </font>
             </TextField>
-            <TextField fx:id="ip_host" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="647.0" text="SAISISSEZ L'IP DE VOTRE AMI...">
+            <TextField fx:id="ip_host" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="647.0" promptText="SAISISSEZ L'IP DE VOTRE AMI...">
                <font>
                   <Font size="25.0" />
                </font>

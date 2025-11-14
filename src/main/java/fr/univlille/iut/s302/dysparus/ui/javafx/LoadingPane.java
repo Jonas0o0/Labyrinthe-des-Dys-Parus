@@ -12,7 +12,7 @@ public class LoadingPane{
     @FXML
     private Text loadingText;
 
-    private String baseText = "EN ATTENTE CONNEXION";
+    private String baseText = "EN ATTENTE DE CONNEXION";
     private int dotCount = 0;
 
     public void initialize() {

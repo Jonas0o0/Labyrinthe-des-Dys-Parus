@@ -5,6 +5,7 @@ import fr.univlille.iut.s302.dysparus.domain.Coop;
 import fr.univlille.iut.s302.dysparus.domain.Game;
 import fr.univlille.iut.s302.dysparus.network.Guest;
 import fr.univlille.iut.s302.dysparus.network.Host;
+import fr.univlille.iut.s302.dysparus.utils.IP;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -38,13 +39,12 @@ public class MenuCoop implements View<Coop> {
     public void update(Coop game) {
         if (this.game.isHost()) {
             title.setText("HÉBERGER");
+            ip_host.setText("Ton ip : "+ IP.getLocalIPv4());
             ip_host.setDisable(true);
-            ip_host.setVisible(false);
             joinButton.setText("HÉBERGER");
         }else{
             title.setText("REJOINDRE");
             ip_host.setDisable(false);
-            ip_host.setVisible(true);
             joinButton.setText("REJOINDRE");
         }
     }
