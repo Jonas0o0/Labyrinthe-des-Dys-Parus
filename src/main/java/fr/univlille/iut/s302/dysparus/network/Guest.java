@@ -1,4 +1,4 @@
-package fr.univlille.iut.s302.dysparus.netwok;
+package fr.univlille.iut.s302.dysparus.network;
 
 import fr.univlille.iut.s302.dysparus.domain.Coop;
 import fr.univlille.iut.s302.dysparus.domain.Player;

@@ -100,6 +100,33 @@ public class StartPage implements View<Game>{
         }
     }
 
+    public void startCoop(ActionEvent actionEvent) {
+        Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+        this.game.removeAboObserver(this);
+        FXMLLoader loader = new FXMLLoader();
+        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "ModeCoop.fxml";
+        File fxmlFile = new File(path);
+        if (!fxmlFile.exists()) {
+            System.out.println("Le fichier FXML n'existe pas : " + path);
+            System.exit(-1);
+        }
+        try {
+            URL fxmlFileUrl = fxmlFile.toURI().toURL();
+            loader.setLocation(fxmlFileUrl);
+            Parent root = loader.load();
+
+            MenuCoop controller = loader.getController(); // <- type correct
+            controller.set(this.game);
+
+            Scene scene = new Scene(root);
+            stage.setScene(scene);
+            stage.setTitle("Mode Coopératif");
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 
     @FXML
     public void quit(ActionEvent actionEvent) {
