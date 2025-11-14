@@ -19,7 +19,8 @@
             <TextField fx:id="pseudo" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="647.0" text="SAISISSEZ VOTRE PSEUDONYME...">
                <font>
                   <Font size="25.0" />
-               </font></TextField>
+               </font>
+            </TextField>
             <TextField fx:id="ip_host" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="647.0" text="SAISISSEZ L'IP DE VOTRE AMI...">
                <font>
                   <Font size="25.0" />

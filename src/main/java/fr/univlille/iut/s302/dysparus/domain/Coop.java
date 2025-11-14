@@ -24,6 +24,10 @@ public class Coop extends AbstractModele<Coop> {
         }
     }
 
+    public Network getNetwork(){
+        return this.network;
+    }
+
     public int getScore() {
         return score;
     }
