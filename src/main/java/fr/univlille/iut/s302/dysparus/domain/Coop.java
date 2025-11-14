@@ -1,7 +1,7 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
-import fr.univlille.iut.s302.dysparus.netwok.Host;
-import fr.univlille.iut.s302.dysparus.netwok.Network;
+import fr.univlille.iut.s302.dysparus.network.Host;
+import fr.univlille.iut.s302.dysparus.network.Network;
 import fr.univlille.iut.s302.dysparus.utils.Request;
 
 public class Coop extends AbstractModele<Coop> {
@@ -19,6 +19,10 @@ public class Coop extends AbstractModele<Coop> {
         if (network instanceof Host) {
             this.host = true;
         }
+    }
+
+    public int getScore() {
+        return score;
     }
 
     public void setHost(boolean host) {
