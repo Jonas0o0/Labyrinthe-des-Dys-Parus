@@ -22,6 +22,7 @@ public class Coop extends AbstractModele<Coop> {
         }else {
             this.network = new Guest(this);
         }
+        this.setPlayers(new Player[]{new Player("bili"), new Player("bop")});
     }
 
     public Network getNetwork(){
@@ -127,7 +128,12 @@ public class Coop extends AbstractModele<Coop> {
 //      maze.genCoopMaze();
         maze.generatePerfectMaze(20,35);
         this.setCurrent(maze);
-        setPlayers(new Player[]{new Player("bili"), new Player("bop")});
+        int[] pos = this.currentMaze.getStart();
+        Player[] players = this.getPlayers();
+        players[0].setX(pos[0]);
+        players[0].setY(pos[1]);
+        players[1].setX(pos[0]);
+        players[1].setY(pos[1]);
     }
 
 }
