@@ -73,11 +73,11 @@
                     </options>
                     <commandlineArgs>src/main/resources/fxml ExploreVue</commandlineArgs>
                 </configuration>
-                            <plugin>
+            </plugin>
+            <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>0.8.14</version>
-            </plugin>
             </plugin>
         </plugins>
     </build>
