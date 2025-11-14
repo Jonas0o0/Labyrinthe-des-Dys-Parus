@@ -32,15 +32,15 @@ class MazeTest {
         maze.generatePerfectMaze(5);
 
         assertNotNull(maze.grid, "La grille ne doit pas être nulle");
-        assertEquals(Cell.Start, maze.getCell(1, 1), "La cellule de départ doit être Start");
-        assertEquals(Cell.End, maze.getCell(maze.getHeight() - 2, maze.getWidth() - 2), "La cellule d'arrivée doit être End");
+        assertEquals(Cell.Start, maze.getCell(maze.getStart()[0], maze.getStart()[1]), "La cellule de départ doit être Start");
+        assertEquals(Cell.End, maze.getCell(maze.getEnd()[0], maze.getEnd()[1]), "La cellule d'arrivée doit être End");
     }
 
     @Test
     void generatePerfectMaze_withWidthHeightAndDifficulty() {
-        maze.generatePerfectMaze(5, 4);
-        assertEquals(5, maze.getWidth());
-        assertEquals(4, maze.getHeight());
+        maze.generatePerfectMaze(10, 8);
+        assertEquals(10, maze.getWidth());
+        assertEquals(8, maze.getHeight());
         assertTrue(maze.isFinish() || !maze.isFinish(), "La génération ne doit pas planter");
     }
 

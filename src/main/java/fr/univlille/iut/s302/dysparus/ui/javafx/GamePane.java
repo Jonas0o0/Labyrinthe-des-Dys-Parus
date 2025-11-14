@@ -38,7 +38,7 @@ public class GamePane implements View<AbstractModele> {
         try {
             Parent gameRoot = Fxml.loadWithLoader("ProgressionPane.fxml", loader);
 
-            ModeCoop controller = loader.getController();
+            ProgressionPane controller = loader.getController();
             controller.set((Game) this.game);
 
             progressionPos.setContent(gameRoot);
@@ -55,119 +55,13 @@ public class GamePane implements View<AbstractModele> {
             Parent gameRoot = Fxml.loadWithLoader(vue+"Pane.fxml", loader);
 
             View controller = loader.getController();
+            this.currentViewController = controller;
             controller.set(this.game);
 
             rootHBox.getChildren().add(gameRoot);
         }catch (Exception e) {
             e.printStackTrace();
         }
-//        if (vue.equals("OmniVue")) {
-//
-//
-//            try {
-//                path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "OmniVuePane.fxml";
-//                File fxmlFile = new File(path);
-//
-//                if (!fxmlFile.exists()) {
-//                    System.out.println("Le fichier FXML n'existe pas : " + path);
-//                    System.exit(-1);
-//                }
-//                FXMLLoader omniLoader = new FXMLLoader();
-//                URL fxmlFileUrl = fxmlFile.toURI().toURL();
-//                omniLoader.setLocation(fxmlFileUrl);
-//
-//                Parent omniPane = omniLoader.load();
-//
-//                OmniVuePane controller = omniLoader.getController();
-//
-//                this.currentViewController = controller;
-//
-//                controller.set(this.game);
-//
-//                rootHBox.getChildren().add(omniPane);
-//
-//            } catch (Exception e) {
-//                e.printStackTrace();
-//            }
-//        }else if (vue.equals("FogVue")) {
-//            try {
-//                path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "FogVuePane.fxml";
-//                File fxmlFile = new File(path);
-//
-//                if (!fxmlFile.exists()) {
-//                    System.out.println("Le fichier FXML n'existe pas : " + path);
-//                    System.exit(-1);
-//                }
-//                FXMLLoader omniLoader = new FXMLLoader();
-//                URL fxmlFileUrl = fxmlFile.toURI().toURL();
-//                omniLoader.setLocation(fxmlFileUrl);
-//
-//                Parent fogPane = omniLoader.load();
-//
-//                FogVuePane controller = omniLoader.getController();
-//
-//                this.currentViewController = controller;
-//
-//                controller.set(this.game);
-//
-//                rootHBox.getChildren().add(fogPane);
-//
-//            } catch (Exception e) {
-//                e.printStackTrace();
-//            }
-//        }else if (vue.equals("ExploreVue")) {
-//            try {
-//                path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "ExploreVuePane.fxml";
-//                File fxmlFile = new File(path);
-//
-//                if (!fxmlFile.exists()) {
-//                    System.out.println("Le fichier FXML n'existe pas : " + path);
-//                    System.exit(-1);
-//                }
-//                FXMLLoader exploreLoader = new FXMLLoader();
-//                URL fxmlFileUrl = fxmlFile.toURI().toURL();
-//                exploreLoader.setLocation(fxmlFileUrl);
-//
-//                Parent fogPane = exploreLoader.load();
-//
-//                ExploreVuePane controller = exploreLoader.getController();
-//
-//                this.currentViewController = controller;
-//
-//                controller.set(this.game);
-//
-//                rootHBox.getChildren().add(fogPane);
-//
-//            } catch (Exception e) {
-//                e.printStackTrace();
-//            }
-//        }else{
-//            try {
-//                path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "LocalVuePane.fxml";
-//                File fxmlFile = new File(path);
-//
-//                if (!fxmlFile.exists()) {
-//                    System.out.println("Le fichier FXML n'existe pas : " + path);
-//                    System.exit(-1);
-//                }
-//                FXMLLoader localLoader = new FXMLLoader();
-//                URL fxmlFileUrl = fxmlFile.toURI().toURL();
-//                localLoader.setLocation(fxmlFileUrl);
-//
-//                Parent localPane = localLoader.load();
-//
-//                LocalVuePane controller = localLoader.getController();
-//
-//                this.currentViewController = controller;
-//
-//                controller.set(this.game);
-//
-//                rootHBox.getChildren().add(localPane);
-//
-//            } catch (Exception e) {
-//                e.printStackTrace();
-//            }
-//        }
     }
 
     @FXML

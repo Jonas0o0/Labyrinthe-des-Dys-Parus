@@ -385,6 +385,94 @@
   "ben": [
     {
       "gameID": "0",
+      "counter": 6.0,
+      "position": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "score": 0.0,
+      "stage": {
+        "1": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "2": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "3": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "4": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "5": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "6": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ]
+      },
+      "currentMaze": "1:12:12:111111111111141111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111141111111111111:false:ExploreVue"
+    }
+  ],
+  "joooooo": [
+    {
+      "gameID": "0",
+      "counter": 6.0,
+      "position": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "score": 0.0,
+      "stage": {
+        "1": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "2": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "3": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "4": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "5": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "6": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ]
+      },
+      "currentMaze": "0:12:12:111111111111141111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111141111111111111:false:ExploreVue"
+    }
+  ],
+  "jooiu": [
+    {
+      "gameID": "0",
       "counter": 6,
       "position": {
         "x": 1,
@@ -423,7 +511,7 @@
           "0:ExploreVue"
         ]
       },
-      "currentMaze": "1:12:12:111111111111141111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111141111111111111:false:ExploreVue"
+      "currentMaze": "0:12:12:111111111111141111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111141111111111111:false:ExploreVue"
     }
   ]
 }

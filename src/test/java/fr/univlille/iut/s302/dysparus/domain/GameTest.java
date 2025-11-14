@@ -21,12 +21,12 @@ public class GameTest {
         AtomicBoolean updated = new AtomicBoolean(false);
         View v = new View() {
             @Override
-            public void update(Game game) {
+            public void update(Modele game) {
                 updated.set(true);
             }
 
             @Override
-            public void setGame(Game game) {
+            public void set(Modele game) {
 
             }
         };
@@ -44,7 +44,7 @@ public class GameTest {
         Game g = new Game();
         Player p = new Player("Bob");
         g.setPlayer(p);
-        g.startModeProgression();
+        g.startModeProgression(1);
         assertNotNull(g.getStage());
         assertFalse(g.getStage().isEmpty());
     }

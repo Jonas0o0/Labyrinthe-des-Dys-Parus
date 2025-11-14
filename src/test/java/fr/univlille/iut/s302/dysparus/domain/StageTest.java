@@ -17,7 +17,7 @@ class StageTest {
         Maze hard = new Maze(3, Difficulty.Hard,vue);
 
         // Simule un seul labyrinthe terminé
-        normal.setFinish(true);
+        normal.setMazecomplet(true);
 
         Stage stage = new Stage(new Maze[]{easy, normal, hard}, 1);
 
@@ -43,9 +43,9 @@ class StageTest {
         Maze hard = new Maze(3, Difficulty.Hard,vue);
 
         // Marquer easy et hard comme terminés, normal non terminé
-        easy.setFinish(true);
+        easy.setMazecomplet(true);
         // normal reste non terminé
-        hard.setFinish(true);
+        hard.setMazecomplet(true);
 
         Stage stage = new Stage(new Maze[]{easy, normal, hard}, 1);
 
@@ -53,7 +53,7 @@ class StageTest {
 
         assertEquals(3, saved.size(), "La sauvegarde doit contenir trois entrées");
         assertEquals(easy.save(), saved.get(0), "La première entrée doit être la sauvegarde du labyrinthe easy");
-        assertEquals("0", saved.get(1), "La deuxième entrée doit être \"0\" pour un labyrinthe non terminé");
+        assertEquals("0:OmniVue", saved.get(1), "La deuxième entrée doit être \"0\" pour un labyrinthe non terminé");
         assertEquals(hard.save(), saved.get(2), "La troisième entrée doit être la sauvegarde du labyrinthe hard");
     }
 
@@ -67,9 +67,9 @@ class StageTest {
         List<String> mazeSaves = new ArrayList<>();
         // Chaque string doit suivre le format : difficulty:height:width:gridData
         // Exemple : difficulté 1 (Easy), 2x2, cellules toutes vides ("0" = Empty)
-        mazeSaves.add("1:2:2:0000");
-        mazeSaves.add("2:2:2:0000");
-        mazeSaves.add("3:2:2:0000");
+        mazeSaves.add("1:2:2:0000:true:FogVue");
+        mazeSaves.add("2:2:2:0000:false:FogVue");
+        mazeSaves.add("3:2:2:0000:true:OmniVue");
 
         stageSave.put("1", mazeSaves);
 

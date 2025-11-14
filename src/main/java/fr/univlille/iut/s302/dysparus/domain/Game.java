@@ -141,7 +141,6 @@ public class Game extends AbstractModele<Game> {
                                 stage.add(new Stage());
                             }
                         }else{
-                                System.out.println("Erreur ligne 174");
                                 startFreePlay(current.getWidth(), current.getHeight(),this.wallDensity,this.vue );
                         }
                     }
