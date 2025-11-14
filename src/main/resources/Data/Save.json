@@ -255,6 +255,136 @@
   "tes": [
     {
       "gameID": "0",
+      "counter": 6.0,
+      "position": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "score": 0.0,
+      "stage": {
+        "1": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "2": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "3": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "4": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "5": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "6": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ]
+      },
+      "currentMaze": "1:12:12:111111111111141111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111141111111111111:false:ExploreVue"
+    },
+    {
+      "gameID": "1",
+      "counter": 6.0,
+      "position": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "score": 0.0,
+      "stage": {
+        "1": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "2": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "3": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "4": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "5": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "6": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ]
+      },
+      "currentMaze": "3:12:12:111111111111141111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111141111111111111:false:ExploreVue"
+    }
+  ],
+  "benjiii": [
+    {
+      "gameID": "0",
+      "counter": 6.0,
+      "position": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "score": 0.0,
+      "stage": {
+        "1": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "2": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "3": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "4": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "5": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "6": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ]
+      },
+      "currentMaze": "1:12:12:111111111111141111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111141111111111111:false:ExploreVue"
+    }
+  ],
+  "ben": [
+    {
+      "gameID": "0",
       "counter": 6,
       "position": {
         "x": 1,

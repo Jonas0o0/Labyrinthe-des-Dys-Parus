@@ -70,12 +70,9 @@ public class Maze {
     public void setFinish(boolean finish){this.finish = finish;}
     public void setMazecomplet(boolean mazecomplet){this.mazecomplet = mazecomplet;}
     public void generatePerfectMaze(int a){
-        generatePerfectMaze(a, a, difficulty.getDif());
+        generatePerfectMaze(a, a);
     }
 
-    public void generatePerfectMaze(int a, int b){
-        generatePerfectMaze(a, b, difficulty.getDif());
-    }
     public Difficulty getDifficulty(){
         return this.difficulty ;
     }
@@ -184,7 +181,7 @@ public class Maze {
         }
     }
 
-    public void generatePerfectMaze(int width, int height, double wallPercentage) {
+    public void generatePerfectMaze(int width, int height) {
         do {
             Random rand = new Random();
             if (width < 5) width = 5 - 1;

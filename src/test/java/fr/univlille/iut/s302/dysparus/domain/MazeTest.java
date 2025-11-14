@@ -38,7 +38,7 @@ class MazeTest {
 
     @Test
     void generatePerfectMaze_withWidthHeightAndDifficulty() {
-        maze.generatePerfectMaze(5, 4, 0.3);
+        maze.generatePerfectMaze(5, 4);
         assertEquals(5, maze.getWidth());
         assertEquals(4, maze.getHeight());
         assertTrue(maze.isFinish() || !maze.isFinish(), "La génération ne doit pas planter");

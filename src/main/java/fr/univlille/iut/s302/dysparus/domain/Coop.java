@@ -116,8 +116,10 @@ public class Coop extends AbstractModele<Coop> {
     }
 
     public void startCoop() {
-//        Maze maze = new Maze();
-//        maze.genCoopMaze();
+        Maze maze = new Maze(5, Difficulty.Normal,"OmniVue");
+//      maze.genCoopMaze();
+        maze.generatePerfectMaze(20,35);
+        this.setCurrent(maze);
         setPlayers(new Player[]{new Player("bili"), new Player("bop")});
     }
 

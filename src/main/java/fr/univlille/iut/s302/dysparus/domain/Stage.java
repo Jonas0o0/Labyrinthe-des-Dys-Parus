@@ -35,9 +35,9 @@ public class Stage {
             normal.generateRandomMaze(size, size, Difficulty.Normal.getDif());
             hard.generateRandomMaze(size, size, Difficulty.Hard.getDif());
         }else {
-            easy.generatePerfectMaze(size, size, Difficulty.Easy.getDif());
-            normal.generatePerfectMaze(size, size, Difficulty.Normal.getDif());
-            hard.generatePerfectMaze(size, size, Difficulty.Hard.getDif());
+            easy.generatePerfectMaze(size, size);
+            normal.generatePerfectMaze(size, size);
+            hard.generatePerfectMaze(size, size);
         }
         this.challenge = new Maze[]{easy, normal, hard};
     }
@@ -89,7 +89,7 @@ public class Stage {
                 if (data.split(":")[0].equals("0")) {
                     int size = numStage * 2 + 10;
                     mazes[i] = new Maze(size, diff, data.split(":")[1]);
-                    mazes[i].generatePerfectMaze(size, size, diff.getDif()); // attention , soucis logique
+                    mazes[i].generatePerfectMaze(size, size); // attention , soucis logique
                 } else {
                     mazes[i] = Maze.load(data, numStage, i);
                 }

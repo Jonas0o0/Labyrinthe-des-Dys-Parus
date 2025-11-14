@@ -67,7 +67,7 @@ public class Game extends AbstractModele<Game> {
         if(type.equals("Parfait")) {
             this.vue=type;
             this.mazeLibre = new Maze(width, height, App.vue);
-            this.mazeLibre.generatePerfectMaze(width, height, wall);
+            this.mazeLibre.generatePerfectMaze(width, height);
             this.setCurrent(this.mazeLibre);        // <-- ajouté
             this.player.setCurrentMaze(this.mazeLibre);
             int[] start = this.mazeLibre.getStart();
