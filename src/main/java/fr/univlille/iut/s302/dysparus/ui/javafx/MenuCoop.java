@@ -26,7 +26,7 @@ public class MenuCoop implements View<Coop> {
     private Coop game;
 
     @FXML
-    Text tittle;
+    Text title;
 
     @FXML
     TextField pseudo, ip_host;
@@ -36,13 +36,13 @@ public class MenuCoop implements View<Coop> {
 
     @Override
     public void update(Coop game) {
-        if (this.game.equals(game)) {
-            tittle.setText("HÉBERGER");
+        if (this.game.isHost()) {
+            title.setText("HÉBERGER");
             ip_host.setDisable(true);
             ip_host.setVisible(false);
             joinButton.setText("HÉBERGER");
         }else{
-            tittle.setText("REJOINDRE");
+            title.setText("REJOINDRE");
             ip_host.setDisable(false);
             ip_host.setVisible(true);
             joinButton.setText("REJOINDRE");
