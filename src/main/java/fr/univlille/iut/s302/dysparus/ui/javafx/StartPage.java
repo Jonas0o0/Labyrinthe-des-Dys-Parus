@@ -1,8 +1,8 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
-import fr.univlille.iut.s302.dysparus.App;
 import fr.univlille.iut.s302.dysparus.domain.Game;
 import fr.univlille.iut.s302.dysparus.domain.Player;
+import fr.univlille.iut.s302.dysparus.utils.Fxml;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,10 +12,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.control.TextField;
 import javafx.scene.Node;
-
-import java.io.File;
-import java.io.IOException;
-import java.net.URL;
 
 public class StartPage implements View<Game>{
 
@@ -44,27 +40,17 @@ public class StartPage implements View<Game>{
             this.game.setPlayer(new Player(pseudo));
             this.game.removeAboObserver(this);
             Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-
             FXMLLoader loader = new FXMLLoader();
-            String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "ModeProgression.fxml";
-            File fxmlFile = new File(path);
-            if (!fxmlFile.exists()) {
-                System.out.println("Le fichier FXML n'existe pas : " + path);
-                System.exit(-1);
-            }
             try {
-                URL fxmlFileUrl = fxmlFile.toURI().toURL();
-                loader.setLocation(fxmlFileUrl);
-                Parent root = loader.load();
+                Parent gameRoot = Fxml.loadWithLoader("ModeProgression.fxml", loader);
 
-                ModeProgression controller = loader.getController(); // <- type correct
+                ModeProgression controller = loader.getController();
                 controller.set(this.game);
 
-                Scene scene = new Scene(root);
-                stage.setScene(scene);
+                stage.setScene(new Scene(gameRoot));
                 stage.setTitle("Mode Progression");
                 stage.show();
-            } catch (IOException e) {
+            }catch (Exception e) {
                 e.printStackTrace();
             }
         } else {
@@ -77,25 +63,16 @@ public class StartPage implements View<Game>{
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         this.game.removeAboObserver(this);
         FXMLLoader loader = new FXMLLoader();
-        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "ModeLibre.fxml";
-        File fxmlFile = new File(path);
-        if (!fxmlFile.exists()) {
-            System.out.println("Le fichier FXML n'existe pas : " + path);
-            System.exit(-1);
-        }
         try {
-            URL fxmlFileUrl = fxmlFile.toURI().toURL();
-            loader.setLocation(fxmlFileUrl);
-            Parent root = loader.load();
+            Parent gameRoot = Fxml.loadWithLoader("ModeLibre.fxml", loader);
 
             ModeLibre controller = loader.getController();
             controller.set(this.game);
 
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
+            stage.setScene(new Scene(gameRoot));
             stage.setTitle("Mode Libre");
             stage.show();
-        } catch (IOException e) {
+        }catch (Exception e) {
             e.printStackTrace();
         }
     }
@@ -104,25 +81,16 @@ public class StartPage implements View<Game>{
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         this.game.removeAboObserver(this);
         FXMLLoader loader = new FXMLLoader();
-        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "ModeCoop.fxml";
-        File fxmlFile = new File(path);
-        if (!fxmlFile.exists()) {
-            System.out.println("Le fichier FXML n'existe pas : " + path);
-            System.exit(-1);
-        }
         try {
-            URL fxmlFileUrl = fxmlFile.toURI().toURL();
-            loader.setLocation(fxmlFileUrl);
-            Parent root = loader.load();
+            Parent gameRoot = Fxml.loadWithLoader("ModeCoop.fxml", loader);
 
             ModeCoop controller = loader.getController();
             controller.set(this.game);
 
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
+            stage.setScene(new Scene(gameRoot));
             stage.setTitle("Mode Coopératif");
             stage.show();
-        } catch (IOException e) {
+        }catch (Exception e) {
             e.printStackTrace();
         }
     }

@@ -1,7 +1,7 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
-import fr.univlille.iut.s302.dysparus.App;
 import fr.univlille.iut.s302.dysparus.domain.Game;
+import fr.univlille.iut.s302.dysparus.utils.Fxml;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -14,9 +14,6 @@ import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-
-import java.io.File;
-import java.net.URL;
 
 public class ModeProgression implements View<Game>{
 
@@ -106,23 +103,14 @@ public class ModeProgression implements View<Game>{
             this.game.removeAboObserver(this);
         }
         FXMLLoader loader = new FXMLLoader();
-        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "GamePane.fxml";
-        File fxmlFile = new File(path);
-        if (!fxmlFile.exists()) {
-            System.out.println("Le fichier FXML n'existe pas : " + path);
-            System.exit(-1);
-        }
         try {
-            URL fxmlFileUrl = fxmlFile.toURI().toURL();
-            loader.setLocation(fxmlFileUrl);
-            Parent root = loader.load();
+            Parent gameRoot = Fxml.loadWithLoader("GamePane.fxml", loader);
 
             GamePane controller = loader.getController();
             controller.set(this.game);
             controller.setStage();
 
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
+            stage.setScene(new Scene(gameRoot));
             stage.setTitle("Mode Progression");
             stage.show();
         } catch (Exception e) {
@@ -133,27 +121,18 @@ public class ModeProgression implements View<Game>{
     @FXML
     public void goBack(ActionEvent actionEvent) {
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-
+        this.game.removeAboObserver(this);
         FXMLLoader loader = new FXMLLoader();
-        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "StartPage.fxml";
-        File fxmlFile = new File(path);
-        if (!fxmlFile.exists()) {
-            System.out.println("Le fichier FXML n'existe pas : " + path);
-            System.exit(-1);
-        }
         try {
-            URL fxmlFileUrl = fxmlFile.toURI().toURL();
-            loader.setLocation(fxmlFileUrl);
-            Parent root = loader.load();
+            Parent gameRoot = Fxml.loadWithLoader("StartPage.fxml", loader);
 
             StartPage controller = loader.getController();
             controller.set(this.game);
 
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
+            stage.setScene(new Scene(gameRoot));
             stage.setTitle("Bienvenue");
             stage.show();
-        } catch (Exception e) {
+        }catch (Exception e) {
             e.printStackTrace();
         }
     }

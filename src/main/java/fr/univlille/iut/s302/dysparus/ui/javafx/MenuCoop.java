@@ -1,13 +1,14 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
-import fr.univlille.iut.s302.dysparus.App;
 import fr.univlille.iut.s302.dysparus.domain.Coop;
 import fr.univlille.iut.s302.dysparus.domain.Game;
 import fr.univlille.iut.s302.dysparus.network.Guest;
 import fr.univlille.iut.s302.dysparus.network.Host;
 import fr.univlille.iut.s302.dysparus.network.Network;
+import fr.univlille.iut.s302.dysparus.utils.Fxml;
 import fr.univlille.iut.s302.dysparus.utils.IP;
 import fr.univlille.iut.s302.dysparus.utils.Request;
+
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -21,10 +22,6 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import javax.swing.*;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.net.URL;
 
 public class MenuCoop implements View<Coop> {
 
@@ -68,7 +65,7 @@ public class MenuCoop implements View<Coop> {
 
         try {
             // Charger l'écran de chargement
-            Parent loadingRoot = loadFXML("LoadingPane.fxml");
+            Parent loadingRoot = Fxml.load("LoadingPane.fxml");
             stage.setScene(new Scene(loadingRoot));
             stage.setTitle("Chargement");
             stage.show();
@@ -102,7 +99,7 @@ public class MenuCoop implements View<Coop> {
             gameTask.setOnSucceeded(e -> {
                 try {
                     FXMLLoader loader = new FXMLLoader();
-                    Parent gameRoot = loadFXMLWithLoader("GamePane.fxml", loader);
+                    Parent gameRoot = Fxml.loadWithLoader("GamePane.fxml", loader);
 
                     GamePane controller = loader.getController();
                     controller.set(currentGame);
@@ -122,54 +119,21 @@ public class MenuCoop implements View<Coop> {
         }
     }
 
-    private Parent loadFXML(String fileName) throws IOException {
-        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + fileName;
-        File fxmlFile = new File(path);
-
-        if (!fxmlFile.exists()) {
-            throw new FileNotFoundException("Le fichier FXML n'existe pas : " + path);
-        }
-
-        FXMLLoader loader = new FXMLLoader(fxmlFile.toURI().toURL());
-        return loader.load();
-    }
-
-    private Parent loadFXMLWithLoader(String fileName, FXMLLoader loader) throws IOException {
-        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + fileName;
-        File fxmlFile = new File(path);
-
-        if (!fxmlFile.exists()) {
-            throw new FileNotFoundException("Le fichier FXML n'existe pas : " + path);
-        }
-
-        loader.setLocation(fxmlFile.toURI().toURL());
-        return loader.load();
-    }
-
     @FXML
     public void goBack(ActionEvent actionEvent) {
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         this.game.removeAboObserver(this);
         FXMLLoader loader = new FXMLLoader();
-        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "ModeCoop.fxml";
-        File fxmlFile = new File(path);
-        if (!fxmlFile.exists()) {
-            System.out.println("Le fichier FXML n'existe pas : " + path);
-            System.exit(-1);
-        }
         try {
-            URL fxmlFileUrl = fxmlFile.toURI().toURL();
-            loader.setLocation(fxmlFileUrl);
-            Parent root = loader.load();
+            Parent gameRoot = Fxml.loadWithLoader("ModeCoop.fxml", loader);
 
             ModeCoop controller = loader.getController();
             controller.set(new Game());
 
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
-            stage.setTitle("Mode Coop");
+            stage.setScene(new Scene(gameRoot));
+            stage.setTitle("Mode Progression");
             stage.show();
-        } catch (Exception e) {
+        }catch (Exception e) {
             e.printStackTrace();
         }
     }
