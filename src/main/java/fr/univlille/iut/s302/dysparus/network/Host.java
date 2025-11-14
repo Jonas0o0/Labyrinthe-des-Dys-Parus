@@ -53,14 +53,14 @@ public class Host implements Network {
 
     // Fonction appelée quand un message est reçu
     public void onMessageRecu(String msg) {
-        System.out.println("[Serveur] Reçu du serveur : " + msg);
+        System.out.println("[Client] Reçu du serveur : " + msg);
         char header = msg.charAt(0);
-        if (header== '1'){
+        if (header== '2'){
             int[] player = Request.toRealPos(msg);
             Player p = this.coop.getPlayer(player[2]);
             p.setX(player[0]);
             p.setY(player[1]);
-        }else if (header== '2'){
+        }else if (header== '1'){
             this.coop.setCurrent(Request.toRealMaze(msg));
         }
         this.coop.notifyAbobserver();
