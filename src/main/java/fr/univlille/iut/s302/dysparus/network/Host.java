@@ -23,13 +23,12 @@ public class Host implements Network {
         try {
             this.serverSocket = new ServerSocket(42519); // 4: D 25: Y 19: S
             this.running = true;
-            System.out.println("[Serveur] En attente de connexion sur le port 5000...");
+            System.out.println("[Serveur] En attente de connexion sur le port 42519...");
             this.socket = this.serverSocket.accept();
             System.out.println("[Serveur] Client connecté : " + socket.getInetAddress());
 
             this.in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.out = new PrintWriter(this.socket.getOutputStream(), true);
-
             this.coop.startCoop();
             this.envoyer(Request.toString(coop.getCurrentMaze()));
             this.envoyer(Request.toString(coop.getPlayers()[0], 0));
@@ -46,6 +45,8 @@ public class Host implements Network {
                     if (this.running) System.out.println("[Serveur] Erreur de réception : " + e.getMessage());
                 }
             }).start();
+
+            this.out.println(Request.toString(true));
         } catch (IOException e) {
             System.out.println("[Serveur] Erreur : " + e.getMessage());
         }
@@ -62,6 +63,8 @@ public class Host implements Network {
             p.setY(player[1]);
         }else if (header== '1'){
             this.coop.setCurrent(Request.toRealMaze(msg));
+        } else if (header == '0') {
+            this.coop.setLoad(Request.toRealBool(msg));
         }
         this.coop.notifyAbobserver();
     }

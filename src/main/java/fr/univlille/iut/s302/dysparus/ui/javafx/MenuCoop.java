@@ -5,7 +5,9 @@ import fr.univlille.iut.s302.dysparus.domain.Coop;
 import fr.univlille.iut.s302.dysparus.domain.Game;
 import fr.univlille.iut.s302.dysparus.network.Guest;
 import fr.univlille.iut.s302.dysparus.network.Host;
+import fr.univlille.iut.s302.dysparus.network.Network;
 import fr.univlille.iut.s302.dysparus.utils.IP;
+import fr.univlille.iut.s302.dysparus.utils.Request;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -20,6 +22,8 @@ import javafx.stage.Stage;
 
 import javax.swing.*;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.net.URL;
 
 public class MenuCoop implements View<Coop> {
@@ -57,78 +61,89 @@ public class MenuCoop implements View<Coop> {
     }
 
     @FXML
-    public void join(ActionEvent actionEvent){
+    public void join(ActionEvent actionEvent) {
         Stage stage = (Stage) joinButton.getScene().getWindow();
         Coop currentGame = this.game;
-        String ip = this.ip_host.getText();
+        String ip = ip_host.getText();
+
         try {
-            FXMLLoader loader = new FXMLLoader();
-            String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "LoadingPane.fxml";
-            File fxmlFile = new File(path);
-            if (!fxmlFile.exists()) {
-                System.out.println("Le fichier FXML n'existe pas : " + path);
-                System.exit(-1);
-            }
-            try {
-                URL fxmlFileUrl = fxmlFile.toURI().toURL();
-                loader.setLocation(fxmlFileUrl);
-                Parent root = loader.load();
+            // Charger l'écran de chargement
+            Parent loadingRoot = loadFXML("LoadingPane.fxml");
+            stage.setScene(new Scene(loadingRoot));
+            stage.setTitle("Chargement");
+            stage.show();
 
-                Scene scene = new Scene(root);
-                stage.setScene(scene);
-                stage.setTitle("Chargement");
-                stage.show();
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-
-            // 2️⃣ Lancer Game.launch() dans une tâche
+            // Tâche de fond
             Task<Void> gameTask = new Task<>() {
                 @Override
                 protected Void call() throws Exception {
-                    if (currentGame.isHost()){
-                        Host h = (Host) currentGame.getNetwork();
-                        h.start();
-                    }else {
-                        Guest h = (Guest) currentGame.getNetwork();
-                        h.start(ip);
+                    Network network = currentGame.getNetwork();
+
+                    if (currentGame.isHost()) {
+                        ((Host) network).start();
+                    } else {
+                        ((Guest) network).start(ip);
+                    }
+
+                    // ⚠ Au lieu d'une boucle vide, on met un wait propre
+                    while (!currentGame.getLoad()) {
+                        Thread.sleep(10);
+                    }
+
+                    if (!currentGame.isHost()) {
+                        network.envoyer(Request.toString(true));
                     }
 
                     return null;
                 }
             };
 
-            // 3️⃣ Quand Game.launch() est terminé → afficher GamePane.fxml
+            // Quand la tâche finit
             gameTask.setOnSucceeded(e -> {
-                String path2 = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + "GamePane.fxml";
-                File fxmlFile2 = new File(path2);
-                if (!fxmlFile2.exists()) {
-                    System.out.println("Le fichier FXML n'existe pas : " + path);
-                    System.exit(-1);
-                }
                 try {
-                    URL fxmlFileUrl = fxmlFile2.toURI().toURL();
-                    loader.setLocation(fxmlFileUrl);
-                    Parent root = loader.load();
+                    FXMLLoader loader = new FXMLLoader();
+                    Parent gameRoot = loadFXMLWithLoader("GamePane.fxml", loader);
 
                     GamePane controller = loader.getController();
-                    controller.set(this.game);
-                    controller.setStage();
+                    controller.set(currentGame);
 
-                    Scene scene = new Scene(root);
-                    stage.setScene(scene);
+                    stage.setScene(new Scene(gameRoot));
                     stage.setTitle("Mode Progression");
                     stage.show();
-                } catch (Exception ee) {
-                    ee.printStackTrace();
+                } catch (Exception ex) {
+                    ex.printStackTrace();
                 }
             });
 
-            // 4️⃣ Lancer la tâche dans un thread séparé
             new Thread(gameTask).start();
+
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
+    }
+
+    private Parent loadFXML(String fileName) throws IOException {
+        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + fileName;
+        File fxmlFile = new File(path);
+
+        if (!fxmlFile.exists()) {
+            throw new FileNotFoundException("Le fichier FXML n'existe pas : " + path);
+        }
+
+        FXMLLoader loader = new FXMLLoader(fxmlFile.toURI().toURL());
+        return loader.load();
+    }
+
+    private Parent loadFXMLWithLoader(String fileName, FXMLLoader loader) throws IOException {
+        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + fileName;
+        File fxmlFile = new File(path);
+
+        if (!fxmlFile.exists()) {
+            throw new FileNotFoundException("Le fichier FXML n'existe pas : " + path);
+        }
+
+        loader.setLocation(fxmlFile.toURI().toURL());
+        return loader.load();
     }
 
     @FXML

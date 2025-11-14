@@ -11,12 +11,13 @@ public class Coop extends AbstractModele<Coop> {
     boolean host;
     private Network network;
     private int score;
-
+    private boolean load;
 
     public Coop(boolean host) {
         this.players = new Player[2];
         this.host = host;
         this.score = 0;
+        this.load = false;
         if (host) {
             this.network = new Host(this);
         }else {
@@ -27,6 +28,14 @@ public class Coop extends AbstractModele<Coop> {
 
     public Network getNetwork(){
         return this.network;
+    }
+
+    public boolean getLoad(){
+        return this.load;
+    }
+
+    public void setLoad(boolean load){
+        this.load = load;
     }
 
     public int getScore() {
