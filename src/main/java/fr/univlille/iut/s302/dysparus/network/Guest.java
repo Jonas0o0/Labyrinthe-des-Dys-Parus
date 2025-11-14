@@ -15,6 +15,10 @@ public class Guest implements Network {
     private boolean running = false;
     private Coop coop;
 
+    public Guest(Coop coop) {
+        this.coop = coop;
+    }
+
     public void start(String ip) {
         try {
             this.socket = new Socket(ip, 42519); // 4: D 25: Y 19: S

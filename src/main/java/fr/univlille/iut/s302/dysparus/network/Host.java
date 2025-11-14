@@ -7,7 +7,7 @@ import fr.univlille.iut.s302.dysparus.utils.Request;
 import java.io.*;
 import java.net.*;
 
-public class Host {
+public class Host implements Network {
     private ServerSocket serverSocket;
     private Socket socket;
     private PrintWriter out;

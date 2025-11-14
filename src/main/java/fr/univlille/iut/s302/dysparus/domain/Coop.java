@@ -1,5 +1,6 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import fr.univlille.iut.s302.dysparus.network.Guest;
 import fr.univlille.iut.s302.dysparus.network.Host;
 import fr.univlille.iut.s302.dysparus.network.Network;
 import fr.univlille.iut.s302.dysparus.utils.Request;
@@ -12,12 +13,14 @@ public class Coop extends AbstractModele<Coop> {
     private int score;
 
 
-    public Coop(boolean host, Network network) {
+    public Coop(boolean host) {
         this.players = new Player[2];
-        this.network = network;
+        this.host = host;
         this.score = 0;
-        if (network instanceof Host) {
-            this.host = true;
+        if (host) {
+            this.network = new Host(this);
+        }else {
+            this.network = new Guest(this);
         }
     }
 

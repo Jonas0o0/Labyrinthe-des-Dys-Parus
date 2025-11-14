@@ -88,7 +88,7 @@ public class StartPage implements View<Game>{
             loader.setLocation(fxmlFileUrl);
             Parent root = loader.load();
 
-            ModeLibre controller = loader.getController(); // <- type correct
+            ModeLibre controller = loader.getController();
             controller.set(this.game);
 
             Scene scene = new Scene(root);
@@ -115,7 +115,7 @@ public class StartPage implements View<Game>{
             loader.setLocation(fxmlFileUrl);
             Parent root = loader.load();
 
-            MenuCoop controller = loader.getController(); // <- type correct
+            ModeCoop controller = loader.getController();
             controller.set(this.game);
 
             Scene scene = new Scene(root);
