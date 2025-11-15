@@ -7,29 +7,28 @@ import javafx.scene.Parent;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.net.URL;
 
 public class Fxml {
     public static Parent load(String fileName) throws IOException {
-        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + fileName;
-        File fxmlFile = new File(path);
+        URL fxmlFile = Fxml.class.getResource(File.separator + App.fxmlDir + File.separator + fileName);
 
-        if (!fxmlFile.exists()) {
-            throw new FileNotFoundException("Le fichier FXML n'existe pas : " + path);
+        if (fxmlFile == null) {
+            throw new FileNotFoundException("FXML introuvable: " + fileName);
         }
 
-        FXMLLoader loader = new FXMLLoader(fxmlFile.toURI().toURL());
+        FXMLLoader loader = new FXMLLoader(fxmlFile);
         return loader.load();
     }
 
     public static Parent loadWithLoader(String fileName, FXMLLoader loader) throws IOException {
-        String path = System.getProperty("user.dir") + File.separator + App.fxmlDir + File.separator + fileName;
-        File fxmlFile = new File(path);
-
-        if (!fxmlFile.exists()) {
-            throw new FileNotFoundException("Le fichier FXML n'existe pas : " + path);
+        URL fxmlFile = Fxml.class.getResource(File.separator + App.fxmlDir + File.separator + fileName);
+        System.out.println("URL trouvée = " + fxmlFile);
+        if (fxmlFile == null) {
+            throw new FileNotFoundException("FXML introuvable: " + fileName);
         }
 
-        loader.setLocation(fxmlFile.toURI().toURL());
+        loader.setLocation(fxmlFile);
         return loader.load();
     }
 }

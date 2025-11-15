@@ -105,7 +105,7 @@ public class MenuCoop implements View<Coop> {
                     controller.set(currentGame);
 
                     stage.setScene(new Scene(gameRoot));
-                    stage.setTitle("Mode Progression");
+                    stage.setTitle("Mode Coop");
                     stage.show();
                 } catch (Exception ex) {
                     ex.printStackTrace();

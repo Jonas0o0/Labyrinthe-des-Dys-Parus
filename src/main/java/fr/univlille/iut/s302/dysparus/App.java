@@ -1,11 +1,8 @@
 package fr.univlille.iut.s302.dysparus;
-import java.io.File;
 import java.io.IOException;
-import java.net.URL;
-import java.util.Map;
-
 import fr.univlille.iut.s302.dysparus.domain.Game;
 import fr.univlille.iut.s302.dysparus.ui.javafx.*;
+import fr.univlille.iut.s302.dysparus.utils.Fxml;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -23,23 +20,18 @@ public class App extends Application {
         this.game = new Game();
 
         FXMLLoader loader = new FXMLLoader();
-        String path = System.getProperty("user.dir") + File.separator + fxmlDir + File.separator + "StartPage.fxml";
-        File fxmlFile = new File(path);
-        if (!fxmlFile.exists()) {
-            System.out.println("Le fichier FXML n'existe pas : " + path);
-            System.exit(-1);
+        try {
+            Parent gameRoot = Fxml.loadWithLoader("StartPage.fxml", loader);
+
+            StartPage controller = loader.getController();
+            controller.set(this.game);
+
+            stage.setScene(new Scene(gameRoot));
+            stage.setTitle("Bienvenue");
+            stage.show();
+        }catch (Exception e) {
+            e.printStackTrace();
         }
-        URL fxmlFileUrl = fxmlFile.toURI().toURL();
-        loader.setLocation(fxmlFileUrl);
-        Parent root = loader.load();
-
-        StartPage controller = loader.getController();
-        controller.set(this.game);
-
-        Scene scene = new Scene(root);
-        stage.setScene(scene);
-        stage.setTitle("Bienvenue");
-        stage.show();
     }
 
     @Override
@@ -61,7 +53,7 @@ public class App extends Application {
             fxmlDir = args[0];
             vue = args[1];
         } catch (ArrayIndexOutOfBoundsException e) {
-            fxmlDir = "src"+File.separator+"main"+File.separator+"resources" + File.separator + "fxml";
+            fxmlDir = "fxml";
             vue = "FogVue";
         }
         Application.launch(args);
