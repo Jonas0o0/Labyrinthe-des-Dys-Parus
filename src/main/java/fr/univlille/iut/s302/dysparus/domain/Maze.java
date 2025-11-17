@@ -103,6 +103,16 @@ public class Maze {
             this.grid[er][ec] = Cell.End;
             this.end = new int[]{er, ec};
         }
+        if(this.grid.length >= 2 && this.grid[0].length>=2 && this.grid[1][2]==Cell.Wall && this.grid[2][1]==Cell.Wall){
+            Random alea = new Random();
+            if(alea.nextDouble(1)<0.5) {
+                this.grid[1][2] = Cell.End;
+                this.end = new int[]{1, 2};
+            }else{
+                this.grid[2][1] = Cell.End;
+                this.end = new int[]{2, 1};
+            }
+        }
     }
 
     private void exploreABR(int row, int col, int depth, boolean[][] visited, Map<Integer, List<int[]>> leavesByDepth, Random rand) {
