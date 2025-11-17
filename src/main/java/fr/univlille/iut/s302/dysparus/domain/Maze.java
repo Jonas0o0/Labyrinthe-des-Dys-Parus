@@ -15,6 +15,8 @@ public class Maze {
     private String view;
     private int[] start2ndPlayer;
     private Map<String, Integer> leverDoorColors;
+    private Map<String,int[]> leverToDoor;
+    private Map<String,Boolean> doorLocked;
     private String posKey(int row, int col) {
         return row + "," + col;
     }
@@ -27,10 +29,12 @@ public class Maze {
         this.mazecomplet = complet;
         this.view=view;
         this.leverDoorColors = new HashMap<>();
+        this.leverToDoor=new HashMap<>();
+        this.doorLocked=new HashMap<>();
         clearMarks();
     }
 
-    private void clearMarks() { //permet d'initialiser ou réinitialiser les cases marquées
+    private void clearMarks() {
         if (grid != null && grid.length > 0 && grid[0].length > 0) {
             this.marked = new boolean[grid.length][grid[0].length];
         } else {
@@ -53,6 +57,8 @@ public class Maze {
         this.view=view;
         this.marked = new boolean[a][b];
         this.leverDoorColors = new HashMap<>();
+        this.leverToDoor=new HashMap<>();
+        this.doorLocked=new HashMap<>();
         clearMarks();
     }
     public Maze(int a,int b,String view){
@@ -60,6 +66,8 @@ public class Maze {
         this.view=view;
         this.marked = new boolean[a][b];
         this.leverDoorColors = new HashMap<>();
+        this.leverToDoor=new HashMap<>();
+        this.doorLocked=new HashMap<>();
         clearMarks();
     }
 
@@ -86,135 +94,148 @@ public class Maze {
     }
 
     public void generateCoopMaze(int width, int height) {
-        Random rand = new Random();
         if (width < 7) width = 7;
         if (height < 7) height = 7;
-        grid = new Cell[height][width];
+        this.grid = new Cell[height][width];
         this.marked = new boolean[height][width];
-        for (int r = 0; r < height; r++) {
-            for (int c = 0; c < width; c++) {
-                grid[r][c] = Cell.Wall;
-            }
-        }
-        int sr1 = 1, sc1 = 1;  // Start joueur 1
-        int sr2 = 1, sc2 = width - 2;  // Start joueur 2
-        boolean[][] visited1 = new boolean[height][width];
-        boolean[][] visited2 = new boolean[height][width];
-        carvePath(sr1, sc1, visited1, rand); // Créer le chemin du joueur 1
-        carvePath(sr2, sc2, visited2, rand); // Créer le chemin du joueur 2
-        for (int r = 0; r < height; r++) {
-            for (int c = 0; c < width; c++) {
-                if (visited1[r][c] || visited2[r][c]) {
-                    grid[r][c] = Cell.Empty;
-                }
-            }
-        }
+        generatePerfectMaze(height, width);
+        int sr1 = 1, sc1 = 1;
+        int sr2 = 1, sc2 = width - 2;
         this.grid[sr1][sc1] = Cell.Start;
         this.start = new int[]{sr1, sc1};
         this.grid[sr2][sc2] = Cell.Start2;
         this.start2ndPlayer = new int[]{sr2, sc2};
-        int er = height / 2;
-        int ec = width / 2;
+        int er = height - 2, ec = width / 2;
         if (grid[er][ec] == Cell.Wall) {
-            for (int dr = -2; dr <= 2; dr++) {
-                for (int dc = -2; dc <= 2; dc++) {
-                    int nr = er + dr;
-                    int nc = ec + dc;
-                    if (nr > 0 && nr < height - 1 && nc > 0 && nc < width - 1 && grid[nr][nc] == Cell.Empty) {
-                        er = nr;
-                        ec = nc;
-                        break;
-                    }
+            for (int i = height - 2; i >= 1; i--) {
+                if (grid[i][ec] != Cell.Wall) {
+                    er = i;
+                    break;
                 }
             }
         }
         this.grid[er][ec] = Cell.End;
         this.end = new int[]{er, ec};
-        placeLockAndLevers(rand, height, width);
-        if (!isPath(start, end) || !isPath(start2ndPlayer, end)) {
-            carveGuaranteedPath(start, end, rand);
-            carveGuaranteedPath(start2ndPlayer, end, rand);
+        List<int[]> path1 = findPathForCoop(this.start, this.end);
+        List<int[]> path2 = findPathForCoop(this.start2ndPlayer, this.end);
+        if (path1.size() > 4 && path2.size() > 4) {
+            int idxDoor1 = path1.size() / 2;
+            int idxDoor2 = path2.size() / 2;
+            int[] d1 = path1.get(idxDoor1);
+            int[] d2 = path2.get(idxDoor2);
+            this.grid[d1[0]][d1[1]] = Cell.LockedDoor;
+            String k1 = posKey(d1[0], d1[1]);
+            this.doorLocked.put(k1, true);
+            this.leverDoorColors.put(k1, 0);
+            this.grid[d2[0]][d2[1]] = Cell.LockedDoor;
+            String k2 = posKey(d2[0], d2[1]);
+            this.doorLocked.put(k2, true);
+            this.leverDoorColors.put(k2, 1);
+            int idxLever1 = Math.max(1, Math.min(path2.size() - 2, path2.size() / 3));
+            int[] lv1 = path2.get(idxLever1);
+            this.grid[lv1[0]][lv1[1]] = Cell.Lever;
+            String lk1 = posKey(lv1[0], lv1[1]);
+            this.leverDoorColors.put(lk1, 0);
+            this.leverToDoor.put(lk1, d1);
+            int idxLever2 = Math.max(1, Math.min(path1.size() - 2, path1.size() / 3));
+            int[] lv2 = path1.get(idxLever2);
+            this.grid[lv2[0]][lv2[1]] = Cell.Lever;
+            String lk2 = posKey(lv2[0], lv2[1]);
+            this.leverDoorColors.put(lk2, 1);
+            this.leverToDoor.put(lk2, d2);
         }
+        clearMarks();
     }
 
-    private void carvePath(int startR, int startC, boolean[][] visited, Random rand) {
-        Deque<int[]> stack = new ArrayDeque<>();
-        visited[startR][startC] = true;
-        stack.push(new int[]{startR, startC});
-        int[][] dirs = {{-2, 0}, {2, 0}, {0, -2}, {0, 2}};
-        while (!stack.isEmpty()) {
-            int[] cur = stack.peek();
-            int r = cur[0];
-            int c = cur[1];
-            List<int[]> neighbors = new ArrayList<>();
-            for (int[] d : dirs) {
-                int nr = r + d[0], nc = c + d[1];
-                if (nr >= 1 && nr < this.grid.length - 1 && nc >= 1 && nc < this.grid[0].length - 1 && !visited[nr][nc]) {
-                    neighbors.add(new int[]{nr, nc});
+    private List<int[]> findPathForCoop(int[] s, int[] e) {
+        int h = grid.length, w = grid[0].length;
+        boolean[][] vis = new boolean[h][w];
+        int[][] parentR = new int[h][w];
+        int[][] parentC = new int[h][w];
+        for (int i = 0; i < h; i++) {
+            Arrays.fill(parentR[i], -1);
+            Arrays.fill(parentC[i], -1);
+        }
+        Deque<int[]> q = new ArrayDeque<>();
+        q.add(new int[]{s[0], s[1]});
+        vis[s[0]][s[1]] = true;
+        int[][] D = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        while (!q.isEmpty()) {
+            int[] cur = q.poll();
+            if (cur[0] == e[0] && cur[1] == e[1]) break;
+            for (int[] d : D) {
+                int nr = cur[0] + d[0], nc = cur[1] + d[1];
+                if (nr >= 0 && nr < h && nc >= 0 && nc < w && !vis[nr][nc] && grid[nr][nc] != Cell.Wall && grid[nr][nc] != Cell.LockedDoor) {
+                    vis[nr][nc] = true;
+                    parentR[nr][nc] = cur[0];
+                    parentC[nr][nc] = cur[1];
+                    q.add(new int[]{nr, nc});
                 }
             }
-            if (!neighbors.isEmpty()) {
-                int[] next = neighbors.get(rand.nextInt(neighbors.size()));
-                int nr = next[0], nc = next[1];
-                int wr = r + (nr - r) / 2;
-                int wc = c + (nc - c) / 2;
-                visited[wr][wc] = true;
-                visited[nr][nc] = true;
-                stack.push(new int[]{nr, nc});
-            } else {
-                stack.pop();
-            }
         }
+        List<int[]> path = new ArrayList<>();
+        int cr = e[0], cc = e[1];
+        if (!vis[cr][cc]) return path;
+        while (!(cr == s[0] && cc == s[1])) {
+            path.add(0, new int[]{cr, cc});
+            int pr = parentR[cr][cc], pc = parentC[cr][cc];
+            cr = pr;
+            cc = pc;
+        }
+        path.add(0, new int[]{s[0], s[1]});
+        return path;
     }
 
-    private void placeLockAndLevers(Random rand, int height, int width) {
-        List<int[]> emptyPositions = new ArrayList<>();
-        for (int r = 2; r < height - 2; r++) {
-            for (int c = 2; c < width - 2; c++) {
-                if (this.grid[r][c] == Cell.Empty) {
-                    boolean isHorizontalCorridor = (this.grid[r][c-1] != Cell.Wall && this.grid[r][c+1] != Cell.Wall &&
-                            this.grid[r-1][c] == Cell.Wall && grid[r+1][c] == Cell.Wall);
-                    boolean isVerticalCorridor = (this.grid[r-1][c] != Cell.Wall && this.grid[r+1][c] != Cell.Wall &&
-                            this.grid[r][c-1] == Cell.Wall && this.grid[r][c+1] == Cell.Wall);
-
-                    if (isHorizontalCorridor || isVerticalCorridor) {
-                        emptyPositions.add(new int[]{r, c});
+    public void generatePerfectMaze(int width, int height) {
+        do {
+            Random rand = new Random();
+            if (width < 5) width = 5 - 1;
+            if (height < 5) height = 5;
+            grid = new Cell[height][width];
+            this.marked = new boolean[height][width];
+            for (int r = 0; r < height; r++) {
+                for (int c = 0; c < width; c++) {
+                    grid[r][c] = Cell.Wall;
+                }
+            }
+            int sr = 1, sc = 1;
+            boolean[][] visited = new boolean[height][width];
+            Deque<int[]> stack = new ArrayDeque<>();
+            grid[sr][sc] = Cell.Empty;
+            visited[sr][sc] = true;
+            stack.push(new int[]{sr, sc});
+            int[][] dirs = {{-2, 0}, {2, 0}, {0, -2}, {0, 2}};
+            while (!stack.isEmpty()) {
+                int[] cur = stack.peek();
+                int r = cur[0];
+                int c = cur[1];
+                List<int[]> neighbors = new ArrayList<>();
+                for (int[] d : dirs) {
+                    int nr = r + d[0], nc = c + d[1];
+                    if (nr >= 1 && nr <= height - 2 && nc >= 1 && nc <= width - 2 && !visited[nr][nc]) {
+                        neighbors.add(new int[]{nr, nc});
                     }
                 }
-            }
-        }
-        int numDoors = Math.min(2 + rand.nextInt(3), emptyPositions.size());
-        Collections.shuffle(emptyPositions, rand);
-
-        for (int i = 0; i < numDoors && i < emptyPositions.size(); i++) {
-            int[] pos = emptyPositions.get(i);
-            grid[pos[0]][pos[1]] = Cell.LockedDoor;
-            int colorIndex = i % 4;
-            String doorKey = posKey(pos[0], pos[1]);
-            leverDoorColors.put(doorKey, colorIndex);
-            placeLeverForDoor(pos, colorIndex, rand, height, width);
-        }
-    }
-
-    private void placeLeverForDoor(int[] doorPos, int colorIndex, Random rand, int height, int width) {
-        List<int[]> leverPositions = new ArrayList<>();
-        for (int r = 1; r < height - 1; r++) {
-            for (int c = 1; c < width - 1; c++) {
-                if (grid[r][c] == Cell.Empty) {
-                    int distance = Math.abs(r - doorPos[0]) + Math.abs(c - doorPos[1]);
-                    if (distance > 5) {
-                        leverPositions.add(new int[]{r, c});
-                    }
+                if (!neighbors.isEmpty()) {
+                    int[] next = neighbors.get(rand.nextInt(neighbors.size()));
+                    int nr = next[0], nc = next[1];
+                    int wr = r + (nr - r) / 2;
+                    int wc = c + (nc - c) / 2;
+                    grid[wr][wc] = Cell.Empty;
+                    grid[nr][nc] = Cell.Empty;
+                    visited[nr][nc] = true;
+                    stack.push(new int[]{nr, nc});
+                } else {
+                    stack.pop();
                 }
             }
-        }
-        if (!leverPositions.isEmpty()) {
-            int[] leverPos = leverPositions.get(rand.nextInt(leverPositions.size()));
-            grid[leverPos[0]][leverPos[1]] = Cell.Lever;
-            String leverKey = posKey(leverPos[0], leverPos[1]);
-            leverDoorColors.put(leverKey, colorIndex);
-        }
+            grid[1][1] = Cell.Start;
+            start = new int[]{1, 1};
+            grid[height - 1][width-1] = Cell.End;
+            this.placeEndViaABR();
+        } while (!isPath(start, end));
     }
+
 
     public void placeEndViaABR(){
         Random rand = new Random();
@@ -321,55 +342,6 @@ public class Maze {
         }
     }
 
-    public void generatePerfectMaze(int width, int height) {
-        do {
-            Random rand = new Random();
-            if (width < 5) width = 5 - 1;
-            if (height < 5) height = 5;
-            grid = new Cell[height][width];
-            this.marked = new boolean[height][width];
-            for (int r = 0; r < height; r++) {
-                for (int c = 0; c < width; c++) {
-                    grid[r][c] = Cell.Wall;
-                }
-            }
-            int sr = 1, sc = 1;
-            boolean[][] visited = new boolean[height][width];
-            Deque<int[]> stack = new ArrayDeque<>();
-            grid[sr][sc] = Cell.Empty;
-            visited[sr][sc] = true;
-            stack.push(new int[]{sr, sc});
-            int[][] dirs = {{-2, 0}, {2, 0}, {0, -2}, {0, 2}};
-            while (!stack.isEmpty()) {
-                int[] cur = stack.peek();
-                int r = cur[0];
-                int c = cur[1];
-                List<int[]> neighbors = new ArrayList<>();
-                for (int[] d : dirs) {
-                    int nr = r + d[0], nc = c + d[1];
-                    if (nr >= 1 && nr <= height - 2 && nc >= 1 && nc <= width - 2 && !visited[nr][nc]) {
-                        neighbors.add(new int[]{nr, nc});
-                    }
-                }
-                if (!neighbors.isEmpty()) {
-                    int[] next = neighbors.get(rand.nextInt(neighbors.size()));
-                    int nr = next[0], nc = next[1];
-                    int wr = r + (nr - r) / 2;
-                    int wc = c + (nc - c) / 2;
-                    grid[wr][wc] = Cell.Empty;
-                    grid[nr][nc] = Cell.Empty;
-                    visited[nr][nc] = true;
-                    stack.push(new int[]{nr, nc});
-                } else {
-                    stack.pop();
-                }
-            }
-            grid[1][1] = Cell.Start;
-            start = new int[]{1, 1};
-            grid[height - 1][width-1] = Cell.End;
-            this.placeEndViaABR();
-        } while (!isPath(start, end));
-    }
 
     private void carveGuaranteedPath(int[] startPos, int[] endPos, Random rand) {
         if (startPos == null || endPos == null) return;
@@ -467,7 +439,16 @@ public class Maze {
         return finalSave.toString();
     }
 
-    boolean isWall(int x, int y){return grid[x][y]!=null && grid[x][y].equals(Cell.Wall);}
+    boolean isWall(int x, int y){
+        Cell c = grid[x][y];
+        if (c == null) return true;
+        if (c == Cell.Wall) return true;
+        if (c == Cell.LockedDoor) {
+            Boolean locked = doorLocked.getOrDefault(posKey(x, y), false);
+            return locked != null && locked;
+        }
+        return false;
+    }
     public void mark(int x, int y){
         if (marked == null) return;
         if (x >= 0 && x < marked.length && y >= 0 && y < marked[0].length) {
