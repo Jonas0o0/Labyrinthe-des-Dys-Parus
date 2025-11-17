@@ -14,6 +14,10 @@ public class Maze {
     private int[] end;
     private String view;
     private int[] start2ndPlayer;
+    private Map<String, Integer> leverDoorColors;
+    private String posKey(int row, int col) {
+        return row + "," + col;
+    }
 
     public Maze(Cell[][] grid, Difficulty difficulty, int [] start, int[] end, boolean complet,String view) {
         this.grid = grid;
@@ -22,6 +26,7 @@ public class Maze {
         this.end = end;
         this.mazecomplet = complet;
         this.view=view;
+        this.leverDoorColors = new HashMap<>();
         clearMarks();
     }
 
@@ -47,12 +52,14 @@ public class Maze {
         this.difficulty = difficulty;
         this.view=view;
         this.marked = new boolean[a][b];
+        this.leverDoorColors = new HashMap<>();
         clearMarks();
     }
     public Maze(int a,int b,String view){
         this.grid = new Cell[a][b];
         this.view=view;
         this.marked = new boolean[a][b];
+        this.leverDoorColors = new HashMap<>();
         clearMarks();
     }
 
@@ -182,11 +189,14 @@ public class Maze {
         for (int i = 0; i < numDoors && i < emptyPositions.size(); i++) {
             int[] pos = emptyPositions.get(i);
             grid[pos[0]][pos[1]] = Cell.LockedDoor;
-            placeLeverForDoor(pos, rand, height, width);
+            int colorIndex = i % 4;
+            String doorKey = posKey(pos[0], pos[1]);
+            leverDoorColors.put(doorKey, colorIndex);
+            placeLeverForDoor(pos, colorIndex, rand, height, width);
         }
     }
 
-    private void placeLeverForDoor(int[] doorPos, Random rand, int height, int width) {
+    private void placeLeverForDoor(int[] doorPos, int colorIndex, Random rand, int height, int width) {
         List<int[]> leverPositions = new ArrayList<>();
         for (int r = 1; r < height - 1; r++) {
             for (int c = 1; c < width - 1; c++) {
@@ -201,6 +211,8 @@ public class Maze {
         if (!leverPositions.isEmpty()) {
             int[] leverPos = leverPositions.get(rand.nextInt(leverPositions.size()));
             grid[leverPos[0]][leverPos[1]] = Cell.Lever;
+            String leverKey = posKey(leverPos[0], leverPos[1]);
+            leverDoorColors.put(leverKey, colorIndex);
         }
     }
 
@@ -627,6 +639,12 @@ public class Maze {
     public int[] getStart2ndPlayer() {if(this.start2ndPlayer!=null){return this.start2ndPlayer;}else{return null;}}
 
     public int[] getEnd() {if(this.end!=null){return this.end;}else{return null;}}
+
+    public Integer getCellColor(int row, int col) {
+        String key = posKey(row, col);
+        return leverDoorColors.getOrDefault(key, null);
+    }
+
     public boolean getFinish(){return this.finish;}
     public boolean getMazecomplet(){return this.mazecomplet;}
     public Cell[][] getGrid() {return grid;}

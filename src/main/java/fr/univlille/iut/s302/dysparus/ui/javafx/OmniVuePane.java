@@ -1,10 +1,9 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
 import fr.univlille.iut.s302.dysparus.domain.AbstractModele;
-import fr.univlille.iut.s302.dysparus.domain.Game;
-
 import fr.univlille.iut.s302.dysparus.domain.Cell;
 import fr.univlille.iut.s302.dysparus.domain.Maze;
+import fr.univlille.iut.s302.dysparus.domain.Coop;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -24,51 +23,85 @@ public class OmniVuePane implements View<AbstractModele> {
     @FXML
     private Label info;
 
+    private Color getElementColor(int i) {
+        return switch (i) {
+            case 0 -> Color.GOLD;
+            case 1 -> Color.CRIMSON;
+            case 2 -> Color.DODGERBLUE;
+            case 3 -> Color.LIMEGREEN;
+            default -> Color.PURPLE;
+        };
+    }
+
     @Override
     public void update(AbstractModele game) {
         this.game = game;
         String win = this.game.getCurrentMaze().isCompleted() ? " Bien joué, tu as gagné ! " : "";
-        this.info.setText(this.info.getText().split(" ")[0] + " : " +game.getScore()+ win);
+        this.info.setText(this.info.getText().split(" ")[0] + " : " + game.getScore() + win);
         map.getChildren().clear();
-        Maze maze =  game.getCurrentMaze();
-        int width = maze.getWidth();
-        int height = maze.getHeight();
-        Cell[][] mazeGrid = maze.getGrid();
-        int[] start = maze.getStart();
-        int[] end = maze.getEnd();
-        int size = cellSize(width, height);
+        Maze maze = game.getCurrentMaze();
+        int w = maze.getWidth();
+        int h = maze.getHeight();
+        Cell[][] g = maze.getGrid();
+        int size = cellSize(w, h);
+
         int pX = this.game.getPlayer().getX();
         int pY = this.game.getPlayer().getY();
-        for (int row = 0; row < height; row++) {
-            for (int col = 0; col < width; col++) {
+
+        Integer p2X = null, p2Y = null;
+        if (game instanceof Coop coop && coop.getPlayers().length > 1) {
+            int other = coop.isHost() ? 1 : 0;
+            p2X = coop.getPlayers()[other].getX();
+            p2Y = coop.getPlayers()[other].getY();
+        }
+        for (int r = 0; r < h; r++) {
+            for (int c = 0; c < w; c++) {
                 StackPane cell = new StackPane();
-                Cell cellType = mazeGrid[row][col];
-                if (start != null && row == start[1] && col == start[0]) {
-                    Rectangle rec = new Rectangle(size, size, Color.BLUE);
-                    cell.getChildren().add(rec);
-                } else if (end != null && row == end[1] && col == end[0]) {
-                    Rectangle rec = new Rectangle(size, size, Color.RED);
-                    cell.getChildren().add(rec);
-                } else {
-                    Rectangle rect = new Rectangle(size, size);
-                    rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
-                    rect.setStroke(Color.BLACK);
-                    cell.getChildren().add(rect);
+                Cell ct = g[r][c];
+
+                Rectangle rect = new Rectangle(size, size);
+                Color fill;
+                Integer idx = null;
+                if (ct == Cell.LockedDoor || ct == Cell.Lever) idx = maze.getCellColor(r, c);
+                switch (ct) {
+                    case Wall -> fill = Color.GRAY;
+                    case Start -> fill = Color.BLUE;
+                    case End -> fill = Color.RED;
+                    case Start2 -> fill = Color.GREEN;
+                    case LockedDoor -> fill = idx != null ? getElementColor(idx) : Color.BROWN;
+                    default -> fill = Color.WHITE;
                 }
-                if (pX == row && pY == col) {
-                    Circle cir = new Circle((double) size /2, Color.MAGENTA);
+                rect.setFill(fill);
+                rect.setStroke(Color.BLACK);
+                cell.getChildren().add(rect);
+                if (ct == Cell.Lever) {
+                    Color lever = idx != null ? getElementColor(idx) : Color.GOLD;
+                    double t = size * 0.6;
+                    Polygon tri = new Polygon(0.0, -t / 2, -t / 2, t / 2, t / 2, t / 2);
+                    tri.setFill(lever);
+                    tri.setStroke(Color.BLACK);
+                    tri.setStrokeWidth(1.2);
+                    cell.getChildren().add(tri);
+                }
+                if (pX == r && pY == c) {
+                    Circle cir = new Circle(size / 2.0 - 2, Color.MAGENTA);
+                    cir.setStroke(Color.BLACK);
                     cell.getChildren().add(cir);
                 }
-                map.add(cell, row, col);
+                if (p2X != null && p2Y != null && p2X == r && p2Y == c && !(pX == r && pY == c)) {
+                    Circle cir2 = new Circle(size / 2.0 - 4, Color.GREEN);
+                    cir2.setStroke(Color.BLACK);
+                    cell.getChildren().add(cir2);
+                }
+                map.add(cell, r, c);
             }
         }
     }
 
     @Override
-    public void set(AbstractModele game){
+    public void set(AbstractModele game) {
         this.game = game;
         game.addAboObserver(this);
         update(game);
     }
 }
-
