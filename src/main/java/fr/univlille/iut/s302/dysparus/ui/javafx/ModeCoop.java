@@ -11,6 +11,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Spinner;
+import javafx.scene.control.SpinnerValueFactory;
 import javafx.stage.Stage;
 
 public class ModeCoop implements View<Game>{
@@ -30,7 +31,29 @@ public class ModeCoop implements View<Game>{
         this.update(game);
     }
 
-
+    @FXML
+    private void initialize() {
+        if (width != null) {
+            width.setValueFactory(
+                    new SpinnerValueFactory.IntegerSpinnerValueFactory(15, 50, 20)
+            );
+            width.setEditable(false);
+        }
+        if (height != null) {
+            height.setValueFactory(
+                    new SpinnerValueFactory.IntegerSpinnerValueFactory(15, 50, 20)
+            );
+            height.setEditable(false);
+        }
+        if (wall != null) {
+            wall.setDisable(true);
+        }
+        if (type != null) {
+            type.getItems().addAll("Coopératif");
+            type.setValue("Coopératif");
+            type.setDisable(true);
+        }
+    }
 
     @Override
     public void update(Game game) {
@@ -39,17 +62,19 @@ public class ModeCoop implements View<Game>{
 
     @FXML
     public void host(ActionEvent actionEvent) {
+        int mazeWidth = (width != null && width.getValue() != null) ? width.getValue() : 20;
+        int mazeHeight = (height != null && height.getValue() != null) ? height.getValue() : 20;
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         this.game.removeAboObserver(this);
         FXMLLoader loader = new FXMLLoader();
         try {
+            Coop coopGame = new Coop(true);
+            coopGame.startCoop(mazeWidth, mazeHeight);
             Parent gameRoot = Fxml.loadWithLoader("MenuCoop.fxml", loader);
-
             MenuCoop controller = loader.getController();
-            controller.set(new Coop(true));
-
+            controller.set(coopGame);
             stage.setScene(new Scene(gameRoot));
-            stage.setTitle("Menu Coop");
+            stage.setTitle("Menu Coop - Host");
             stage.show();
         }catch (Exception e) {
             e.printStackTrace();
@@ -58,17 +83,19 @@ public class ModeCoop implements View<Game>{
 
     @FXML
     public void join(ActionEvent actionEvent) {
+        int mazeWidth = (width != null && width.getValue() != null) ? width.getValue() : 20;
+        int mazeHeight = (height != null && height.getValue() != null) ? height.getValue() : 20;
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         this.game.removeAboObserver(this);
         FXMLLoader loader = new FXMLLoader();
         try {
+            Coop coopGame = new Coop(false);
+            coopGame.startCoop(mazeWidth, mazeHeight);
             Parent gameRoot = Fxml.loadWithLoader("MenuCoop.fxml", loader);
-
             MenuCoop controller = loader.getController();
-            controller.set(new Coop(false));
-
+            controller.set(coopGame);
             stage.setScene(new Scene(gameRoot));
-            stage.setTitle("Menu Coop");
+            stage.setTitle("Menu Coop - Join");
             stage.show();
         }catch (Exception e) {
             e.printStackTrace();

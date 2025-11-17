@@ -13,6 +13,7 @@ public class Maze {
     private int[] start;
     private int[] end;
     private String view;
+    private int[] start2ndPlayer;
 
     public Maze(Cell[][] grid, Difficulty difficulty, int [] start, int[] end, boolean complet,String view) {
         this.grid = grid;
@@ -77,12 +78,129 @@ public class Maze {
         return this.difficulty ;
     }
 
-    public void clearMark(){
-        if (marked == null) return;
-        for(int i =0; i<marked.length;i++){
-            for(int j=0;j<marked[0].length;j++){
-                marked[i][j] = false;
+    public void generateCoopMaze(int width, int height) {
+        Random rand = new Random();
+        if (width < 7) width = 7;
+        if (height < 7) height = 7;
+        grid = new Cell[height][width];
+        this.marked = new boolean[height][width];
+        for (int r = 0; r < height; r++) {
+            for (int c = 0; c < width; c++) {
+                grid[r][c] = Cell.Wall;
             }
+        }
+        int sr1 = 1, sc1 = 1;  // Start joueur 1
+        int sr2 = 1, sc2 = width - 2;  // Start joueur 2
+        boolean[][] visited1 = new boolean[height][width];
+        boolean[][] visited2 = new boolean[height][width];
+        carvePath(sr1, sc1, visited1, rand); // Créer le chemin du joueur 1
+        carvePath(sr2, sc2, visited2, rand); // Créer le chemin du joueur 2
+        for (int r = 0; r < height; r++) {
+            for (int c = 0; c < width; c++) {
+                if (visited1[r][c] || visited2[r][c]) {
+                    grid[r][c] = Cell.Empty;
+                }
+            }
+        }
+        this.grid[sr1][sc1] = Cell.Start;
+        this.start = new int[]{sr1, sc1};
+        this.grid[sr2][sc2] = Cell.Start2;
+        this.start2ndPlayer = new int[]{sr2, sc2};
+        int er = height / 2;
+        int ec = width / 2;
+        if (grid[er][ec] == Cell.Wall) {
+            for (int dr = -2; dr <= 2; dr++) {
+                for (int dc = -2; dc <= 2; dc++) {
+                    int nr = er + dr;
+                    int nc = ec + dc;
+                    if (nr > 0 && nr < height - 1 && nc > 0 && nc < width - 1 && grid[nr][nc] == Cell.Empty) {
+                        er = nr;
+                        ec = nc;
+                        break;
+                    }
+                }
+            }
+        }
+        this.grid[er][ec] = Cell.End;
+        this.end = new int[]{er, ec};
+        placeLockAndLevers(rand, height, width);
+        if (!isPath(start, end) || !isPath(start2ndPlayer, end)) {
+            carveGuaranteedPath(start, end, rand);
+            carveGuaranteedPath(start2ndPlayer, end, rand);
+        }
+    }
+
+    private void carvePath(int startR, int startC, boolean[][] visited, Random rand) {
+        Deque<int[]> stack = new ArrayDeque<>();
+        visited[startR][startC] = true;
+        stack.push(new int[]{startR, startC});
+        int[][] dirs = {{-2, 0}, {2, 0}, {0, -2}, {0, 2}};
+        while (!stack.isEmpty()) {
+            int[] cur = stack.peek();
+            int r = cur[0];
+            int c = cur[1];
+            List<int[]> neighbors = new ArrayList<>();
+            for (int[] d : dirs) {
+                int nr = r + d[0], nc = c + d[1];
+                if (nr >= 1 && nr < this.grid.length - 1 && nc >= 1 && nc < this.grid[0].length - 1 && !visited[nr][nc]) {
+                    neighbors.add(new int[]{nr, nc});
+                }
+            }
+            if (!neighbors.isEmpty()) {
+                int[] next = neighbors.get(rand.nextInt(neighbors.size()));
+                int nr = next[0], nc = next[1];
+                int wr = r + (nr - r) / 2;
+                int wc = c + (nc - c) / 2;
+                visited[wr][wc] = true;
+                visited[nr][nc] = true;
+                stack.push(new int[]{nr, nc});
+            } else {
+                stack.pop();
+            }
+        }
+    }
+
+    private void placeLockAndLevers(Random rand, int height, int width) {
+        List<int[]> emptyPositions = new ArrayList<>();
+        for (int r = 2; r < height - 2; r++) {
+            for (int c = 2; c < width - 2; c++) {
+                if (this.grid[r][c] == Cell.Empty) {
+                    boolean isHorizontalCorridor = (this.grid[r][c-1] != Cell.Wall && this.grid[r][c+1] != Cell.Wall &&
+                            this.grid[r-1][c] == Cell.Wall && grid[r+1][c] == Cell.Wall);
+                    boolean isVerticalCorridor = (this.grid[r-1][c] != Cell.Wall && this.grid[r+1][c] != Cell.Wall &&
+                            this.grid[r][c-1] == Cell.Wall && this.grid[r][c+1] == Cell.Wall);
+
+                    if (isHorizontalCorridor || isVerticalCorridor) {
+                        emptyPositions.add(new int[]{r, c});
+                    }
+                }
+            }
+        }
+        int numDoors = Math.min(2 + rand.nextInt(3), emptyPositions.size());
+        Collections.shuffle(emptyPositions, rand);
+
+        for (int i = 0; i < numDoors && i < emptyPositions.size(); i++) {
+            int[] pos = emptyPositions.get(i);
+            grid[pos[0]][pos[1]] = Cell.LockedDoor;
+            placeLeverForDoor(pos, rand, height, width);
+        }
+    }
+
+    private void placeLeverForDoor(int[] doorPos, Random rand, int height, int width) {
+        List<int[]> leverPositions = new ArrayList<>();
+        for (int r = 1; r < height - 1; r++) {
+            for (int c = 1; c < width - 1; c++) {
+                if (grid[r][c] == Cell.Empty) {
+                    int distance = Math.abs(r - doorPos[0]) + Math.abs(c - doorPos[1]);
+                    if (distance > 5) {
+                        leverPositions.add(new int[]{r, c});
+                    }
+                }
+            }
+        }
+        if (!leverPositions.isEmpty()) {
+            int[] leverPos = leverPositions.get(rand.nextInt(leverPositions.size()));
+            grid[leverPos[0]][leverPos[1]] = Cell.Lever;
         }
     }
 
@@ -505,6 +623,8 @@ public class Maze {
     }
 
     public int[] getStart() {if(this.start!=null){return this.start;}else{return null;}}
+
+    public int[] getStart2ndPlayer() {if(this.start2ndPlayer!=null){return this.start2ndPlayer;}else{return null;}}
 
     public int[] getEnd() {if(this.end!=null){return this.end;}else{return null;}}
     public boolean getFinish(){return this.finish;}

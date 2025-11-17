@@ -133,16 +133,40 @@ public class Coop extends AbstractModele<Coop> {
     }
 
     public void startCoop() {
-        Maze maze = new Maze(5, Difficulty.Normal,"OmniVue");
-//      maze.genCoopMaze();
-        maze.generatePerfectMaze(20,35);
+        startCoop(20, 20);
+    }
+
+    public void startCoop(int width, int height) {
+        if (width < 15) width = 15;
+        if (height < 15) height = 15;
+
+        Maze maze = new Maze(width, height, "OmniVue");
+        maze.generateCoopMaze(width, height);
         this.setCurrent(maze);
-        int[] pos = this.currentMaze.getStart();
+
+        // Récupérer les positions de départ des deux joueurs
+        int[] pos1 = this.currentMaze.getStart();
+        int[] pos2 = this.currentMaze.getStart2ndPlayer();
+
         Player[] players = this.getPlayers();
-        players[0].setX(pos[0]);
-        players[0].setY(pos[1]);
-        players[1].setX(pos[0]);
-        players[1].setY(pos[1]);
+
+        // Placer le joueur 1 (Host) au premier point de départ
+        if (pos1 != null) {
+            players[0].setX(pos1[0]);
+            players[0].setY(pos1[1]);
+            players[0].setCurrentMaze(maze);
+        }
+
+        // Placer le joueur 2 (Guest) au second point de départ
+        if (pos2 != null) {
+            players[1].setX(pos2[0]);
+            players[1].setY(pos2[1]);
+            players[1].setCurrentMaze(maze);
+        }
+
+        System.out.println("Mode coopératif démarré :");
+        System.out.println("  - Joueur 1 (Host) : " + players[0].getNickname() + " à [" + pos1[0] + ", " + pos1[1] + "]");
+        System.out.println("  - Joueur 2 (Guest) : " + players[1].getNickname() + " à [" + pos2[0] + ", " + pos2[1] + "]");
     }
 
 }
