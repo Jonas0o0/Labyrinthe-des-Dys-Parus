@@ -93,12 +93,26 @@ public class Maze {
         return this.difficulty ;
     }
 
+    public void clearEnd(){
+        if (this.grid != null) {
+            for (int i = 0; i < this.grid.length; i++) {
+                for (int j = 0; j < this.grid[0].length; j++) {
+                    if (this.grid[i][j] == Cell.End) {
+                        this.grid[i][j] = Cell.Empty;
+                    }
+                }
+            }
+        }
+        this.end = null;
+    }
+
     public void generateCoopMaze(int width, int height) {
         if (width < 7) width = 7;
         if (height < 7) height = 7;
         this.grid = new Cell[height][width];
         this.marked = new boolean[height][width];
         generatePerfectMaze(height, width);
+        this.clearEnd();
         int sr1 = 1, sc1 = 1;
         int sr2 = 1, sc2 = width - 2;
         this.grid[sr1][sc1] = Cell.Start;
