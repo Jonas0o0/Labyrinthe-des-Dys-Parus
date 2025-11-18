@@ -105,10 +105,11 @@ public class Maze {
         this.start = new int[]{sr1, sc1};
         this.grid[sr2][sc2] = Cell.Start2;
         this.start2ndPlayer = new int[]{sr2, sc2};
-        int er = height - 2, ec = width / 2;
-        if (grid[er][ec] == Cell.Wall) {
+        int er = height - 2;
+        int ec = width / 2;
+        if (this.grid[er][ec] == Cell.Wall) {
             for (int i = height - 2; i >= 1; i--) {
-                if (grid[i][ec] != Cell.Wall) {
+                if (this.grid[i][ec] != Cell.Wall) {
                     er = i;
                     break;
                 }
@@ -184,6 +185,36 @@ public class Maze {
         }
         path.add(0, new int[]{s[0], s[1]});
         return path;
+    }
+
+    public void activateLever(int row, int col) {
+        if (grid == null) return;
+        if (row < 0 || row >= grid.length || col < 0 || col >= grid[0].length) return;
+        if (grid[row][col] != Cell.Lever) return;
+        String leverKey = posKey(row, col);
+        if (!leverToDoor.containsKey(leverKey)) {
+            grid[row][col] = Cell.Empty;
+            leverDoorColors.remove(leverKey);
+            return;
+        }
+        int[] doorPos = leverToDoor.get(leverKey);
+        if (doorPos == null || doorPos.length < 2) {
+            grid[row][col] = Cell.Empty;
+            leverToDoor.remove(leverKey);
+            leverDoorColors.remove(leverKey);
+            return;
+        }
+        int dr = doorPos[0], dc = doorPos[1];
+        if (dr >= 0 && dr < grid.length && dc >= 0 && dc < grid[0].length) {
+            String doorKey = posKey(dr, dc);
+            doorLocked.put(doorKey, false);
+            grid[dr][dc] = Cell.Empty;
+            leverDoorColors.remove(doorKey);
+            doorLocked.remove(doorKey);
+        }
+        grid[row][col] = Cell.Empty;
+        leverToDoor.remove(leverKey);
+        leverDoorColors.remove(leverKey);
     }
 
     public void generatePerfectMaze(int width, int height) {
@@ -449,6 +480,7 @@ public class Maze {
         }
         return false;
     }
+
     public void mark(int x, int y){
         if (marked == null) return;
         if (x >= 0 && x < marked.length && y >= 0 && y < marked[0].length) {

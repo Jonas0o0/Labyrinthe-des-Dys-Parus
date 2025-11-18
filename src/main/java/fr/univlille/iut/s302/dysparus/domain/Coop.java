@@ -114,6 +114,10 @@ public class Coop extends AbstractModele<Coop> {
                         current.setMazecomplet(true);
                         currentPlayer.setScore(currentPlayer.getScore() + (int) current.difficulty.getDif() - 20);
                     }
+                    if (current.getCell(currentPlayer.getX(), currentPlayer.getY()) == Cell.Lever) {
+                        current.activateLever(currentPlayer.getX(), currentPlayer.getY());
+                        this.network.envoyer(Request.toString(current));
+                    }
 
                 }
             }
@@ -170,5 +174,3 @@ public class Coop extends AbstractModele<Coop> {
     }
 
 }
-
-

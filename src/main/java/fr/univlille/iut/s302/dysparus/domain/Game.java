@@ -309,36 +309,4 @@ public class Game extends AbstractModele<Game> {
     protected Game getThis() {
         return this;
     }
-
-    public void startModeCoop(int width, int height, String player1Name, String player2Name) {
-        if (width < 15) width = 15;
-        if (height < 15) height = 15;
-        this.gameID = "coop_" + System.currentTimeMillis();
-        this.mazeLibre = new Maze(width, height, App.vue);
-        this.mazeLibre.generateCoopMaze(width, height);
-        this.player = new Player(player1Name);
-        this.player.setCurrentMaze(this.mazeLibre);
-        int[] start1 = this.mazeLibre.getStart();
-        if (start1 == null) {
-            throw new IllegalStateException("Point de départ du joueur 1 non défini !");
-        }
-        this.player.setX(start1[1]); // colonne = x
-        this.player.setY(start1[0]); // ligne = y
-        this.setCurrent(this.mazeLibre);
-        System.out.println("Mode coopératif initialisé :");
-        System.out.println("  - Joueur 1 (" + player1Name + ") : position [" + start1[0] + ", " + start1[1] + "]");
-        int[] start2 = this.mazeLibre.getStart2ndPlayer();
-        if (start2 != null) {
-            System.out.println("  - Joueur 2 (" + player2Name + ") : position [" + start2[0] + ", " + start2[1] + "]");
-        }
-        int[] end = this.mazeLibre.getEnd();
-        if (end != null) {
-            System.out.println("  - Objectif : position [" + end[0] + ", " + end[1] + "]");
-        }
-    }
-
-    // Surcharge avec valeurs par défaut pour tester
-    public void startModeCoop() {
-        startModeCoop(20, 20, "Joueur1", "Joueur2");
-    }
 }
