@@ -110,6 +110,9 @@ public class Coop extends AbstractModele<Coop> {
                     this.network.envoyer(Request.toString(currentPlayer, this.host ? 0 : 1));
                     currentPlayer.setScore(currentPlayer.getScore() + 1);
                     System.out.println(end);
+                        if (current.isWall(orientation[0], orientation[1])) {
+                        current.activateLever(orientation[0], orientation[1]);
+                    }
                     if (currentPlayer.getX() == end[0] && currentPlayer.getY() == end[1]) {
                         current.setMazecomplet(true);
                         currentPlayer.setScore(currentPlayer.getScore() + (int) current.difficulty.getDif() - 20);

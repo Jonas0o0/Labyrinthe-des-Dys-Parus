@@ -66,7 +66,9 @@ public class Host implements Network {
         } else if (header == '0') {
             this.coop.setLoad(Request.toRealBool(msg));
         }
-        this.coop.notifyAbobserver();
+        javafx.application.Platform.runLater(() -> {
+            this.coop.notifyAbobserver();
+        });
     }
 
     // Fonction d’envoi

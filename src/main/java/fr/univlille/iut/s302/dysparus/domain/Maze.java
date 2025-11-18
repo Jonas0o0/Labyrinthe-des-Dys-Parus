@@ -187,6 +187,10 @@ public class Maze {
         return path;
     }
 
+    public boolean isLever(int row, int col) {
+        return grid[row][col] == Cell.Lever;
+    }
+
     public void activateLever(int row, int col) {
         if (grid == null) return;
         if (row < 0 || row >= grid.length || col < 0 || col >= grid[0].length) return;
