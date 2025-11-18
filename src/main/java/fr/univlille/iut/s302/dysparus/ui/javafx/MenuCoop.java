@@ -103,6 +103,7 @@ public class MenuCoop implements View<Coop> {
 
                     GamePane controller = loader.getController();
                     controller.set(currentGame);
+                    controller.set(game);
 
                     stage.setScene(new Scene(gameRoot));
                     stage.setTitle("Mode Coop");

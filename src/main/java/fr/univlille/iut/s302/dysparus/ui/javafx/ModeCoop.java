@@ -68,11 +68,9 @@ public class ModeCoop implements View<Game>{
         this.game.removeAboObserver(this);
         FXMLLoader loader = new FXMLLoader();
         try {
-            Coop coopGame = new Coop(true);
-            coopGame.startCoop(mazeWidth, mazeHeight);
             Parent gameRoot = Fxml.loadWithLoader("MenuCoop.fxml", loader);
             MenuCoop controller = loader.getController();
-            controller.set(coopGame);
+            controller.set(new Coop(true));
             stage.setScene(new Scene(gameRoot));
             stage.setTitle("Menu Coop - Host");
             stage.show();
@@ -89,11 +87,9 @@ public class ModeCoop implements View<Game>{
         this.game.removeAboObserver(this);
         FXMLLoader loader = new FXMLLoader();
         try {
-            Coop coopGame = new Coop(false);
-            coopGame.startCoop(mazeWidth, mazeHeight);
             Parent gameRoot = Fxml.loadWithLoader("MenuCoop.fxml", loader);
             MenuCoop controller = loader.getController();
-            controller.set(coopGame);
+            controller.set(new Coop(false));
             stage.setScene(new Scene(gameRoot));
             stage.setTitle("Menu Coop - Join");
             stage.show();

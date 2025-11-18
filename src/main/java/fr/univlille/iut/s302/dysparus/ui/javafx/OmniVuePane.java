@@ -1,9 +1,6 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
-import fr.univlille.iut.s302.dysparus.domain.AbstractModele;
-import fr.univlille.iut.s302.dysparus.domain.Cell;
-import fr.univlille.iut.s302.dysparus.domain.Maze;
-import fr.univlille.iut.s302.dysparus.domain.Coop;
+import fr.univlille.iut.s302.dysparus.domain.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -13,7 +10,7 @@ import javafx.scene.shape.*;
 
 import static fr.univlille.iut.s302.dysparus.utils.Cell.cellSize;
 
-public class OmniVuePane implements View<AbstractModele> {
+public class OmniVuePane implements View<AbstractModele>, View<Coop>, View<Game> {
 
     private AbstractModele game;
 
@@ -96,6 +93,27 @@ public class OmniVuePane implements View<AbstractModele> {
                 map.add(cell, r, c);
             }
         }
+    }
+
+    @Override
+    public void update(Game game) {
+
+    }
+
+    @Override
+    public void update(Coop game) {
+
+    }
+
+
+    @Override
+    public void set(Game game) {
+        set((AbstractModele) game);
+    }
+
+    @Override
+    public void set(Coop game) {
+        set((AbstractModele)  game);
     }
 
     @Override
