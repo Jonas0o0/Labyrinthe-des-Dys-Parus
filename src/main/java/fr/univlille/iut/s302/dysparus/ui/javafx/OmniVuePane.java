@@ -10,7 +10,7 @@ import javafx.scene.shape.*;
 
 import static fr.univlille.iut.s302.dysparus.utils.Cell.cellSize;
 
-public class OmniVuePane implements View<AbstractModele>, View<Coop>, View<Game> {
+public class OmniVuePane implements View<AbstractModele>{
 
     private AbstractModele game;
 
@@ -93,27 +93,6 @@ public class OmniVuePane implements View<AbstractModele>, View<Coop>, View<Game>
                 map.add(cell, r, c);
             }
         }
-    }
-
-    @Override
-    public void update(Game game) {
-
-    }
-
-    @Override
-    public void update(Coop game) {
-
-    }
-
-
-    @Override
-    public void set(Game game) {
-        set((AbstractModele) game);
-    }
-
-    @Override
-    public void set(Coop game) {
-        set((AbstractModele)  game);
     }
 
     @Override
