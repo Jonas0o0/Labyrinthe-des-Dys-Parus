@@ -11,11 +11,11 @@ public class Request {
         return "2:"+player+":"+p.getX() + ":" + p.getY();
     }
     public static String toString(Maze m){
-        return "1:"+m.save();
+        return "1:"+m.saveCoop();
     }
 
     public static Maze toRealMaze(String s){
-        return Maze.load(s.substring(2,s.length()));
+        return Maze.loadCoop(s.substring(2,s.length()));
     }
     public static int[] toRealPos(String s){
         int[] res=new int[3];

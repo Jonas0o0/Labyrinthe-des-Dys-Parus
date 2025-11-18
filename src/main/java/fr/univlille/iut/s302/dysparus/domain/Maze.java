@@ -488,6 +488,21 @@ public class Maze {
         return finalSave.toString();
     }
 
+    public String saveCoop() {
+        StringBuilder sb = new StringBuilder(this.save());
+        sb.append(";");
+
+        leverDoorColors.forEach((k, v) -> sb.append(k).append("=").append(v).append("/"));
+        sb.append(";");
+
+        leverToDoor.forEach((k, v) -> sb.append(k).append("=").append(v[0]).append(",").append(v[1]).append("/"));
+        sb.append(";");
+
+        doorLocked.forEach((k, v) -> sb.append(k).append("=").append(v).append("/"));
+
+        return sb.toString();
+    }
+
     boolean isWall(int x, int y){
         Cell c = grid[x][y];
         if (c == null) return true;
@@ -597,6 +612,46 @@ public class Maze {
 
         return new Maze(grid, difficulty,start,end,view);
 
+    }
+
+    public static Maze loadCoop(String mazeData) {
+        String[] parts = mazeData.split(";", -1);
+        Maze maze = Maze.load(parts[0]);
+
+        if (parts.length > 1 && !parts[1].isEmpty()) {
+            String[] leverDoorColorsData = parts[1].split("/");
+            for (String pair : leverDoorColorsData) {
+                String[] keyValue = pair.split("=");
+                if (keyValue.length == 2) {
+                    maze.leverDoorColors.put(keyValue[0], Integer.parseInt(keyValue[1]));
+                }
+            }
+        }
+
+        if (parts.length > 2 && !parts[2].isEmpty()) {
+            String[] leverToDoorData = parts[2].split("/");
+            for (String pair : leverToDoorData) {
+                String[] keyValue = pair.split("=");
+                if (keyValue.length == 2) {
+                    String[] pos = keyValue[1].split(",");
+                    if (pos.length == 2) {
+                        maze.leverToDoor.put(keyValue[0], new int[]{Integer.parseInt(pos[0]), Integer.parseInt(pos[1])});
+                    }
+                }
+            }
+        }
+
+        if (parts.length > 3 && !parts[3].isEmpty()) {
+            String[] doorLockedData = parts[3].split("/");
+            for (String pair : doorLockedData) {
+                String[] keyValue = pair.split("=");
+                if (keyValue.length == 2) {
+                    maze.doorLocked.put(keyValue[0], Boolean.parseBoolean(keyValue[1]));
+                }
+            }
+        }
+
+        return maze;
     }
 
 
