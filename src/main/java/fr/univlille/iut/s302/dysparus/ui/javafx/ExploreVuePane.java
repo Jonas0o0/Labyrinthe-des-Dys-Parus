@@ -32,9 +32,9 @@ public class ExploreVuePane implements View<AbstractModele> {
         this.game = game;
         String win = this.game.getCurrentMaze().isCompleted() ? " Bien joué, tu as gagné ! " : "";
         this.info.setText(this.info.getText().split(" ")[0] + " : " +game.getScore()+ win);
-        this.game.getPlayer().markCell();
-        map.getChildren().clear();
         Maze maze =  game.getCurrentMaze();
+        this.game.getPlayer().markCell(maze);
+        map.getChildren().clear();
         int width = maze.getWidth();
         int height = maze.getHeight();
         Cell[][] mazeGrid = maze.getGrid();

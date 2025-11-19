@@ -155,12 +155,10 @@ public class Coop extends AbstractModele<Coop> {
         if (pos1 != null) {
             players[0].setX(pos1[0]);
             players[0].setY(pos1[1]);
-            players[0].setCurrentMaze(maze);
         }
         if (pos2 != null) {
             players[1].setX(pos2[0]);
             players[1].setY(pos2[1]);
-            players[1].setCurrentMaze(maze);
         }
         System.out.println("Mode coopératif démarré :");
     }

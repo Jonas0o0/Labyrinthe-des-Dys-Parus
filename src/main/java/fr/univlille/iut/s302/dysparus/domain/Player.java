@@ -14,8 +14,6 @@ public class Player {
         this.score = 0;
     }
 
-    public void setCurrentMaze(Maze newCurrentMazer){this.currentMaze=newCurrentMazer;}
-
     public String getNickname() {return nickname;}
 
     public void setNickname(String nickname) {this.nickname = nickname;}
@@ -28,15 +26,14 @@ public class Player {
 
     public void setX(int x) {this.x = x;}
 
-    public Maze getCurrentMaze() {return this.currentMaze;}
 
     public int getScore() {return score;}
     public void setScore(int score) {this.score = score;}
 
-    public void markCell(){
+    public void markCell(Maze current){
         for(int row = -1; row<=1; row++){
             for(int col = -1; col<=1; col++){
-                this.currentMaze.mark(x+row,y+col);
+                current.mark(x+row,y+col);
             }
         }
     }

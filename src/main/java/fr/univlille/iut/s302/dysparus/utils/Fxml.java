@@ -23,7 +23,6 @@ public class Fxml {
 
     public static Parent loadWithLoader(String fileName, FXMLLoader loader) throws IOException {
         URL fxmlFile = Fxml.class.getResource(File.separator + App.fxmlDir + File.separator + fileName);
-        System.out.println("URL trouvée = " + fxmlFile);
         if (fxmlFile == null) {
             throw new FileNotFoundException("FXML introuvable: " + fileName);
         }

@@ -20,6 +20,7 @@ public class Game extends AbstractModele<Game> {
     private final List<View> observers ;
     private String vue;
     private double wallDensity;
+    private Maze currentMaze;
 
     public Game(String gameID, Maze mazeLibre, ArrayList<Stage> stage) {
         this.gameID = gameID;
@@ -28,12 +29,13 @@ public class Game extends AbstractModele<Game> {
         this.player = null;
         this.observers = new ArrayList<>();
     }
-    public Game(String gameID,ArrayList<Stage> stage, Player player){
+    public Game(String gameID,ArrayList<Stage> stage, Player player, Maze current){
         this.gameID = gameID;
         this.mazeLibre = null;
         this.stage = stage;
         this.player = player;
         this.observers = new ArrayList<>();
+        this.currentMaze = current;
     }
     public Game(){
         this.gameID = null;
@@ -75,7 +77,7 @@ public class Game extends AbstractModele<Game> {
             this.mazeLibre = new Maze(width, height, App.vue);
             this.mazeLibre.generatePerfectMaze(width, height);
             this.setCurrent(this.mazeLibre);        // <-- ajouté
-            this.player.setCurrentMaze(this.mazeLibre);
+            this.currentMaze = this.mazeLibre;
             int[] start = this.mazeLibre.getStart();
             if (start == null) {
                 throw new IllegalStateException("Start du labyrinthe non défini !");
@@ -87,7 +89,7 @@ public class Game extends AbstractModele<Game> {
             this.mazeLibre = new Maze(width, height,App.vue);
             this.mazeLibre.generateRandomMaze(width, height, wall);
             this.setCurrent(this.mazeLibre);        // <-- ajouté
-            this.player.setCurrentMaze(this.mazeLibre);
+            this.currentMaze = this.mazeLibre;
             int[] start = this.mazeLibre.getStart();
             if (start == null) {
                 throw new IllegalStateException("Start du labyrinthe non défini !");
@@ -100,7 +102,7 @@ public class Game extends AbstractModele<Game> {
     public Maze getMazeLibre(){return this.mazeLibre;}
 
     public void setCurrent(Maze newCurrent){
-        this.player.setCurrentMaze(newCurrent);
+        this.currentMaze = newCurrent;
         if (!newCurrent.isCompleted()){
             this.player.setX(newCurrent.getStart()[0]);
             this.player.setY(newCurrent.getStart()[1]);
@@ -112,7 +114,7 @@ public class Game extends AbstractModele<Game> {
         this.notifyAbobserver();
     }
     public Maze getCurrentMaze(){
-        return this.player.getCurrentMaze();
+        return this.currentMaze;
     }
 
     public boolean isCompleted(){
@@ -128,7 +130,7 @@ public class Game extends AbstractModele<Game> {
                 currentPlayerCell[1] + direction.getDir()[1]
         };
 
-        Maze current = this.player.getCurrentMaze();
+        Maze current = this.currentMaze;
         int[] end = current.getEnd();
         if (orientation[0] >= 0 && orientation[0] < current.getHeight()
                 && orientation[1] >= 0 && orientation[1] < current.getWidth()) {
@@ -183,7 +185,7 @@ public class Game extends AbstractModele<Game> {
             }
         }
         saveEntry.put("stage", stageMap);
-        saveEntry.put("currentMaze", player.getCurrentMaze().save());
+        saveEntry.put("currentMaze", this.currentMaze.save());
         Map<String, List<Map<String, Object>>> allSave = new LinkedHashMap<>();
         try (Reader reader = new FileReader(saveFile)) {
             Type type = new TypeToken<Map<String, List<Map<String, Object>>>>() {}.getType(); //TypeToken c'est pour garder les type meme si on save dans le json avec gson
@@ -255,12 +257,11 @@ public class Game extends AbstractModele<Game> {
         p.setScore(score);
         JsonElement currentMazeEl = gson.toJsonTree(loadingSave.get("currentMaze"));
         Maze maze = Maze.load(gson.toJson(currentMazeEl));
-        p.setCurrentMaze(maze);
         Type stageType = new TypeToken<Map<String, List<String>>>(){}.getType();
         Map<String, List<String>> stageMap = gson.fromJson(gson.toJsonTree(loadingSave.get("stage")), stageType);
         ArrayList<Stage> stages = Stage.load(stageMap);
 
-        return new Game(gameID, stages,p);
+        return new Game(gameID, stages,p, maze);
     }
 
     public int load(String nickname){
@@ -312,7 +313,7 @@ public class Game extends AbstractModele<Game> {
         stage.add(newStage4);
         stage.add(newStage5);
         stage.add(newStage6);
-        player.setCurrentMaze(newStage1.getChallenge()[0]);
+        this.currentMaze = newStage1.getChallenge()[0];
     }
 
     @Override
