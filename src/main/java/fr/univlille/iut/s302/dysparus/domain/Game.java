@@ -55,6 +55,12 @@ public class Game extends AbstractModele<Game> {
     public int getScore(){
         return this.player.getScore();
     }
+    public void restartFreePlay(int w,int d,double w2,String t,Player p){
+        this.startFreePlay(w,d,w2,t);
+        this.player=p;
+        this.player.setScore(p.getScore()+1);
+
+    }
 
     public void startFreePlay(int width, int height, Double wall, String type) {
 
@@ -130,7 +136,9 @@ public class Game extends AbstractModele<Game> {
                 if (!current.isWall(orientation[0], orientation[1])) {
                     player.setX(orientation[0]);
                     player.setY(orientation[1]);
-                    player.setScore(player.getScore() + 1);
+                    if(this.stage != null) {
+                        player.setScore(player.getScore() + 1);
+                    }
                     if (player.getX() == end[0] && player.getY() == end[1]) {
                         if (this.stage != null) {
                             current.setMazecomplet(true);
@@ -141,7 +149,9 @@ public class Game extends AbstractModele<Game> {
                                 stage.add(new Stage());
                             }
                         }else{
-                                startFreePlay(current.getWidth(), current.getHeight(),this.wallDensity,this.vue );
+                            int tmpScore= player.getScore();
+                            startFreePlay(current.getWidth(), current.getHeight(),this.wallDensity,this.vue );
+                            this.player.setScore(tmpScore+1);
                         }
                     }
                 }

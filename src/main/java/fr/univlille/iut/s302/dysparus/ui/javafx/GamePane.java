@@ -91,16 +91,16 @@ public class GamePane implements View<AbstractModele> {
 
     @FXML
     private void handleKeyPressed(KeyEvent event) {
-        if (event.getCode().toString().equalsIgnoreCase("Z")) {
+        if (event.getCode().toString().equalsIgnoreCase("Z")||event.getCode().toString().equalsIgnoreCase("UP")) {
             this.game.move(Direction.HAUT);
         }
-        if (event.getCode().toString().equalsIgnoreCase("Q")) {
+        if (event.getCode().toString().equalsIgnoreCase("Q")||event.getCode().toString().equalsIgnoreCase("LEFT")) {
             this.game.move(Direction.GAUCHE);
         }
-        if (event.getCode().toString().equalsIgnoreCase("S")) {
+        if (event.getCode().toString().equalsIgnoreCase("S")||event.getCode().toString().equalsIgnoreCase("DOWN")) {
             this.game.move(Direction.BAS);
         }
-        if (event.getCode().toString().equalsIgnoreCase("D")) {
+        if (event.getCode().toString().equalsIgnoreCase("D")|| event.getCode().toString().equalsIgnoreCase("RIGHT")) {
             this.game.move(Direction.DROITE);
         }
     }
