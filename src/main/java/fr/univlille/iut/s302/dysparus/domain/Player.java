@@ -1,5 +1,7 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
+
 public class Player {
     private String nickname;
     private int y;

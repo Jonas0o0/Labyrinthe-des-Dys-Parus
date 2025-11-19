@@ -1,6 +1,10 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
-import fr.univlille.iut.s302.dysparus.domain.*;
+import fr.univlille.iut.s302.dysparus.domain.AbstractModele;
+import fr.univlille.iut.s302.dysparus.domain.Cell;
+import fr.univlille.iut.s302.dysparus.domain.Coop;
+import fr.univlille.iut.s302.dysparus.domain.maze.CoopMaze;
+import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -59,7 +63,11 @@ public class OmniVuePane implements View<AbstractModele>{
                 Rectangle rect = new Rectangle(size, size);
                 Color fill;
                 Integer idx = null;
-                if (ct == Cell.LockedDoor || ct == Cell.Lever) idx = maze.getCellColor(r, c);
+                if (ct == Cell.LockedDoor || ct == Cell.Lever) {
+                    if (maze instanceof CoopMaze) {
+                        idx = ((CoopMaze) maze).getCellColor(r, c);
+                    }
+                }
                 switch (ct) {
                     case Wall -> fill = Color.GRAY;
                     case Start -> fill = Color.BLUE;

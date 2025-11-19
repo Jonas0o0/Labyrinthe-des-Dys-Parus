@@ -1,5 +1,8 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import fr.univlille.iut.s302.dysparus.domain.maze.CoopMaze;
+import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
+import fr.univlille.iut.s302.dysparus.domain.maze.MazeFactory;
 import fr.univlille.iut.s302.dysparus.network.Guest;
 import fr.univlille.iut.s302.dysparus.network.Host;
 import fr.univlille.iut.s302.dysparus.network.Network;
@@ -99,11 +102,11 @@ public class Coop extends AbstractModele<Coop> {
                 currentPlayerCell[1] + direction.getDir()[1]
         };
 
-        Maze current = this.getCurrentMaze();
+        CoopMaze current = (CoopMaze) this.getCurrentMaze();
         int[] end = current.getEnd();
         if (orientation[0] >= 0 && orientation[0] < current.getHeight()
                 && orientation[1] >= 0 && orientation[1] < current.getWidth()) {
-            if (!current.getMazecomplet()) {
+            if (!current.isCompleted()) {
                 if (!current.isWall(orientation[0], orientation[1])) {
                     currentPlayer.setX(orientation[0]);
                     currentPlayer.setY(orientation[1]);
@@ -115,7 +118,7 @@ public class Coop extends AbstractModele<Coop> {
                     }
                     if (currentPlayer.getX() == end[0] && currentPlayer.getY() == end[1]) {
                         current.setMazecomplet(true);
-                        currentPlayer.setScore(currentPlayer.getScore() + (int) current.difficulty.getDif() - 20);
+                        currentPlayer.setScore(currentPlayer.getScore() + (int) current.getDifficulty().getDif() - 20);
                     }
                     if (current.getCell(currentPlayer.getX(), currentPlayer.getY()) == Cell.Lever) {
                         current.activateLever(currentPlayer.getX(), currentPlayer.getY());
@@ -146,11 +149,10 @@ public class Coop extends AbstractModele<Coop> {
     public void startCoop(int width, int height) {
         if (width < 15) width = 15;
         if (height < 15) height = 15;
-        Maze maze = new Maze(width, height, "OmniVue");
-        maze.generateCoopMaze(width, height);
+        CoopMaze maze = (CoopMaze) MazeFactory.createMaze("coop", width, height, Difficulty.Normal, "OmniVue", 0);
         this.setCurrent(maze);
         int[] pos1 = this.currentMaze.getStart();
-        int[] pos2 = this.currentMaze.getStart2ndPlayer();
+        int[] pos2 = maze.getStart2ndPlayer();
         Player[] players = this.getPlayers();
         if (pos1 != null) {
             players[0].setX(pos1[0]);

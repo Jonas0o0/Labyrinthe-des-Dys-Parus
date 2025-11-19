@@ -5,6 +5,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 import fr.univlille.iut.s302.dysparus.App;
+import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
+import fr.univlille.iut.s302.dysparus.domain.maze.MazeFactory;
 import fr.univlille.iut.s302.dysparus.ui.javafx.GamePane;
 import fr.univlille.iut.s302.dysparus.ui.javafx.View;
 
@@ -74,8 +76,7 @@ public class Game extends AbstractModele<Game> {
 
         if(type.equals("Parfait")) {
             this.vue=type;
-            this.mazeLibre = new Maze(width, height, App.vue);
-            this.mazeLibre.generatePerfectMaze(width, height);
+            this.mazeLibre = MazeFactory.createMaze("perfect", width, height, Difficulty.Normal, App.vue, 0);
             this.setCurrent(this.mazeLibre);        // <-- ajouté
             this.currentMaze = this.mazeLibre;
             int[] start = this.mazeLibre.getStart();
@@ -86,8 +87,7 @@ public class Game extends AbstractModele<Game> {
             this.player.setY(start[0]); // ligne = y
         } else if(type.equals("Aléatoire")){
             this.vue=type;
-            this.mazeLibre = new Maze(width, height,App.vue);
-            this.mazeLibre.generateRandomMaze(width, height, wall);
+            this.mazeLibre = MazeFactory.createMaze("random", width, height, Difficulty.Normal, App.vue, wall);
             this.setCurrent(this.mazeLibre);        // <-- ajouté
             this.currentMaze = this.mazeLibre;
             int[] start = this.mazeLibre.getStart();
@@ -134,7 +134,7 @@ public class Game extends AbstractModele<Game> {
         int[] end = current.getEnd();
         if (orientation[0] >= 0 && orientation[0] < current.getHeight()
                 && orientation[1] >= 0 && orientation[1] < current.getWidth()) {
-            if (!current.getMazecomplet()) {
+            if (!current.isCompleted()) {
                 if (!current.isWall(orientation[0], orientation[1])) {
                     player.setX(orientation[0]);
                     player.setY(orientation[1]);
@@ -144,8 +144,8 @@ public class Game extends AbstractModele<Game> {
                     if (player.getX() == end[0] && player.getY() == end[1]) {
                         if (this.stage != null) {
                             current.setMazecomplet(true);
-                            if (current.difficulty != null) {
-                                player.setScore(player.getScore() + (int) current.difficulty.getDif() - 20);
+                            if (current.getDifficulty() != null) {
+                                player.setScore(player.getScore() + (int) current.getDifficulty().getDif() - 20);
                             }
                             if (this.stage != null && !this.stage.isEmpty() && this.stage.getLast().canGoNext()) {
                                 stage.add(new Stage());
@@ -256,7 +256,7 @@ public class Game extends AbstractModele<Game> {
         int score = ((Number) loadingSave.get("score")).intValue();
         p.setScore(score);
         JsonElement currentMazeEl = gson.toJsonTree(loadingSave.get("currentMaze"));
-        Maze maze = Maze.load(gson.toJson(currentMazeEl));
+        Maze maze = MazeFactory.load(gson.toJson(currentMazeEl));
         Type stageType = new TypeToken<Map<String, List<String>>>(){}.getType();
         Map<String, List<String>> stageMap = gson.fromJson(gson.toJsonTree(loadingSave.get("stage")), stageType);
         ArrayList<Stage> stages = Stage.load(stageMap);

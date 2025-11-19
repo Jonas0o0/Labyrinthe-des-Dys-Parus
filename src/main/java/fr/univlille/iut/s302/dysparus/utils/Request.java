@@ -1,6 +1,8 @@
 package fr.univlille.iut.s302.dysparus.utils;
 
-import fr.univlille.iut.s302.dysparus.domain.Maze;
+import fr.univlille.iut.s302.dysparus.domain.maze.CoopMaze;
+import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
+import fr.univlille.iut.s302.dysparus.domain.maze.MazeFactory;
 import fr.univlille.iut.s302.dysparus.domain.Player;
 
 public class Request {
@@ -11,11 +13,14 @@ public class Request {
         return "2:"+player+":"+p.getX() + ":" + p.getY();
     }
     public static String toString(Maze m){
-        return "1:"+m.saveCoop();
+        if (m instanceof CoopMaze) {
+            return "1:"+((CoopMaze) m).saveCoop();
+        }
+        return "1:"+m.save();
     }
 
     public static Maze toRealMaze(String s){
-        return Maze.loadCoop(s.substring(2,s.length()));
+        return MazeFactory.load(s.substring(2,s.length()));
     }
     public static int[] toRealPos(String s){
         int[] res=new int[3];

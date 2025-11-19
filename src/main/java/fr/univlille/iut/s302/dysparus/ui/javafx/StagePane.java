@@ -1,7 +1,7 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
 import fr.univlille.iut.s302.dysparus.domain.Game;
-import fr.univlille.iut.s302.dysparus.domain.Maze;
+import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Label;

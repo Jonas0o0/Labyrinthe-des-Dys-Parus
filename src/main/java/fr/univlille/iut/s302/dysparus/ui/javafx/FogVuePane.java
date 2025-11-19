@@ -4,7 +4,7 @@ import fr.univlille.iut.s302.dysparus.domain.AbstractModele;
 import fr.univlille.iut.s302.dysparus.domain.Game;
 
 import fr.univlille.iut.s302.dysparus.domain.Cell;
-import fr.univlille.iut.s302.dysparus.domain.Maze;
+import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;

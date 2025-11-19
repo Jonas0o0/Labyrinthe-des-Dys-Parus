@@ -1,6 +1,8 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
 import fr.univlille.iut.s302.dysparus.App;
+import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
+import fr.univlille.iut.s302.dysparus.domain.maze.MazeFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,18 +29,9 @@ public class Stage {
         count++;
         this.numStage = count;
         int size = numStage*2+10;
-        Maze easy = new Maze(size, Difficulty.Easy, vue);
-        Maze normal = new Maze(size, Difficulty.Normal, vue);
-        Maze hard = new Maze(size, Difficulty.Hard, vue);
-        if (alea){
-            easy.generateRandomMaze(size, size, Difficulty.Easy.getDif());
-            normal.generateRandomMaze(size, size, Difficulty.Normal.getDif());
-            hard.generateRandomMaze(size, size, Difficulty.Hard.getDif());
-        }else {
-            easy.generatePerfectMaze(size, size);
-            normal.generatePerfectMaze(size, size);
-            hard.generatePerfectMaze(size, size);
-        }
+        Maze easy = alea ? MazeFactory.createMaze("random", size, size, Difficulty.Easy, vue, Difficulty.Easy.getDif()) : MazeFactory.createMaze("perfect", size, size, Difficulty.Easy, vue, 0);
+        Maze normal = alea ? MazeFactory.createMaze("random", size, size, Difficulty.Normal, vue, Difficulty.Normal.getDif()) : MazeFactory.createMaze("perfect", size, size, Difficulty.Normal, vue, 0);
+        Maze hard = alea ? MazeFactory.createMaze("random", size, size, Difficulty.Hard, vue, Difficulty.Hard.getDif()) : MazeFactory.createMaze("perfect", size, size, Difficulty.Hard, vue, 0);
         this.challenge = new Maze[]{easy, normal, hard};
     }
 
@@ -88,10 +81,9 @@ public class Stage {
 
                 if (data.split(":")[0].equals("0")) {
                     int size = numStage * 2 + 10;
-                    mazes[i] = new Maze(size, diff, data.split(":")[1]);
-                    mazes[i].generatePerfectMaze(size, size); // attention , soucis logique
+                    mazes[i] = MazeFactory.createMaze("perfect", size, size, diff, data.split(":")[1], 0);
                 } else {
-                    mazes[i] = Maze.load(data, numStage, i);
+                    mazes[i] = MazeFactory.load(data, numStage, i);
                 }
             }
 
