@@ -1,0 +1,30 @@
+* TODO Maze
+
+Ce qui est obligatoire (Pour créer un nouveau type de maze) :
+
+- Un load
+- Un save
+- Un isWall
+- Un generateMaze
+- Des constructeurs
+- PEUT ETRE le mettre dans un nouveau package (code séparé plus
+  lisible)
+
+* TODO Player
+
+- Les mouvements des players se font dans GAME et pas PLAYER , donc le
+  mouvement n'est pas adapté
+- CurrentMaze ça sert à rien, ça crée une duplication de stockage
+  entre CurrentMaze dans player et Currentmaze dans Game (S'il y a
+  plusieurs joueurs ils ont tous les deux le meme maze)
+
+  Donc stocker currentmaze dans game
+
+* TODO Stage
+
+Faudra y toucher si je veux faire Maze et Player
+
+Est-ce-qu'on ferait pas une interface pour définir à quoi ressemble
+stage ?
+
+
