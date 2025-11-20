@@ -59,12 +59,6 @@ public class Game extends AbstractModele<Game> {
     public int getScore(){
         return this.player.getScore();
     }
-    public void restartFreePlay(int w,int d,double w2,String t,Player p){
-        this.startFreePlay(w,d,w2,t);
-        this.player=p;
-        this.player.setScore(p.getScore()+1);
-
-    }
 
     public void nextMaze() {
         if (this.stage != null) {
@@ -177,6 +171,9 @@ public class Game extends AbstractModele<Game> {
     }
 
     public void save()throws  IOException {
+        if(this.currentMaze == null || this.mazeLibre != null) {
+            return;
+        }
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         File saveFile = new File("src/main/resources/Data/Save.json");
 
