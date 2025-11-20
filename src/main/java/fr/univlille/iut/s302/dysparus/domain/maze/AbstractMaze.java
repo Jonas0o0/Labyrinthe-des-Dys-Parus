@@ -222,7 +222,7 @@ public abstract class AbstractMaze implements Maze {
     public String save(){
         StringBuilder finalSave = new StringBuilder();
         finalSave.append(this.getType()).append(":");
-        int difficultyValue = (this.difficulty != null) ? (int)this.difficulty.getDif()/25 : 2;
+        int difficultyValue = (this.difficulty != null) ? (int)this.difficulty.getDif()/10 : 2;
         int largeur = this.grid.length;
         int longueur = this.grid[0].length;
         finalSave.append(difficultyValue).append(":").append(largeur).append(":").append(longueur).append(":");

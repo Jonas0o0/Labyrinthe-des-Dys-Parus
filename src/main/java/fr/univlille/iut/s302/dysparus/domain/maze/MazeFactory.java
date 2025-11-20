@@ -23,6 +23,9 @@ public class MazeFactory {
         String mazeString = coopParts[0];
         String[] parts = mazeString.split(":");
         String type = parts[0];
+        if(type.charAt(0) == '"'){
+            type = type.substring(1);
+        }
         int height = Integer.parseInt(parts[2]);
         int width = Integer.parseInt(parts[3]);
         String data = parts[4];

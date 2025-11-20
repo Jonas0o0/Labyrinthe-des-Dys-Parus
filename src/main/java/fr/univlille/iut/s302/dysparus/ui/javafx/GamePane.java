@@ -73,6 +73,9 @@ public class GamePane implements View<AbstractModele> {
     @Override
     public void update(AbstractModele model) {
         String vue = model.getCurrentMaze().getView();
+        if(vue.contains("\"")){
+            vue =vue.replace("\"", "");
+        }
 
         if (currentViewController != null) {
             String currentVueName = currentViewController.getClass().getSimpleName();
