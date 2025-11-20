@@ -94,37 +94,45 @@ public class GamePane implements View<AbstractModele> {
 
     @FXML
     private void handleKeyPressed(KeyEvent event) {
-        if (event.getCode().toString().equalsIgnoreCase("Z")||event.getCode().toString().equalsIgnoreCase("UP")) {
-            this.game.getPlayer().move(Direction.HAUT, this.game.getCurrentMaze());
-        }
-        if (event.getCode().toString().equalsIgnoreCase("Q")||event.getCode().toString().equalsIgnoreCase("LEFT")) {
-            this.game.getPlayer().move(Direction.GAUCHE, this.game.getCurrentMaze());
-        }
-        if (event.getCode().toString().equalsIgnoreCase("S")||event.getCode().toString().equalsIgnoreCase("DOWN")) {
-            this.game.getPlayer().move(Direction.BAS, this.game.getCurrentMaze());
-        }
-        if (event.getCode().toString().equalsIgnoreCase("D")|| event.getCode().toString().equalsIgnoreCase("RIGHT")) {
-            this.game.getPlayer().move(Direction.DROITE, this.game.getCurrentMaze());
-        }
-        if (event.getCode().toString().equalsIgnoreCase("ESCAPE")) {
-            try {
-                this.game.removeAboObserver(this);
-                if(this.game instanceof Game){
-                    ((Game)this.game).save();
+        switch (event.getCode()) {
+            case Z:
+            case UP:
+                this.game.move(Direction.HAUT);
+                break;
+            case Q:
+            case LEFT:
+                this.game.move(Direction.GAUCHE);
+                break;
+            case S:
+            case DOWN:
+                this.game.move(Direction.BAS);
+                break;
+            case D:
+            case RIGHT:
+                this.game.move(Direction.DROITE);
+                break;
+            case ESCAPE:
+                try {
+                    this.game.removeAboObserver(this);
+                    if(this.game instanceof Game){
+                        ((Game)this.game).save();
+                    }
+                    FXMLLoader loader = new FXMLLoader();
+                    Parent gameRoot = Fxml.loadWithLoader("StartPage.fxml", loader);
+
+                    StartPage controller = loader.getController();
+                    controller.set((Game) this.game);
+
+                    javafx.stage.Stage stage = (javafx.stage.Stage) rootHBox.getScene().getWindow();
+                    stage.setScene(new javafx.scene.Scene(gameRoot));
+                    stage.setTitle("Bienvenue");
+                    stage.show();
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
-                FXMLLoader loader = new FXMLLoader();
-                Parent gameRoot = Fxml.loadWithLoader("StartPage.fxml", loader);
-
-                StartPage controller = loader.getController();
-                controller.set((Game) this.game);
-
-                javafx.stage.Stage stage = (javafx.stage.Stage) rootHBox.getScene().getWindow();
-                stage.setScene(new javafx.scene.Scene(gameRoot));
-                stage.setTitle("Bienvenue");
-                stage.show();
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+                break;
+            default:
+                break;
         }
     }
 
