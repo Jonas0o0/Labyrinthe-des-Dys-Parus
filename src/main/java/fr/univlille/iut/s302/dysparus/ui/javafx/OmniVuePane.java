@@ -7,6 +7,8 @@ import fr.univlille.iut.s302.dysparus.domain.maze.CoopMaze;
 import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -79,6 +81,14 @@ public class OmniVuePane implements View<AbstractModele>{
                 rect.setFill(fill);
                 rect.setStroke(Color.BLACK);
                 cell.getChildren().add(rect);
+
+                if(ct==Cell.End) {
+                    Image img = new Image(getClass().getResource("/img/test.png").toExternalForm());
+                    ImageView iv = new ImageView(img);
+                    iv.setFitWidth(size);
+                    iv.setFitHeight(size);
+                    cell.getChildren().add(iv);
+                }
                 if (ct == Cell.Lever) {
                     Color lever = idx != null ? getElementColor(idx) : Color.GOLD;
                     double t = size * 0.6;
@@ -89,7 +99,7 @@ public class OmniVuePane implements View<AbstractModele>{
                     cell.getChildren().add(tri);
                 }
                 if (pX == r && pY == c) {
-                    Circle cir = new Circle(size / 2.0 - 2, Color.MAGENTA);
+                    Circle cir = new Circle(size / 2.0 - 2, Color.GOLD);
                     cir.setStroke(Color.BLACK);
                     cell.getChildren().add(cir);
                 }
