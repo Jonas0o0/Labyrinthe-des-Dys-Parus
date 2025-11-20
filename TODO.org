@@ -27,4 +27,8 @@ Faudra y toucher si je veux faire Maze et Player
 Est-ce-qu'on ferait pas une interface pour définir à quoi ressemble
 stage ?
 
+* TODO BugFix
 
+* TODO Implémenter un nextMaze à Coop.java
+
+* TODO Interface intuitive JavaFX

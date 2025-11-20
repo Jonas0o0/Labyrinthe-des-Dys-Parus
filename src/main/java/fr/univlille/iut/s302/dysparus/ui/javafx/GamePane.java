@@ -106,6 +106,26 @@ public class GamePane implements View<AbstractModele> {
         if (event.getCode().toString().equalsIgnoreCase("D")|| event.getCode().toString().equalsIgnoreCase("RIGHT")) {
             this.game.getPlayer().move(Direction.DROITE, this.game.getCurrentMaze());
         }
+        if (event.getCode().toString().equalsIgnoreCase("ESCAPE")) {
+            try {
+                this.game.removeAboObserver(this);
+                if(this.game instanceof Game){
+                    ((Game)this.game).save();
+                }
+                FXMLLoader loader = new FXMLLoader();
+                Parent gameRoot = Fxml.loadWithLoader("StartPage.fxml", loader);
+
+                StartPage controller = loader.getController();
+                controller.set((Game) this.game);
+
+                javafx.stage.Stage stage = (javafx.stage.Stage) rootHBox.getScene().getWindow();
+                stage.setScene(new javafx.scene.Scene(gameRoot));
+                stage.setTitle("Bienvenue");
+                stage.show();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     private void move(Direction direction) {
