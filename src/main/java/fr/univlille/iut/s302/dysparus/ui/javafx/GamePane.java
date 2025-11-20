@@ -8,9 +8,11 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
 
 public class GamePane implements View<AbstractModele> {
 
@@ -121,10 +123,10 @@ public class GamePane implements View<AbstractModele> {
                     Parent gameRoot = Fxml.loadWithLoader("StartPage.fxml", loader);
 
                     StartPage controller = loader.getController();
-                    controller.set((Game) this.game);
+                    controller.set(new Game());
 
-                    javafx.stage.Stage stage = (javafx.stage.Stage) rootHBox.getScene().getWindow();
-                    stage.setScene(new javafx.scene.Scene(gameRoot));
+                    Stage stage = (Stage) rootHBox.getScene().getWindow();
+                    stage.setScene(new Scene(gameRoot));
                     stage.setTitle("Bienvenue");
                     stage.show();
                 } catch (Exception e) {
