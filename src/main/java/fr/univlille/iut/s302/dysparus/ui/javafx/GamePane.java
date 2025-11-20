@@ -95,17 +95,25 @@ public class GamePane implements View<AbstractModele> {
     @FXML
     private void handleKeyPressed(KeyEvent event) {
         if (event.getCode().toString().equalsIgnoreCase("Z")||event.getCode().toString().equalsIgnoreCase("UP")) {
-            this.game.move(Direction.HAUT);
+            this.game.getPlayer().move(Direction.HAUT, this.game.getCurrentMaze());
         }
         if (event.getCode().toString().equalsIgnoreCase("Q")||event.getCode().toString().equalsIgnoreCase("LEFT")) {
-            this.game.move(Direction.GAUCHE);
+            this.game.getPlayer().move(Direction.GAUCHE, this.game.getCurrentMaze());
         }
         if (event.getCode().toString().equalsIgnoreCase("S")||event.getCode().toString().equalsIgnoreCase("DOWN")) {
-            this.game.move(Direction.BAS);
+            this.game.getPlayer().move(Direction.BAS, this.game.getCurrentMaze());
         }
         if (event.getCode().toString().equalsIgnoreCase("D")|| event.getCode().toString().equalsIgnoreCase("RIGHT")) {
-            this.game.move(Direction.DROITE);
+            this.game.getPlayer().move(Direction.DROITE, this.game.getCurrentMaze());
         }
+    }
+
+    private void move(Direction direction) {
+        boolean completed =  this.game.getPlayer().move(direction, this.game.getCurrentMaze());
+        if (completed) {
+            this.game.nextMaze();
+        }
+        this.game.notifyAbobserver();
     }
 
 }

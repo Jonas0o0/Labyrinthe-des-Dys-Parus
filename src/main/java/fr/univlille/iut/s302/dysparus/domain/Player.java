@@ -1,6 +1,8 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
+import fr.univlille.iut.s302.dysparus.domain.maze.CoopMaze;
 import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
+import fr.univlille.iut.s302.dysparus.utils.Request;
 
 public class Player {
     private String nickname;
@@ -40,4 +42,34 @@ public class Player {
         }
     }
 
+    public boolean move(Direction direction, Maze maze){
+        int[] orientation = new int[]{
+                this.x + direction.getDir()[0],
+                this.y + direction.getDir()[1]
+        };
+
+        int[] end = maze.getEnd();
+        if (orientation[0] < 0 || orientation[1] < 0 || orientation[0] > maze.getWidth()-1 || orientation[1] > maze.getHeight()-1){
+            return false;
+        }
+        if (maze.isWall(orientation[0], orientation[1])){
+            return false;
+        }
+        if (maze.isCompleted()){
+            return false;
+        }
+        this.x = orientation[0];
+        this.y = orientation[1];
+        this.score++;
+        if(orientation[0] == end[0] && orientation[1] == end[1]){
+            maze.setMazecomplet(true);
+            this.score += (int) (maze.getDifficulty().getDif() - 20);
+            return true;
+        }
+        if (maze.getCell(this.x, this.y) == Cell.Lever) {
+            CoopMaze coopMaze = (CoopMaze)maze;
+            coopMaze.activateLever(this.x, this.y);
+        }
+        return false;
+    }
 }

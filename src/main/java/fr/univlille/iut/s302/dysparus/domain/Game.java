@@ -66,6 +66,16 @@ public class Game extends AbstractModele<Game> {
 
     }
 
+    public void nextMaze() {
+        if (this.stage != null) {
+            if (!this.stage.isEmpty() && this.stage.getLast().canGoNext()) {
+                stage.add(new Stage());
+            }
+        } else {
+            startFreePlay(this.currentMaze.getWidth(), this.currentMaze.getHeight(), this.wallDensity, this.vue);
+        }
+    }
+
     public void startFreePlay(int width, int height, Double wall, String type) {
 
         this.player = new Player("");

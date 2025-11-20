@@ -142,6 +142,20 @@ public class Coop extends AbstractModele<Coop> {
         this.players[n].setY(i[1]);
     }
 
+    @Override
+    public void notifyAbobserver() {
+        Player currentPlayer = this.players[this.host ? 0 : 1];
+        if (this.currentMaze.getCell(currentPlayer.getX(), currentPlayer.getY()) == Cell.Lever) {
+            this.network.envoyer(Request.toString(this.currentMaze));
+        }
+        this.network.envoyer(Request.toString(this.players[this.host ? 0 : 1], this.host ? 0 : 1));
+        super.notifyAbobserver();
+    }
+
+    public void nextMaze() {
+        //a faire
+    }
+
     public void startCoop() {
         startCoop(20, 20);
     }

@@ -9,4 +9,5 @@ public interface Modele {
     void move(Direction direction);
     public int getScore();
     public Player getPlayer();
+    public void nextMaze();
 }

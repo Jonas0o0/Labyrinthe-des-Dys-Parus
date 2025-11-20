@@ -3,7 +3,7 @@ stages:
 
 junit:
   stage: 🧪 tests
-  image: maven:3-eclipse-temurin-17
+  image: maven:3-eclipse-temurin-21
   script:
     - mvn jacoco:prepare-agent test jacoco:report
   artifacts:
