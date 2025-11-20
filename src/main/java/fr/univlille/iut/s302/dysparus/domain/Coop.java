@@ -15,12 +15,32 @@ public class Coop extends AbstractModele<Coop> {
     private Network network;
     private int score;
     private boolean load;
+    private boolean player1Finished;
+    private boolean player2Finished;
+
+    public boolean isPlayer1Finished() {
+        return player1Finished;
+    }
+
+    public void setPlayer1Finished(boolean player1Finished) {
+        this.player1Finished = player1Finished;
+    }
+
+    public boolean isPlayer2Finished() {
+        return player2Finished;
+    }
+
+    public void setPlayer2Finished(boolean player2Finished) {
+        this.player2Finished = player2Finished;
+    }
 
     public Coop(boolean host) {
         this.players = new Player[2];
         this.host = host;
         this.score = 0;
         this.load = false;
+        this.player1Finished = false;
+        this.player2Finished = false;
         if (host) {
             this.network = new Host(this);
         }else {
@@ -81,6 +101,8 @@ public class Coop extends AbstractModele<Coop> {
     @Override
     public void setCurrent(Maze maze) {
         this.currentMaze = maze;
+        this.player1Finished = false;
+        this.player2Finished = false;
     }
 
     @Override
@@ -117,8 +139,16 @@ public class Coop extends AbstractModele<Coop> {
                         current.activateLever(orientation[0], orientation[1]);
                     }
                     if (currentPlayer.getX() == end[0] && currentPlayer.getY() == end[1]) {
-                        current.setMazecomplet(true);
-                        currentPlayer.setScore(currentPlayer.getScore() + (int) current.getDifficulty().getDif() - 20);
+                        if (host) {
+                            this.player1Finished = true;
+                            this.network.envoyer("3:"); // p1_finished
+                            if (this.player1Finished && this.player2Finished) {
+                                nextMaze();
+                            }
+                        } else {
+                            this.player2Finished = true;
+                            this.network.envoyer("4:"); // p2_finished
+                        }
                     }
                     if (current.getCell(currentPlayer.getX(), currentPlayer.getY()) == Cell.Lever) {
                         current.activateLever(currentPlayer.getX(), currentPlayer.getY());
@@ -153,7 +183,26 @@ public class Coop extends AbstractModele<Coop> {
     }
 
     public void nextMaze() {
-        //a faire
+        if (host) {
+            CoopMaze maze = (CoopMaze) MazeFactory.createMaze("coop", this.currentMaze.getWidth(), this.currentMaze.getHeight(), Difficulty.Normal, "OmniVue", 0);
+            this.setCurrent(maze); // This will reset the flags
+
+            // Set player positions for host
+            int[] pos1 = this.currentMaze.getStart();
+            int[] pos2 = maze.getStart2ndPlayer();
+            this.players[0].setX(pos1[0]);
+            this.players[0].setY(pos1[1]);
+            this.players[1].setX(pos2[0]);
+            this.players[1].setY(pos2[1]);
+
+            // Send new maze and player positions to guest
+            this.network.envoyer(Request.toString(this.currentMaze));
+            this.network.envoyer(Request.toString(this.players[0], 0));
+            this.network.envoyer(Request.toString(this.players[1], 1));
+
+            // Notify host UI
+            this.notifyAbobserver();
+        }
     }
 
     public void startCoop() {

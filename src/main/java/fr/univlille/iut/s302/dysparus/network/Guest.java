@@ -58,6 +58,8 @@ public class Guest implements Network {
             this.coop.setCurrent(Request.toRealMaze(msg));
         } else if (header == '0') {
             this.coop.setLoad(Request.toRealBool(msg));
+        } else if (header == '3') { // p1_finished
+            this.coop.setPlayer1Finished(true);
         }
         javafx.application.Platform.runLater(() -> {
             this.coop.notifyAbobserver();

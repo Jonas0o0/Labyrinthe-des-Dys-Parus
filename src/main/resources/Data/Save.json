@@ -41,16 +41,232 @@
         ]
       },
       "currentMaze": "RandomMaze:3:12:12:111111111111141111111111141111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111141111111111111:false:ExploreVue"
-    }
-  ],
-  "": [
+    },
     {
-      "counter": 0,
+      "gameID": "1",
+      "counter": 6.0,
+      "position": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "score": 0.0,
+      "stage": {
+        "1": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "2": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "3": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "4": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "5": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "6": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ]
+      },
+      "currentMaze": "RandomMaze:1:12:12:111111111111120000000001104000000001100000000001100000000001100000000001100000000001100000000001100000000001100000000001100000000001111111111111:false:ExploreVue:1763659361864"
+    },
+    {
+      "gameID": "2",
+      "counter": 12.0,
+      "position": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "score": 0.0,
+      "stage": {
+        "1": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "2": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "3": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "4": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "5": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "6": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "7": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "8": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "9": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "10": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "11": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "12": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ]
+      },
+      "currentMaze": "RandomMaze:1:24:24:111111111111111111111111120000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100400000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001100000000000000000000001111111111111111111111111:false:ExploreVue:1763659364611"
+    },
+    {
+      "gameID": "3",
+      "counter": 18,
       "position": {
         "x": 1,
         "y": 1
       },
-      "score": 1,
+      "score": 12,
+      "stage": {
+        "1": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "2": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "3": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "4": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "5": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "6": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "7": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "8": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "9": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "10": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "11": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "12": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "13": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "14": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "15": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "16": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "17": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "18": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ]
+      },
+      "currentMaze": "RandomMaze:2:12:12:111111111111120000000001100000000001100000000001100000000001100000000001100000000001100000000001140000000001100000000001100000000001111111111111:false:ExploreVue:1763659361865"
+    }
+  ],
+  "": [
+    {
+      "counter": 0.0,
+      "position": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "score": 1.0,
       "stage": {},
       "currentMaze": "RandomMaze:2:10:10:1111111111120000000110000000011000040001100000000110000000011000000001100000000110000000011111111111:false:ExploreVue:1763659317071"
     }
