@@ -5,6 +5,7 @@ import fr.univlille.iut.s302.dysparus.domain.Cell;
 import fr.univlille.iut.s302.dysparus.domain.Coop;
 import fr.univlille.iut.s302.dysparus.domain.maze.CoopMaze;
 import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
+import fr.univlille.iut.s302.dysparus.utils.Cells;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -14,7 +15,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
-import static fr.univlille.iut.s302.dysparus.utils.Cell.cellSize;
+import static fr.univlille.iut.s302.dysparus.utils.Cells.cellSize;
 
 public class OmniVuePane implements View<AbstractModele>{
 
@@ -81,33 +82,7 @@ public class OmniVuePane implements View<AbstractModele>{
                 rect.setFill(fill);
                 rect.setStroke(Color.BLACK);
                 cell.getChildren().add(rect);
-
-                if(ct==Cell.End) {
-                    Image img = new Image(getClass().getResource("/img/test.png").toExternalForm());
-                    ImageView iv = new ImageView(img);
-                    iv.setFitWidth(size);
-                    iv.setFitHeight(size);
-                    cell.getChildren().add(iv);
-                }
-                if (ct == Cell.Lever) {
-                    Color lever = idx != null ? getElementColor(idx) : Color.GOLD;
-                    double t = size * 0.6;
-                    Polygon tri = new Polygon(0.0, -t / 2, -t / 2, t / 2, t / 2, t / 2);
-                    tri.setFill(lever);
-                    tri.setStroke(Color.BLACK);
-                    tri.setStrokeWidth(1.2);
-                    cell.getChildren().add(tri);
-                }
-                if (pX == r && pY == c) {
-                    Circle cir = new Circle(size / 2.0 - 2, Color.GOLD);
-                    cir.setStroke(Color.BLACK);
-                    cell.getChildren().add(cir);
-                }
-                if (p2X != null && p2Y != null && p2X == r && p2Y == c && !(pX == r && pY == c)) {
-                    Circle cir2 = new Circle(size / 2.0 - 4, Color.GREEN);
-                    cir2.setStroke(Color.BLACK);
-                    cell.getChildren().add(cir2);
-                }
+                cell.getChildren().add(Cells.imgView(ct,size));
                 map.add(cell, r, c);
             }
         }

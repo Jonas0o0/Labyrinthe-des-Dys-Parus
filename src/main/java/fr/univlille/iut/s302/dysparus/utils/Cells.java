@@ -1,0 +1,51 @@
+package fr.univlille.iut.s302.dysparus.utils;
+
+import fr.univlille.iut.s302.dysparus.domain.Cell;
+import javafx.scene.image.Image;
+
+import javafx.scene.image.ImageView;
+import java.io.File;
+
+public class Cells {
+    public static int maxCellSize = 625;
+    public static int minCellSize = 25;
+    public static String filePath= Cells.class.getResource(File.separator+"img").toExternalForm();
+    public static int cellSize(int width, int height) {
+        int max = Integer.max(width, height);
+        if (max * minCellSize > maxCellSize) {
+            return maxCellSize/max;
+        }
+        return minCellSize;
+    }
+
+        public static ImageView imgView(Cell cell, int size) {
+        if((cell == null) || (size <= 0) ){
+            return null;
+        }
+        String img = switch (cell.getID()) {
+            case 0 ->  // cell Empty
+                    filePath +File.separator +"empty.png";
+            case 1 ->  // cell Wall
+                    filePath + File.separator+"wall.png";
+            case 2 ->  // cell Start
+                    filePath + File.separator+"start.png";
+            case 3 ->  // cell Start2
+                    filePath + File.separator+"start.png";
+            case 4 ->  // cell End
+                    filePath + File.separator+"end.png";
+            case 5 ->  // cell Lever
+                    filePath + File.separator+"lever.png";
+            case 6 ->  // cell LockedDoor
+                    filePath + File.separator+"lockedoor.png";
+            default -> "";
+        };
+        if(img.isEmpty()){
+            return null;
+        }
+        Image imgI= new Image(img);
+        ImageView iv = new ImageView(imgI);
+        iv.setFitWidth(size);
+        iv.setFitHeight(size);
+        return iv;
+    }
+}

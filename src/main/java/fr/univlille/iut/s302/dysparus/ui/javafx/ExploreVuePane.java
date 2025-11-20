@@ -2,7 +2,6 @@ package fr.univlille.iut.s302.dysparus.ui.javafx;
 
 import fr.univlille.iut.s302.dysparus.domain.AbstractModele;
 import fr.univlille.iut.s302.dysparus.domain.Cell;
-import fr.univlille.iut.s302.dysparus.domain.Game;
 import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -12,7 +11,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 
-import static fr.univlille.iut.s302.dysparus.utils.Cell.cellSize;
+import static fr.univlille.iut.s302.dysparus.utils.Cells.cellSize;
 
 public class ExploreVuePane implements View<AbstractModele> {
 

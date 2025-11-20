@@ -2,19 +2,15 @@ package fr.univlille.iut.s302.dysparus.ui.javafx;
 
 import fr.univlille.iut.s302.dysparus.domain.AbstractModele;
 import fr.univlille.iut.s302.dysparus.domain.Cell;
-import fr.univlille.iut.s302.dysparus.domain.Game;
 import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
-import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
-import static fr.univlille.iut.s302.dysparus.utils.Cell.cellSize;
+import static fr.univlille.iut.s302.dysparus.utils.Cells.cellSize;
 
 public class LocalVuePane implements View<AbstractModele> {
 

@@ -1,7 +1,6 @@
 package fr.univlille.iut.s302.dysparus.ui.javafx;
 
 import fr.univlille.iut.s302.dysparus.domain.AbstractModele;
-import fr.univlille.iut.s302.dysparus.domain.Game;
 
 import fr.univlille.iut.s302.dysparus.domain.Cell;
 import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
@@ -12,7 +11,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
-import static fr.univlille.iut.s302.dysparus.utils.Cell.cellSize;
+import static fr.univlille.iut.s302.dysparus.utils.Cells.cellSize;
 
 public class FogVuePane implements View<AbstractModele> {
 
