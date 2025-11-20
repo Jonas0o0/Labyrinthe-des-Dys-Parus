@@ -18,7 +18,24 @@ public class MazeFactory {
         }
     }
 
+    public static Maze createMazeWithSeed(String type, int width, int height, Difficulty difficulty, String view, double wallPercentage, long seed) {
+        switch (type) {
+            case "perfect":
+                return new PerfectMaze(width, height, difficulty, view, seed);
+            case "random":
+                return new RandomMaze(width, height, difficulty, view, wallPercentage, seed);
+            case "coop":
+                // CoopMaze does not have a constructor with a seed yet.
+                return new CoopMaze(width, height, difficulty, view);
+            default:
+                throw new IllegalArgumentException("Unknown maze type: " + type);
+        }
+    }
+
     public static Maze load(String mazeData){
+        if (mazeData.startsWith("\"") && mazeData.endsWith("\"")) {
+            mazeData = mazeData.substring(1, mazeData.length() - 1);
+        }
         String[] coopParts = mazeData.split(";", -1);
         String mazeString = coopParts[0];
         String[] parts = mazeString.split(":");
@@ -31,6 +48,10 @@ public class MazeFactory {
         String data = parts[4];
         boolean completed = Boolean.parseBoolean(parts[5]);
         String view = parts[6];
+        long seed = System.currentTimeMillis();
+        if (parts.length > 7) {
+            seed = Long.parseLong(parts[7]);
+        }
         int[] start = null;
         int[] end = null;
 
@@ -59,14 +80,14 @@ public class MazeFactory {
         AbstractMaze maze;
         switch (type) {
             case "PerfectMaze":
-                maze = new PerfectMaze(width, height, difficulty, view);
+                maze = new PerfectMaze(width, height, difficulty, view, seed, false);
                 break;
             case "RandomMaze":
                 // The wall percentage is not saved, so we use a default value
-                maze = new RandomMaze(width, height, difficulty, view, 0.5);
+                maze = new RandomMaze(width, height, difficulty, view, 0.5, seed, false);
                 break;
             case "CoopMaze":
-                maze = new CoopMaze(width, height, difficulty, view);
+                maze = new CoopMaze(width, height, difficulty, view, seed, false);
                 break;
             default:
                 throw new IllegalArgumentException("Unknown maze type: " + type);

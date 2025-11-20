@@ -17,6 +17,8 @@ public abstract class AbstractMaze implements Maze {
     protected int[] start;
     protected int[] end;
     protected String view;
+    protected long seed;
+    protected Random rand;
     protected int[] start2ndPlayer;
     protected Map<String, Integer> leverDoorColors;
     protected Map<String,int[]> leverToDoor;
@@ -25,7 +27,7 @@ public abstract class AbstractMaze implements Maze {
         return row + "," + col;
     }
 
-    public AbstractMaze(Cell[][] grid, Difficulty difficulty, int [] start, int[] end, boolean complet,String view) {
+    public AbstractMaze(Cell[][] grid, Difficulty difficulty, int [] start, int[] end, boolean complet,String view, long seed) {
         this.grid = grid;
         this.difficulty = difficulty;
         this.start = start;
@@ -35,7 +37,13 @@ public abstract class AbstractMaze implements Maze {
         this.leverDoorColors = new HashMap<>();
         this.leverToDoor=new HashMap<>();
         this.doorLocked=new HashMap<>();
+        this.seed = seed;
+        this.rand = new Random(seed);
         clearMarks();
+    }
+
+    public AbstractMaze(Cell[][] grid, Difficulty difficulty, int [] start, int[] end, boolean complet,String view) {
+        this(grid, difficulty, start, end, complet, view, System.currentTimeMillis());
     }
 
     protected void clearMarks() {
@@ -50,7 +58,7 @@ public abstract class AbstractMaze implements Maze {
         this(grid,difficult,start,end,false,view);
     }
 
-    public AbstractMaze(int a, int b, Difficulty difficulty,String view) {
+    public AbstractMaze(int a, int b, Difficulty difficulty,String view, long seed, boolean generate) {
         this.grid = new Cell[a][b];
         this.difficulty = difficulty;
         this.view=view;
@@ -58,16 +66,23 @@ public abstract class AbstractMaze implements Maze {
         this.leverDoorColors = new HashMap<>();
         this.leverToDoor=new HashMap<>();
         this.doorLocked=new HashMap<>();
+        this.seed = seed;
+        this.rand = new Random(seed);
         clearMarks();
+        if (generate) {
+            generate();
+        }
+    }
+
+    public AbstractMaze(int a, int b, Difficulty difficulty,String view, long seed) {
+        this(a, b, difficulty, view, seed, true);
+    }
+
+    public AbstractMaze(int a, int b, Difficulty difficulty,String view) {
+        this(a, b, difficulty, view, System.currentTimeMillis());
     }
     public AbstractMaze(int a,int b,String view){
-        this.grid = new Cell[a][b];
-        this.view=view;
-        this.marked = new boolean[a][b];
-        this.leverDoorColors = new HashMap<>();
-        this.leverToDoor=new HashMap<>();
-        this.doorLocked=new HashMap<>();
-        clearMarks();
+        this(a, b, null, view, System.currentTimeMillis());
     }
 
     @Override
@@ -113,7 +128,7 @@ public abstract class AbstractMaze implements Maze {
     public abstract void generate();
 
     protected void placeEndViaABR(){
-        Random rand = new Random();
+        clearEnd();
         boolean[][] visited = new boolean[grid.length][grid[0].length];
         Map<Integer, List<int[]>> leavesByDepth = new HashMap<>();
         exploreABR(start[0], start[1], 0, visited, leavesByDepth, rand);
@@ -130,8 +145,7 @@ public abstract class AbstractMaze implements Maze {
             this.end = new int[]{er, ec};
         }
         if(this.grid.length >= 2 && this.grid[0].length>=2 && this.grid[1][2]==Cell.Wall && this.grid[2][1]==Cell.Wall){
-            Random alea = new Random();
-            if(alea.nextDouble(1)<0.5) {
+            if(rand.nextDouble(1)<0.5) {
                 this.grid[1][2] = Cell.End;
                 this.end = new int[]{1, 2};
             }else{
@@ -164,7 +178,7 @@ public abstract class AbstractMaze implements Maze {
         }
     }
 
-    protected void carveGuaranteedPath(int[] startPos, int[] endPos, Random rand) {
+    protected void carveGuaranteedPath(int[] startPos, int[] endPos) {
         if (startPos == null || endPos == null) return;
         int r = startPos[0];
         int c = startPos[1];
@@ -235,6 +249,8 @@ public abstract class AbstractMaze implements Maze {
         finalSave.append(this.isCompleted());
         finalSave.append(":");
         finalSave.append(this.view);
+        finalSave.append(":");
+        finalSave.append(this.seed);
         return finalSave.toString();
     }
 

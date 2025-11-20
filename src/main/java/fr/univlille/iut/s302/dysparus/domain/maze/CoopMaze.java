@@ -7,8 +7,15 @@ import java.util.*;
 
 public class CoopMaze extends AbstractMaze {
     public CoopMaze(int a, int b, Difficulty difficulty, String view) {
-        super(a, b, difficulty, view);
-        generate();
+        this(a, b, difficulty, view, System.currentTimeMillis(), true);
+    }
+
+    public CoopMaze(int a, int b, Difficulty difficulty, String view, long seed) {
+        this(a, b, difficulty, view, seed, true);
+    }
+
+    public CoopMaze(int a, int b, Difficulty difficulty, String view, long seed, boolean generate) {
+        super(a, b, difficulty, view, seed, generate);
     }
 
     @Override

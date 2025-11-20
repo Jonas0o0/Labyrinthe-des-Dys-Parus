@@ -1,20 +1,23 @@
 package fr.univlille.iut.s302.dysparus.domain;
 
-import fr.univlille.iut.s302.dysparus.App;
+import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
+import fr.univlille.iut.s302.dysparus.domain.maze.MazeFactory;
 import org.junit.jupiter.api.Test;
 
-import java.lang.reflect.Array;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class StageTest {
-    private String vue="OmniVue";
+    private final String vue="OmniVue";
     @Test
     void canGoNext_shouldReturnTrueIfAtLeastOneMazeFinished() {
-        Maze easy = new Maze(3, Difficulty.Easy, vue);
-        Maze normal = new Maze(3, Difficulty.Normal,vue);
-        Maze hard = new Maze(3, Difficulty.Hard,vue);
+        Maze easy = MazeFactory.createMaze("perfect", 5, 5, Difficulty.Easy, vue, 0);
+        Maze normal = MazeFactory.createMaze("perfect", 5, 5, Difficulty.Normal, vue, 0);
+        Maze hard = MazeFactory.createMaze("perfect", 5, 5, Difficulty.Hard, vue, 0);
 
         // Simule un seul labyrinthe terminé
         normal.setMazecomplet(true);
@@ -27,9 +30,9 @@ class StageTest {
 
     @Test
     void canGoNext_shouldReturnFalseIfNoMazeFinished() {
-        Maze easy = new Maze(3, Difficulty.Easy,vue);
-        Maze normal = new Maze(3, Difficulty.Normal,vue);
-        Maze hard = new Maze(3, Difficulty.Hard,vue);
+        Maze easy = MazeFactory.createMaze("perfect", 5, 5, Difficulty.Easy, vue, 0);
+        Maze normal = MazeFactory.createMaze("perfect", 5, 5, Difficulty.Normal, vue, 0);
+        Maze hard = MazeFactory.createMaze("perfect", 5, 5, Difficulty.Hard, vue, 0);
 
         Stage stage = new Stage(new Maze[]{easy, normal, hard}, 2);
 
@@ -38,9 +41,9 @@ class StageTest {
     }
     @Test
     void save_shouldReturnSavedStringsForFinishedMazesAndZeroForOthers() {
-        Maze easy = new Maze(3, Difficulty.Easy,vue);
-        Maze normal = new Maze(3, Difficulty.Normal,vue);
-        Maze hard = new Maze(3, Difficulty.Hard,vue);
+        Maze easy = MazeFactory.createMaze("perfect", 5, 5, Difficulty.Easy, vue, 0);
+        Maze normal = MazeFactory.createMaze("perfect", 5, 5, Difficulty.Normal, vue, 0);
+        Maze hard = MazeFactory.createMaze("perfect", 5, 5, Difficulty.Hard, vue, 0);
 
         // Marquer easy et hard comme terminés, normal non terminé
         easy.setMazecomplet(true);
@@ -65,11 +68,10 @@ class StageTest {
         // Chaque stage a une clé (le numéro de stage)
         // et une liste de 3 chaînes représentant les Maze sauvegardés
         List<String> mazeSaves = new ArrayList<>();
-        // Chaque string doit suivre le format : difficulty:height:width:gridData
-        // Exemple : difficulté 1 (Easy), 2x2, cellules toutes vides ("0" = Empty)
-        mazeSaves.add("1:2:2:0000:true:FogVue");
-        mazeSaves.add("2:2:2:0000:false:FogVue");
-        mazeSaves.add("3:2:2:0000:true:OmniVue");
+        // Chaque string doit suivre le format : type:difficulty:height:width:gridData:completed:view
+        mazeSaves.add("PerfectMaze:1:2:2:0000:true:FogVue");
+        mazeSaves.add("PerfectMaze:2:2:2:0000:false:FogVue");
+        mazeSaves.add("PerfectMaze:3:2:2:0000:true:OmniVue");
 
         stageSave.put("1", mazeSaves);
 
@@ -105,9 +107,9 @@ class StageTest {
         Maze[] challenges = stage.getChallenge();
 
         assertEquals(3, challenges.length, "Un stage doit contenir exactement trois labyrinthes");
-        assertEquals(Difficulty.Easy, challenges[0].difficulty, "Le premier doit être de difficulté Easy");
-        assertEquals(Difficulty.Normal, challenges[1].difficulty, "Le deuxième doit être de difficulté Normal");
-        assertEquals(Difficulty.Hard, challenges[2].difficulty, "Le troisième doit être de difficulté Hard");
+        assertEquals(Difficulty.Easy, challenges[0].getDifficulty(), "Le premier doit être de difficulté Easy");
+        assertEquals(Difficulty.Normal, challenges[1].getDifficulty(), "Le deuxième doit être de difficulté Normal");
+        assertEquals(Difficulty.Hard, challenges[2].getDifficulty(), "Le troisième doit être de difficulté Hard");
     }
 
 }

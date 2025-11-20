@@ -12,9 +12,16 @@ public class RandomMaze extends AbstractMaze {
     private double wallPercentage;
 
     public RandomMaze(int a, int b, Difficulty difficulty, String view, double wallPercentage) {
-        super(a, b, difficulty, view);
+        this(a, b, difficulty, view, wallPercentage, System.currentTimeMillis(), true);
+    }
+
+    public RandomMaze(int a, int b, Difficulty difficulty, String view, double wallPercentage, long seed) {
+        this(a, b, difficulty, view, wallPercentage, seed, true);
+    }
+
+    public RandomMaze(int a, int b, Difficulty difficulty, String view, double wallPercentage, long seed, boolean generate) {
+        super(a, b, difficulty, view, seed, generate);
         this.wallPercentage = wallPercentage;
-        generate();
     }
 
     @Override
@@ -25,7 +32,6 @@ public class RandomMaze extends AbstractMaze {
     private void generateRandomMaze(int width, int height, double wallPercentage) {
         if (width < 3) width = 3;
         if (height < 3) height = 3;
-        Random rand = new Random();
         final int MAX_ATTEMPTS = 200;
         int attempts = 0;
 
@@ -71,7 +77,7 @@ public class RandomMaze extends AbstractMaze {
             start = new int[]{sr, sc};
             grid[er][ec] = Cell.End;
             this.placeEndViaABR();
-            carveGuaranteedPath(start, end, rand);
+            carveGuaranteedPath(start, end);
         }
     }
 
