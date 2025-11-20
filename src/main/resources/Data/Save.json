@@ -158,12 +158,12 @@
     },
     {
       "gameID": "3",
-      "counter": 18,
+      "counter": 18.0,
       "position": {
-        "x": 1,
-        "y": 1
+        "x": 1.0,
+        "y": 1.0
       },
-      "score": 12,
+      "score": 12.0,
       "stage": {
         "1": [
           "0:ExploreVue",
@@ -257,6 +257,48 @@
         ]
       },
       "currentMaze": "RandomMaze:2:12:12:111111111111120000000001100000000001100000000001100000000001100000000001100000000001100000000001140000000001100000000001100000000001111111111111:false:ExploreVue:1763659361865"
+    },
+    {
+      "gameID": "4",
+      "counter": 6,
+      "position": {
+        "x": 1,
+        "y": 1
+      },
+      "score": 0,
+      "stage": {
+        "1": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "2": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "3": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "4": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "5": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "6": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ]
+      },
+      "currentMaze": "RandomMaze:1:12:12:111111111111120000000001100000000001100000000001100000000001100000000001100000000001100000000001100000000001100000000001100004000001111111111111:false:ExploreVue:1763668615099"
     }
   ],
   "": [
