@@ -18,20 +18,6 @@ public class MazeFactory {
         }
     }
 
-    public static Maze createMazeWithSeed(String type, int width, int height, Difficulty difficulty, String view, double wallPercentage, long seed) {
-        switch (type) {
-            case "perfect":
-                return new PerfectMaze(width, height, difficulty, view, seed);
-            case "random":
-                return new RandomMaze(width, height, difficulty, view, wallPercentage, seed);
-            case "coop":
-                // CoopMaze does not have a constructor with a seed yet.
-                return new CoopMaze(width, height, difficulty, view);
-            default:
-                throw new IllegalArgumentException("Unknown maze type: " + type);
-        }
-    }
-
     public static Maze load(String mazeData){
         if (mazeData.startsWith("\"") && mazeData.endsWith("\"")) {
             mazeData = mazeData.substring(1, mazeData.length() - 1);

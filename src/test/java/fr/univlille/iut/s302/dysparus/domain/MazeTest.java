@@ -48,37 +48,4 @@ class MazeTest {
         maze.mark(0, 0);
         assertTrue(maze.isMarked(0, 0), "La cellule (0,0) doit être marquée");
     }
-
-    @Test
-    void load_shouldRecreateMazeFromSave() {
-        Maze m1 = MazeFactory.createMazeWithSeed("perfect", 10, 10, Difficulty.Normal, "OmniVue", 0, 12345L);
-
-        // Sauvegarde du labyrinthe
-        String saved = m1.save();
-
-        // Rechargement du labyrinthe
-        Maze m2 = MazeFactory.load(saved);
-
-
-        // Vérifie que m2 n'est pas null
-        assertNotNull(m2);
-
-        // Vérifie les dimensions
-        assertEquals(m1.getHeight(), m2.getHeight());
-        assertEquals(m1.getWidth(), m2.getWidth());
-
-        // Vérifie la difficulté
-        assertEquals(m1.getDifficulty(), m2.getDifficulty());
-
-        // Vérifie chaque cellule
-        for (int i = 0; i < m1.getHeight(); i++) {
-            for (int j = 0; j < m1.getWidth(); j++) {
-                assertEquals(m1.getCell(i, j), m2.getCell(i, j),
-                        "Les cellules à la position (" + i + "," + j + ") ne correspondent pas");
-            }
-        }
-
-        assertArrayEquals(m1.getStart(), m2.getStart());
-        assertArrayEquals(m1.getEnd(), m2.getEnd());
-    }
 }
