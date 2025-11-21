@@ -182,6 +182,10 @@ public class Coop extends AbstractModele<Coop> {
         super.notifyAbobserver();
     }
 
+    public void notifyUI() {
+        super.notifyAbobserver();
+    }
+
     public void nextMaze() {
         if (host) {
             CoopMaze maze = (CoopMaze) MazeFactory.createMaze("coop", this.currentMaze.getWidth(), this.currentMaze.getHeight(), Difficulty.Normal, "OmniVue", 0);

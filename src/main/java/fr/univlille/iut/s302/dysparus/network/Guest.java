@@ -62,7 +62,7 @@ public class Guest implements Network {
             this.coop.setPlayer1Finished(true);
         }
         javafx.application.Platform.runLater(() -> {
-            this.coop.notifyAbobserver();
+            this.coop.notifyUI();
         });
     }
 

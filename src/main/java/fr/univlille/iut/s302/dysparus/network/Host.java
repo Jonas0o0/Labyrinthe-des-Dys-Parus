@@ -74,7 +74,7 @@ public class Host implements Network {
             }
         }
         javafx.application.Platform.runLater(() -> {
-            this.coop.notifyAbobserver();
+            this.coop.notifyUI();
         });
     }
 
