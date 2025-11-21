@@ -11,8 +11,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
-import static fr.univlille.iut.s302.dysparus.utils.Cells.cellSize;
-import static fr.univlille.iut.s302.dysparus.utils.Cells.imgView;
+import static fr.univlille.iut.s302.dysparus.utils.Cells.*;
 
 public class LocalVuePane implements View<AbstractModele> {
 
@@ -73,7 +72,7 @@ public class LocalVuePane implements View<AbstractModele> {
                     cell.getChildren().add(imgView(Cell.Wall,size));
                 }
                 if (0 == col && 0 == row) {
-                    Circle cir = new Circle((double) Cells.minCellSize/2, Color.MAGENTA);
+                    Circle cir = new Circle((double) size /2, playerIcon(1));
                     cell.getChildren().add(cir);
                 }
                 local.add(cell, row+1, col+1);

@@ -4,6 +4,8 @@ import fr.univlille.iut.s302.dysparus.domain.Cell;
 import javafx.scene.image.Image;
 
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.ImagePattern;
+
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,6 +24,15 @@ public class Cells {
             return maxCellSize/max;
         }
         return minCellSize;
+    }
+
+    public static ImagePattern playerIcon(int i) {
+        if (i == 1) {// player 1
+            return new ImagePattern(new Image(Cells.class.getResource(File.separator + "img/test.png").toExternalForm()));
+        }else if(i == 2){//player 2
+            return new ImagePattern(new Image(Cells.class.getResource(File.separator + "img/test.png").toExternalForm()));
+        }
+        return null;
     }
 
     public static ImageView imgView(Cell cell, int size) {

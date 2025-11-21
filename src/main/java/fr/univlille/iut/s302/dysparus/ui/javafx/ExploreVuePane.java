@@ -5,14 +5,17 @@ import fr.univlille.iut.s302.dysparus.domain.Cell;
 import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 
-import static fr.univlille.iut.s302.dysparus.utils.Cells.cellSize;
-import static fr.univlille.iut.s302.dysparus.utils.Cells.imgView;
+import java.io.File;
+
+import static fr.univlille.iut.s302.dysparus.utils.Cells.*;
 
 public class ExploreVuePane implements View<AbstractModele> {
 
@@ -87,7 +90,7 @@ public class ExploreVuePane implements View<AbstractModele> {
                     cell.getChildren().add(imgView(Cell.Wall,size));
                 }
                 if (0 == col && 0 == row) {
-                    Circle cir = new Circle((double) size /2, Color.MAGENTA);
+                    Circle cir = new Circle((double) size /2, playerIcon(1));
                     cell.getChildren().add(cir);
                 }
                 local.add(cell, row+1, col+1);

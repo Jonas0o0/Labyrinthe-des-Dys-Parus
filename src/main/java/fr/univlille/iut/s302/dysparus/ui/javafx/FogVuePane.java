@@ -11,8 +11,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
-import static fr.univlille.iut.s302.dysparus.utils.Cells.cellSize;
-import static fr.univlille.iut.s302.dysparus.utils.Cells.imgView;
+import static fr.univlille.iut.s302.dysparus.utils.Cells.*;
 
 public class FogVuePane implements View<AbstractModele> {
 
@@ -67,9 +66,7 @@ public class FogVuePane implements View<AbstractModele> {
 
                 // dessiner le joueur toujours (au-dessus)
                 if (pX == row && pY == col) {
-                    Circle cir = new Circle((double) size / 2 - 3, Color.MAGENTA);
-                    cir.setStroke(Color.BLACK);
-                    cir.setStrokeWidth(1);
+                    Circle cir = new Circle((double) size /2, playerIcon(1));
                     cell.getChildren().add(cir);
                 }
 

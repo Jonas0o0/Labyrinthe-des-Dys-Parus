@@ -16,6 +16,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
 import static fr.univlille.iut.s302.dysparus.utils.Cells.cellSize;
+import static fr.univlille.iut.s302.dysparus.utils.Cells.playerIcon;
 
 public class OmniVuePane implements View<AbstractModele>{
 
@@ -69,15 +70,11 @@ public class OmniVuePane implements View<AbstractModele>{
                         cell.getChildren().add(Cells.imgView(ct, size));
                 }
                 if (r == pX && c == pY) {
-                    Circle cir = new Circle((double) size / 2 - 3, Color.MAGENTA);
-                    cir.setStroke(Color.BLACK);
-                    cir.setStrokeWidth(1);
+                    Circle cir = new Circle((double) size /2, playerIcon(1));
                     cell.getChildren().add(cir);
                 }
                 if (p2X!=null && p2Y!=null && r == p2X && c == p2Y) {
-                    Circle cir = new Circle((double) size / 2 - 3, Color.GREEN);
-                    cir.setStroke(Color.BLACK);
-                    cir.setStrokeWidth(1);
+                    Circle cir = new Circle((double) size /2, playerIcon(2));
                     cell.getChildren().add(cir);
                 }
 
