@@ -59,13 +59,11 @@ public class ExploreVuePane implements View<AbstractModele> {
                         cell.getChildren().add(cellIcon(Cell.Wall,size));
                     }
                     if ( playerY == col && playerX == row) {
-                        Circle cir = new Circle((double) size /2, Color.MAGENTA);
-                        cell.getChildren().add(cir);
+                        cell.getChildren().add(playerIcon(0,size));
                     }
                 } else {
                     Rectangle rect = new Rectangle(size, size);
                     rect.setFill(Color.BLACK);
-                    rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
                 }
                 map.add(cell, row, col);

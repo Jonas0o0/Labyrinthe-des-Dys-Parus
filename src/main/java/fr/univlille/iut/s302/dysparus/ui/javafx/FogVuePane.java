@@ -62,7 +62,6 @@ public class FogVuePane implements View<AbstractModele> {
                 } else {
                     Rectangle rect = new Rectangle(size, size);
                     rect.setFill(Color.BLACK);
-                    rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
                 }
 
