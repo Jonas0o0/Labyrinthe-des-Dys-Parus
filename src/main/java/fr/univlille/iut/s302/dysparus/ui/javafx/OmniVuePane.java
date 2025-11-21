@@ -63,13 +63,6 @@ public class OmniVuePane implements View<AbstractModele>{
                 StackPane cell = new StackPane();
                 Cell ct = g[r][c];
 
-                Color fill;
-                Integer idx = null;
-                if (ct == Cell.LockedDoor || ct == Cell.Lever) {
-                    if (maze instanceof CoopMaze) {
-                        idx = ((CoopMaze) maze).getCellColor(r, c);
-                    }
-                }
                 cell.getChildren().add(ct == Cell.Wall ? Cells.imgView(ct,size) : Cells.imgView(Cell.Empty,size));
 
                 if (ct != Cell.Wall && ct != Cell.Empty){
@@ -81,6 +74,14 @@ public class OmniVuePane implements View<AbstractModele>{
                     cir.setStrokeWidth(1);
                     cell.getChildren().add(cir);
                 }
+                if (r == p2X && c == p2Y) {
+                    Circle cir = new Circle((double) size / 2 - 3, Color.GREEN);
+                    cir.setStroke(Color.BLACK);
+                    cir.setStrokeWidth(1);
+                    cell.getChildren().add(cir);
+                }
+
+
                 map.add(cell, r, c);
             }
         }
