@@ -3,12 +3,10 @@ package fr.univlille.iut.s302.dysparus.ui.javafx;
 import fr.univlille.iut.s302.dysparus.domain.AbstractModele;
 import fr.univlille.iut.s302.dysparus.domain.Cell;
 import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
-import fr.univlille.iut.s302.dysparus.utils.Cells;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
 import static fr.univlille.iut.s302.dysparus.utils.Cells.*;
@@ -44,12 +42,12 @@ public class LocalVuePane implements View<AbstractModele> {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[row][col];
                 if (end != null && row == end[0] && col == end[1]) {
-                    cell.getChildren().add(imgView(Cell.End,size));
+                    cell.getChildren().add(cellIcon(Cell.End,size));
                 } else if(cellType==Cell.Empty) {
 
-                cell.getChildren().add(imgView(Cell.Empty,size));
+                cell.getChildren().add(cellIcon(Cell.Empty,size));
             }else if(cellType==Cell.Wall) {
-                cell.getChildren().add(imgView(Cell.Wall,size));
+                cell.getChildren().add(cellIcon(Cell.Wall,size));
             }
                 map.add(cell, row, col);
             }
@@ -62,19 +60,19 @@ public class LocalVuePane implements View<AbstractModele> {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[playerX+row][playerY+col];
                 if (start != null && playerX+row == start[0] && playerY+col == start[1]) {
-                    cell.getChildren().add(imgView(Cell.Start,size));
+                    cell.getChildren().add(cellIcon(Cell.Start,size));
                 } else if (end != null && playerX+row == end[0] && playerY+col == end[1]) {
-                    cell.getChildren().add(imgView(Cell.End,size));
+                    cell.getChildren().add(cellIcon(Cell.End,size));
                 } else if(cellType==Cell.Empty) {
 
-                    cell.getChildren().add(imgView(Cell.Empty,size));
+                    cell.getChildren().add(cellIcon(Cell.Empty,size));
                 }else if(cellType==Cell.Wall) {
-                    cell.getChildren().add(imgView(Cell.Wall,size));
+                    cell.getChildren().add(cellIcon(Cell.Wall,size));
                 }
                 if (0 == col && 0 == row) {
-                    Circle cir = new Circle((double) size /2, playerIcon(1));
-                    cell.getChildren().add(cir);
+                    cell.getChildren().add(playerIcon(0,size));
                 }
+
                 local.add(cell, row+1, col+1);
             }
         }

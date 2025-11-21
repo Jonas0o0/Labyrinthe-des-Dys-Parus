@@ -3,13 +3,10 @@ package fr.univlille.iut.s302.dysparus.ui.javafx;
 import fr.univlille.iut.s302.dysparus.domain.AbstractModele;
 import fr.univlille.iut.s302.dysparus.domain.Cell;
 import fr.univlille.iut.s302.dysparus.domain.Coop;
-import fr.univlille.iut.s302.dysparus.domain.maze.CoopMaze;
 import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
 import fr.univlille.iut.s302.dysparus.utils.Cells;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -64,18 +61,16 @@ public class OmniVuePane implements View<AbstractModele>{
                 StackPane cell = new StackPane();
                 Cell ct = g[r][c];
 
-                cell.getChildren().add(ct == Cell.Wall ? Cells.imgView(ct,size) : Cells.imgView(Cell.Empty,size));
+                cell.getChildren().add(ct == Cell.Wall ? Cells.cellIcon(ct,size) : Cells.cellIcon(Cell.Empty,size));
 
                 if (ct != Cell.Wall && ct != Cell.Empty){
-                        cell.getChildren().add(Cells.imgView(ct, size));
+                        cell.getChildren().add(Cells.cellIcon(ct, size));
                 }
                 if (r == pX && c == pY) {
-                    Circle cir = new Circle((double) size /2, playerIcon(1));
-                    cell.getChildren().add(cir);
+                    cell.getChildren().add(playerIcon(0,size));
                 }
                 if (p2X!=null && p2Y!=null && r == p2X && c == p2Y) {
-                    Circle cir = new Circle((double) size /2, playerIcon(2));
-                    cell.getChildren().add(cir);
+                    cell.getChildren().add(playerIcon(1,size));
                 }
 
 

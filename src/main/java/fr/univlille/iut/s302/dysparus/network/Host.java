@@ -68,7 +68,9 @@ public class Host implements Network {
         } else if (header == '4') { // p2_finished
             this.coop.setPlayer2Finished(true);
             if (this.coop.isPlayer1Finished() && this.coop.isPlayer2Finished()) {
+                javafx.application.Platform.runLater(() -> {
                 this.coop.nextMaze();
+                });
             }
         }
         javafx.application.Platform.runLater(() -> {

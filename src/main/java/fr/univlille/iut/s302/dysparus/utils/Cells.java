@@ -4,7 +4,6 @@ import fr.univlille.iut.s302.dysparus.domain.Cell;
 import javafx.scene.image.Image;
 
 import javafx.scene.image.ImageView;
-import javafx.scene.paint.ImagePattern;
 
 import java.io.File;
 import java.util.HashMap;
@@ -26,16 +25,23 @@ public class Cells {
         return minCellSize;
     }
 
-    public static ImagePattern playerIcon(int i) {
-        if (i == 1) {// player 1
-            return new ImagePattern(new Image(Cells.class.getResource(File.separator + "img/test.png").toExternalForm()));
-        }else if(i == 2){//player 2
-            return new ImagePattern(new Image(Cells.class.getResource(File.separator + "img/test.png").toExternalForm()));
-        }
-        return null;
+    public static ImageView playerIcon(int player,int size) {
+        String img_path = switch (player) {
+            case 0 ->  // player1
+                    filePath +File.separator +"player1.png";
+            case 1 ->  // player2
+                    filePath + File.separator+"player2.png";
+            default -> "";
+        };
+        Image img = imageCache.computeIfAbsent(img_path, Image::new);
+
+        ImageView iv = new ImageView(img);
+        iv.setFitWidth(size);
+        iv.setFitHeight(size);
+        return iv;
     }
 
-    public static ImageView imgView(Cell cell, int size) {
+    public static ImageView cellIcon(Cell cell, int size) {
         if((cell == null) || (size <= 0) ){
             return null;
         }
