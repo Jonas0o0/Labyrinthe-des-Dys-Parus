@@ -1,0 +1,46 @@
+{
+  "Toto": [
+    {
+      "gameID": "0",
+      "counter": 6,
+      "position": {
+        "x": 1,
+        "y": 1
+      },
+      "score": 0,
+      "stage": {
+        "1": [
+          "0:OmniVue",
+          "0:OmniVue",
+          "0:OmniVue"
+        ],
+        "2": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "3": [
+          "0:LocalVue",
+          "0:LocalVue",
+          "0:LocalVue"
+        ],
+        "4": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ],
+        "5": [
+          "0:FogVue",
+          "0:FogVue",
+          "0:FogVue"
+        ],
+        "6": [
+          "0:ExploreVue",
+          "0:ExploreVue",
+          "0:ExploreVue"
+        ]
+      },
+      "currentMaze": "RandomMaze:3:12:12:111111111111120000000001100000000001100000000001100000004001100000000001100000000001100000000001100000000001100000000001100000000001111111111111:false:OmniVue:1763729956079"
+    }
+  ]
+}
