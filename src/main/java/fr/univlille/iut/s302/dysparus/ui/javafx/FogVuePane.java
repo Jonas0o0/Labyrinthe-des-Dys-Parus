@@ -50,14 +50,14 @@ public class FogVuePane implements View<AbstractModele> {
 
                 if (visible) {
                     if (start != null && col == start[1] && row == start[0]) {
-                        cell.getChildren().add(imgView(Cell.Start,size));;
+                        cell.getChildren().add(cellIcon(Cell.Start,size));;
                     } else if (end != null && col == end[1] && row == end[0]) {
-                        cell.getChildren().add(imgView(Cell.End,size));
+                        cell.getChildren().add(cellIcon(Cell.End,size));
                     } else if(cellType==Cell.Empty) {
 
-                        cell.getChildren().add(imgView(Cell.Empty,size));
+                        cell.getChildren().add(cellIcon(Cell.Empty,size));
                     }else if(cellType==Cell.Wall) {
-                        cell.getChildren().add(imgView(Cell.Wall,size));
+                        cell.getChildren().add(cellIcon(Cell.Wall,size));
                     }
                 } else {
                     Rectangle rect = new Rectangle(size, size);
@@ -68,8 +68,7 @@ public class FogVuePane implements View<AbstractModele> {
 
                 // dessiner le joueur toujours (au-dessus)
                 if (pX == row && pY == col) {
-                    Circle cir = new Circle((double) size /2, playerIcon(1));
-                    cell.getChildren().add(cir);
+                    cell.getChildren().add(playerIcon(0,size));
                 }
 
 
