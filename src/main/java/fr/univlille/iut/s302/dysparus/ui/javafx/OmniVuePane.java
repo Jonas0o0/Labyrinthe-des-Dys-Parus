@@ -74,7 +74,7 @@ public class OmniVuePane implements View<AbstractModele>{
                     cir.setStrokeWidth(1);
                     cell.getChildren().add(cir);
                 }
-                if (r == p2X && c == p2Y) {
+                if (p2X!=null && p2Y!=null && r == p2X && c == p2Y) {
                     Circle cir = new Circle((double) size / 2 - 3, Color.GREEN);
                     cir.setStroke(Color.BLACK);
                     cir.setStrokeWidth(1);
