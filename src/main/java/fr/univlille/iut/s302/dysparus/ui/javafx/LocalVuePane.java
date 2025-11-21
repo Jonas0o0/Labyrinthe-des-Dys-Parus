@@ -12,6 +12,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
 import static fr.univlille.iut.s302.dysparus.utils.Cells.cellSize;
+import static fr.univlille.iut.s302.dysparus.utils.Cells.imgView;
 
 public class LocalVuePane implements View<AbstractModele> {
 
@@ -44,14 +45,13 @@ public class LocalVuePane implements View<AbstractModele> {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[row][col];
                 if (end != null && row == end[0] && col == end[1]) {
-                    Rectangle rec = new Rectangle(size, size, Color.RED);
-                    cell.getChildren().add(rec);
-                } else {
-                    Rectangle rect = new Rectangle(size, size);
-                    rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
-                    rect.setStroke(Color.BLACK);
-                    cell.getChildren().add(rect);
-                }
+                    cell.getChildren().add(imgView(Cell.End,size));
+                } else if(cellType==Cell.Empty) {
+
+                cell.getChildren().add(imgView(Cell.Empty,size));
+            }else if(cellType==Cell.Wall) {
+                cell.getChildren().add(imgView(Cell.Wall,size));
+            }
                 map.add(cell, row, col);
             }
         }
@@ -63,16 +63,14 @@ public class LocalVuePane implements View<AbstractModele> {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[playerX+row][playerY+col];
                 if (start != null && playerX+row == start[0] && playerY+col == start[1]) {
-                    Rectangle rec = new Rectangle(Cells.minCellSize, Cells.minCellSize, Color.BLUE);
-                    cell.getChildren().add(rec);
+                    cell.getChildren().add(imgView(Cell.Start,size));
                 } else if (end != null && playerX+row == end[0] && playerY+col == end[1]) {
-                    Rectangle rec = new Rectangle(Cells.minCellSize, Cells.minCellSize, Color.RED);
-                    cell.getChildren().add(rec);
-                } else {
-                    Rectangle rect = new Rectangle(Cells.minCellSize, Cells.minCellSize);
-                    rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
-                    rect.setStroke(Color.BLACK);
-                    cell.getChildren().add(rect);
+                    cell.getChildren().add(imgView(Cell.End,size));
+                } else if(cellType==Cell.Empty) {
+
+                    cell.getChildren().add(imgView(Cell.Empty,size));
+                }else if(cellType==Cell.Wall) {
+                    cell.getChildren().add(imgView(Cell.Wall,size));
                 }
                 if (0 == col && 0 == row) {
                     Circle cir = new Circle((double) Cells.minCellSize/2, Color.MAGENTA);

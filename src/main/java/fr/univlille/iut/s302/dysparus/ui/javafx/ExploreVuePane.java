@@ -12,6 +12,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 
 import static fr.univlille.iut.s302.dysparus.utils.Cells.cellSize;
+import static fr.univlille.iut.s302.dysparus.utils.Cells.imgView;
 
 public class ExploreVuePane implements View<AbstractModele> {
 
@@ -49,16 +50,14 @@ public class ExploreVuePane implements View<AbstractModele> {
                 Cell cellType = mazeGrid[row][col];
                 if (maze.isMarked(row, col)) {
                     if (start != null && col == start[1] && row == start[0]) {
-                        Rectangle rec = new Rectangle(size, size, Color.BLUE);
-                        cell.getChildren().add(rec);
+                        cell.getChildren().add(imgView(Cell.Start,size));;
                     } else if (end != null && col == end[1] && row == end[0]) {
-                        Rectangle rec = new Rectangle(size, size, Color.RED);
-                        cell.getChildren().add(rec);
-                    } else {
-                        Rectangle rect = new Rectangle(size, size);
-                        rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
-                        rect.setStroke(Color.BLACK);
-                        cell.getChildren().add(rect);
+                        cell.getChildren().add(imgView(Cell.End,size));
+                    } else if(cellType==Cell.Empty) {
+
+                        cell.getChildren().add(imgView(Cell.Empty,size));
+                    }else if(cellType==Cell.Wall) {
+                        cell.getChildren().add(imgView(Cell.Wall,size));
                     }
                     if ( playerY == col && playerX == row) {
                         Circle cir = new Circle((double) size /2, Color.MAGENTA);
@@ -79,16 +78,13 @@ public class ExploreVuePane implements View<AbstractModele> {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[playerX+row][playerY+col];
                 if (start != null && playerX+row == start[0] && playerY+col == start[1]) {
-                    Rectangle rec = new Rectangle(size, size, Color.BLUE);
-                    cell.getChildren().add(rec);
+                    cell.getChildren().add(imgView(Cell.Start,size));
                 } else if (end != null && playerX+row == end[0] && playerY+col == end[1]) {
-                    Rectangle rec = new Rectangle(size, size, Color.RED);
-                    cell.getChildren().add(rec);
-                } else {
-                    Rectangle rect = new Rectangle(size, size);
-                    rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
-                    rect.setStroke(Color.BLACK);
-                    cell.getChildren().add(rect);
+                    cell.getChildren().add(imgView(Cell.End,size));
+                } else if(cellType==Cell.Empty) {
+                    cell.getChildren().add(imgView(Cell.Empty,size));
+                }else if (cellType==Cell.Wall) {
+                    cell.getChildren().add(imgView(Cell.Wall,size));
                 }
                 if (0 == col && 0 == row) {
                     Circle cir = new Circle((double) size /2, Color.MAGENTA);

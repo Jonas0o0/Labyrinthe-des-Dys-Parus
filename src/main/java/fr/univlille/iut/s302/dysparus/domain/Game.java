@@ -310,7 +310,7 @@ public class Game extends AbstractModele<Game> {
         if(this.stage==null){
             this.stage = new ArrayList<>();
         }
-        Stage newStage1 = new Stage("OmniVue");
+        Stage newStage1 = new Stage();
         Stage newStage2 = new Stage();
         Stage newStage3 = new Stage("LocalVue", false);
         Stage newStage4 = new Stage(false);

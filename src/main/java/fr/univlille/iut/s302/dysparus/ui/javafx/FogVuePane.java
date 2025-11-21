@@ -12,6 +12,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 
 import static fr.univlille.iut.s302.dysparus.utils.Cells.cellSize;
+import static fr.univlille.iut.s302.dysparus.utils.Cells.imgView;
 
 public class FogVuePane implements View<AbstractModele> {
 
@@ -47,19 +48,15 @@ public class FogVuePane implements View<AbstractModele> {
                 boolean visible = Math.abs(row - pX) <= visibleDistance && Math.abs(col - pY) <= visibleDistance;
 
                 if (visible) {
-                    if (start != null && row == start[1] && col == start[0]) {
-                        Rectangle rec = new Rectangle(size, size, Color.BLUE);
-                        rec.setStroke(Color.BLACK);
-                        cell.getChildren().add(rec);
-                    } else if (end != null && row == end[0] && col == end[1]) {
-                        Rectangle rec = new Rectangle(size, size, Color.RED);
-                        rec.setStroke(Color.BLACK);
-                        cell.getChildren().add(rec);
-                    } else {
-                        Rectangle rect = new Rectangle(size, size);
-                        rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
-                        rect.setStroke(Color.BLACK);
-                        cell.getChildren().add(rect);
+                    if (start != null && col == start[1] && row == start[0]) {
+                        cell.getChildren().add(imgView(Cell.Start,size));;
+                    } else if (end != null && col == end[1] && row == end[0]) {
+                        cell.getChildren().add(imgView(Cell.End,size));
+                    } else if(cellType==Cell.Empty) {
+
+                        cell.getChildren().add(imgView(Cell.Empty,size));
+                    }else if(cellType==Cell.Wall) {
+                        cell.getChildren().add(imgView(Cell.Wall,size));
                     }
                 } else {
                     Rectangle rect = new Rectangle(size, size);
