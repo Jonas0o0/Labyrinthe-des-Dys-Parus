@@ -32,8 +32,6 @@ public class RandomMaze extends AbstractMaze {
     private void generateRandomMaze(int width, int height, double wallPercentage) {
         if (width < 3) width = 3;
         if (height < 3) height = 3;
-        final int MAX_ATTEMPTS = 200;
-        int attempts = 0;
 
         int sr = Math.min(1, height - 2);
         int sc = Math.min(1, width - 2);
@@ -41,28 +39,24 @@ public class RandomMaze extends AbstractMaze {
         int ec = max(1, width - 2);
 
         boolean foundPath = false;
-        while (attempts++ < MAX_ATTEMPTS) {
-            this.grid = new Cell[height][width];
-            this.marked = new boolean[height][width];
-            for (int r = 0; r < height; r++) {
-                for (int c = 0; c < width; c++) {
-                    if (r == 0 || c == 0 || r == height - 1 || c == width - 1) {
-                        grid[r][c] = Cell.Wall;
-                    } else {
-                        grid[r][c] = rand.nextDouble() < wallPercentage ? Cell.Wall : Cell.Empty;
-                    }
+        this.grid = new Cell[height][width];
+        this.marked = new boolean[height][width];
+        for (int r = 0; r < height; r++) {
+            for (int c = 0; c < width; c++) {
+                if (r == 0 || c == 0 || r == height - 1 || c == width - 1) {
+                    grid[r][c] = Cell.Wall;
+                } else {
+                    grid[r][c] = rand.nextDouble() < wallPercentage ? Cell.Wall : Cell.Empty;
                 }
             }
-            this.grid[sr][sc] = Cell.Start;
-            this.start = new int[]{sr, sc};
-            this.grid[er][ec] = Cell.End;
-            this.placeEndViaABR();
-            if (isPath(start, end)) {
-                foundPath = true;
-                break;
-            }
         }
-
+        this.grid[sr][sc] = Cell.Start;
+        this.start = new int[]{sr, sc};
+        this.grid[er][ec] = Cell.End;
+        this.placeEndViaABR();
+        if (isPath(start, end)) {
+            foundPath = true;
+        }
         if (!foundPath) {
             if (grid == null || grid.length != height || grid[0].length != width) {
                 grid = new Cell[height][width];
