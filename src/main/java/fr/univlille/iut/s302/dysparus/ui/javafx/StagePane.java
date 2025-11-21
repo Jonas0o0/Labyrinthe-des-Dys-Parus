@@ -35,7 +35,7 @@ public class StagePane implements View<Game> {
     public void update(Game game) {
         this.game = game;
         String[] label = this.stage.getText().split(" ");
-        this.stage.setText(label[0] + " " + this.nStage + " : ");
+        this.stage.setText(label[0] + " " + (this.nStage + 1) + " : ");
         Maze current = game.getCurrentMaze();
         StackPane[] difficult = new StackPane[]{this.easy, this.medium, this.hard};
         for (int i = 0; i < difficult.length; i++) {
