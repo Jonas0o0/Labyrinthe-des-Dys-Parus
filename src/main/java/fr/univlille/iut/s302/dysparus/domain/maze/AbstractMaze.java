@@ -154,7 +154,7 @@ public abstract class AbstractMaze implements Maze {
         clearEnd();
         boolean[][] visited = new boolean[grid.length][grid[0].length];
         Map<Integer, List<int[]>> leavesByDepth = new HashMap<>();
-        exploreABR(start[0], start[1], 0, visited, leavesByDepth, rand);
+        exploreABRIterative(start[0], start[1], visited, leavesByDepth, rand);
         if (!leavesByDepth.isEmpty()) {
             int maxDepth = Collections.max(leavesByDepth.keySet());
             List<int[]> deepestLeaves = leavesByDepth.get(maxDepth);
@@ -179,31 +179,53 @@ public abstract class AbstractMaze implements Maze {
     }
 
     /**
-     * Méthode récursive pour explorer le labyrinthe comme un arbre binaire de recherche (ABR).
-     * Utilisée par {@link #placeEndViaABR()}.
+     * State for iterative exploration.
      */
-    private void exploreABR(int row, int col, int depth, boolean[][] visited, Map<Integer, List<int[]>> leavesByDepth, Random rand) {
-        visited[row][col] = true;
-        List<int[]> validMoves = new ArrayList<>();
-        for (Direction dir : Direction.values()) {
-            int newRow = row + dir.getDir()[1];
-            int newCol = col + dir.getDir()[0];
-            if (newRow >= 0 && newRow < grid.length &&
-                newCol >= 0 && newCol < grid[0].length &&
-                !visited[newRow][newCol] && grid[newRow][newCol] != Cell.Wall) {
-                validMoves.add(new int[]{newRow, newCol});
+    private record ExplorationState(int row, int col, int depth) {}
+
+    /**
+     * Iterative method to explore the maze like a tree to find deep leaves.
+     * Used by {@link #placeEndViaABR()}. This version avoids StackOverflowError on large mazes.
+     */
+    private void exploreABRIterative(int startRow, int startCol, boolean[][] visited, Map<Integer, List<int[]>> leavesByDepth, Random rand) {
+        Deque<ExplorationState> stack = new ArrayDeque<>();
+        stack.push(new ExplorationState(startRow, startCol, 0));
+
+        while (!stack.isEmpty()) {
+            ExplorationState current = stack.pop();
+            int row = current.row;
+            int col = current.col;
+            int depth = current.depth;
+
+            if(visited[row][col]) {
+                continue;
+            }
+            visited[row][col] = true;
+
+            List<int[]> validMoves = new ArrayList<>();
+            for (Direction dir : Direction.values()) {
+                int newRow = row + dir.getDir()[1];
+                int newCol = col + dir.getDir()[0];
+                if (newRow >= 0 && newRow < grid.length &&
+                    newCol >= 0 && newCol < grid[0].length &&
+                    !visited[newRow][newCol] && grid[newRow][newCol] != Cell.Wall) {
+                    validMoves.add(new int[]{newRow, newCol});
+                }
+            }
+
+            if (validMoves.isEmpty()) {
+                leavesByDepth.computeIfAbsent(depth, k -> new ArrayList<>()).add(new int[]{row, col});
+            } else {
+                Collections.shuffle(validMoves, rand);
+                // Push children to the stack.
+                for (int i = 0; i < Math.min(2, validMoves.size()); i++) {
+                    int[] move = validMoves.get(i);
+                    stack.push(new ExplorationState(move[0], move[1], depth + 1));
+                }
             }
         }
-        if (validMoves.isEmpty()) {
-            leavesByDepth.computeIfAbsent(depth, k -> new ArrayList<>()).add(new int[]{row, col});
-            return;
-        }
-        Collections.shuffle(validMoves, rand);
-        for (int i = 0; i < Math.min(2, validMoves.size()); i++) {
-            int[] move = validMoves.get(i);
-            exploreABR(move[0], move[1], depth + 1, visited, leavesByDepth, rand);
-        }
     }
+
 
     /**
      * Crée un chemin garanti entre deux points en "creusant" un passage.
