@@ -21,6 +21,7 @@ public class Game extends AbstractModele<Game> {
     private Player player;
     private final List<View> observers ;
     private String vue;
+    private String type;
     private double wallDensity;
     private Maze currentMaze;
 
@@ -66,22 +67,23 @@ public class Game extends AbstractModele<Game> {
                 stage.add(new Stage());
             }
         } else {
-            startFreePlay(this.currentMaze.getWidth(), this.currentMaze.getHeight(), this.wallDensity, this.vue);
+            startFreePlay(this.currentMaze.getWidth(), this.currentMaze.getHeight(), this.wallDensity, this.type, this.vue);
         }
     }
 
-    public void startFreePlay(int width, int height, Double wall, String type) {
+    public void startFreePlay(int width, int height, Double wall, String type, String vue) {
 
         this.player = new Player("");
+        this.vue = vue;
         this.wallDensity = wall;
         if (this.player == null) {
             throw new IllegalStateException("Game.player non initialisé : appelez game.setPlayer(...) avant startFreePlay()");
         }
 
         if(type.equals("Parfait")) {
-            this.vue=type;
-            this.mazeLibre = MazeFactory.createMaze("perfect", width, height, Difficulty.Normal, App.vue, 0);
-            this.setCurrent(this.mazeLibre);        // <-- ajouté
+            this.type=type;
+            this.mazeLibre = MazeFactory.createMaze("perfect", width, height, Difficulty.Normal, vue, 0);
+            this.setCurrent(this.mazeLibre);
             this.currentMaze = this.mazeLibre;
             int[] start = this.mazeLibre.getStart();
             if (start == null) {
@@ -90,9 +92,9 @@ public class Game extends AbstractModele<Game> {
             this.player.setX(start[1]); // colonne = x
             this.player.setY(start[0]); // ligne = y
         } else if(type.equals("Aléatoire")){
-            this.vue=type;
-            this.mazeLibre = MazeFactory.createMaze("random", width, height, Difficulty.Normal, App.vue, wall);
-            this.setCurrent(this.mazeLibre);        // <-- ajouté
+            this.type=type;
+            this.mazeLibre = MazeFactory.createMaze("random", width, height, Difficulty.Normal, vue, wall);
+            this.setCurrent(this.mazeLibre);
             this.currentMaze = this.mazeLibre;
             int[] start = this.mazeLibre.getStart();
             if (start == null) {
@@ -156,7 +158,7 @@ public class Game extends AbstractModele<Game> {
                             }
                         }else{
                             int tmpScore= player.getScore();
-                            startFreePlay(current.getWidth(), current.getHeight(),this.wallDensity,this.vue );
+                            startFreePlay(current.getWidth(), current.getHeight(),this.wallDensity, this.type, this.vue);
                             this.player.setScore(tmpScore+1);
                         }
                     }

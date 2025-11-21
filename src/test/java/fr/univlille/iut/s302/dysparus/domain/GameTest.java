@@ -75,7 +75,7 @@ public class GameTest {
     @Test
     public void startFreePlay_shouldCreateMaze() {
         Game g = new Game();
-        g.startFreePlay(10, 10, 0.5, "Parfait");
+        g.startFreePlay(10, 10, 0.5, "Parfait", "OmniVue");
         assertNotNull(g.getMazeLibre());
         assertEquals(10, g.getMazeLibre().getWidth());
         assertEquals(10, g.getMazeLibre().getHeight());
@@ -96,7 +96,7 @@ public class GameTest {
     @Test
     public void nextMaze_shouldCreateNewMazeInFreePlayMode() {
         Game g = new Game();
-        g.startFreePlay(10, 10, 0.5, "Parfait");
+        g.startFreePlay(10, 10, 0.5, "Parfait", "OmniVue");
         Maze oldMaze = g.getMazeLibre();
         g.nextMaze();
         assertNotSame(oldMaze, g.getMazeLibre());

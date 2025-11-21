@@ -8,12 +8,16 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Spinner;
-import javafx.scene.control.SpinnerValueFactory;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 public class ModeLibre implements View<Game>{
+
+    @FXML
+    private RadioButton omniBtn, localBtn, fogBtn, exploreBtn;
+
+    @FXML
+    private ToggleGroup vueToggleGroup;
 
     private  Game game;
 
@@ -32,6 +36,11 @@ public class ModeLibre implements View<Game>{
 
     @FXML
     private void initialize() {
+        omniBtn.setUserData("OmniVue");
+        localBtn.setUserData("LocalVue");
+        fogBtn.setUserData("FogVue");
+        exploreBtn.setUserData("ExploreVue");
+
         width.setValueFactory(
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 150, 1)
         );
@@ -56,6 +65,10 @@ public class ModeLibre implements View<Game>{
                 wall.setDisable(false);
             }
         });
+    }
+
+    public String getVueSelectionnee() {
+        return (String) vueToggleGroup.getSelectedToggle().getUserData();
     }
 
     @Override
@@ -84,7 +97,7 @@ public class ModeLibre implements View<Game>{
 
     @FXML
     public void play(ActionEvent actionEvent) {
-        this.game.startFreePlay(this.width.getValue(), this.height.getValue(), this.wall.getValue().doubleValue() / 100, type.getValue());
+        this.game.startFreePlay(this.width.getValue(), this.height.getValue(), this.wall.getValue().doubleValue() / 100, type.getValue(), this.getVueSelectionnee());
         this.game.setCurrent(this.game.getMazeLibre());
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         this.game.removeAboObserver(this);
