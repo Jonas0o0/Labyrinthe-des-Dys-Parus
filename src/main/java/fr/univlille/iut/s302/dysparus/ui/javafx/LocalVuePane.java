@@ -3,6 +3,7 @@ package fr.univlille.iut.s302.dysparus.ui.javafx;
 import fr.univlille.iut.s302.dysparus.domain.AbstractModele;
 import fr.univlille.iut.s302.dysparus.domain.Cell;
 import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
+import fr.univlille.iut.s302.dysparus.utils.Cells;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -62,19 +63,19 @@ public class LocalVuePane implements View<AbstractModele> {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[playerX+row][playerY+col];
                 if (start != null && playerX+row == start[0] && playerY+col == start[1]) {
-                    Rectangle rec = new Rectangle(fr.univlille.iut.s302.dysparus.utils.Cell.minCellSize, fr.univlille.iut.s302.dysparus.utils.Cell.minCellSize, Color.BLUE);
+                    Rectangle rec = new Rectangle(Cells.minCellSize, Cells.minCellSize, Color.BLUE);
                     cell.getChildren().add(rec);
                 } else if (end != null && playerX+row == end[0] && playerY+col == end[1]) {
-                    Rectangle rec = new Rectangle(fr.univlille.iut.s302.dysparus.utils.Cell.minCellSize, fr.univlille.iut.s302.dysparus.utils.Cell.minCellSize, Color.RED);
+                    Rectangle rec = new Rectangle(Cells.minCellSize, Cells.minCellSize, Color.RED);
                     cell.getChildren().add(rec);
                 } else {
-                    Rectangle rect = new Rectangle(fr.univlille.iut.s302.dysparus.utils.Cell.minCellSize, fr.univlille.iut.s302.dysparus.utils.Cell.minCellSize);
+                    Rectangle rect = new Rectangle(Cells.minCellSize, Cells.minCellSize);
                     rect.setFill(cellType == Cell.Wall ? Color.GRAY : Color.WHITE);
                     rect.setStroke(Color.BLACK);
                     cell.getChildren().add(rect);
                 }
                 if (0 == col && 0 == row) {
-                    Circle cir = new Circle((double) fr.univlille.iut.s302.dysparus.utils.Cell.minCellSize /2, Color.MAGENTA);
+                    Circle cir = new Circle((double) Cells.minCellSize/2, Color.MAGENTA);
                     cell.getChildren().add(cir);
                 }
                 local.add(cell, row+1, col+1);

@@ -9,7 +9,9 @@ import java.io.File;
 public class Cells {
     public static int maxCellSize = 625;
     public static int minCellSize = 25;
+
     public static String filePath= Cells.class.getResource(File.separator+"img").toExternalForm();
+
     public static int cellSize(int width, int height) {
         int max = Integer.max(width, height);
         if (max * minCellSize > maxCellSize) {
