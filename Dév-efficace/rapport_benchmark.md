@@ -1,3 +1,126 @@
+# Investissement dans le projet 
+
+| Élève    | Taux d'investissement (%) |
+|:---------|:--------------------------|
+| Jonas    | 35                        |
+| Mano     | 27                        |
+| Benjamin | 19                        |
+| Evan     | 19                        |
+
+
+# Structure de données 
+
+La structure de données principalement utilisée est une grille a deux
+dimensions. Quant à la génération de labyrinthes parfaits, c'est une
+pile. Pour ce qui est des labyrinthes aléatoires, c'est une file.
+
+# Algorithmes de générations de labyrinthes
+
+```
+FONCTION generer_labyrinthe_aleatoire(largeur, hauteur, pourcentage_murs) 
+	// Structure principale : une grille 2D représentant le labyrinthe. 
+	// Justification : C'est la structure la plus naturelle et performante pour un problème 
+	// basé sur une grille, offrant un accès direct (O(1)) à n'importe quelle cellule. 
+	GRILLE : Tableau 2D de Cellules 
+
+	// 1. Remplissage de la grille 
+	POUR chaque cellule (l, c) dans la GRILLE 
+		SI la cellule est un bord 
+			GRILLE[l][c] = Mur 
+		SINON 
+			SI nombre_aleatoire() < pourcentage_murs ALORS GRILLE[l][c] = Mur 
+		SINON GRILLE[l][c] = Vide 
+	FIN POUR 
+ 
+	// 2. Placement des points d'entrée et de sortie 
+	DEPART = (1, 1) 
+	SORTIE = (hauteur-2, largeur-2) 
+	GRILLE[DEPART.l][DEPART.c] = Cellule_Depart 
+	GRILLE[SORTIE.l][SORTIE.c] = Cellule_Sortie 
+ 
+	// 3. Garantie de l'existence d'un chemin 
+	// On utilise un parcours en largeur (BFS) pour vérifier la connectivité. 
+	SI NON chemin_existe_bfs(GRILLE, DEPART, SORTIE) ALORS 
+		// Si aucun chemin n'est trouvé, on en force un. 
+		creuser_chemin_garanti(GRILLE, DEPART, SORTIE) 
+	FIN SI 
+
+	RETOURNER GRILLE 
+FIN FONCTION 
+
+FONCTION chemin_existe_bfs(GRILLE, DEPART, SORTIE) 
+	// Structure auxiliaire : une File (Queue) pour le parcours BFS. 
+	// Justification : Le BFS est idéal pour trouver s'il existe un chemin, car il explore 
+	// de manière exhaustive et non récursive, évitant les débordements de pile. 
+	FILE : File de Coordonnees 37 VISITES : Tableau 2D de Booleens 
+	
+	AJOUTER DEPART dans FILE 
+	MARQUER DEPART comme visité 
+	
+	TANT QUE FILE n'est pas vide 
+		position_actuelle = DEFILER() SI position_actuelle == SORTIE ALORS RETOURNER VRAI 
+	
+		POUR chaque voisin de position_actuelle 
+    		SI le voisin est valide, non visité et n'est pas un Mur 
+			    MARQUER le voisin comme visité 
+    			AJOUTER le voisin dans FILE 
+   			FIN SI 
+		FIN POUR 
+	FIN TANT QUE 
+
+	RETOURNER FAUX 
+FIN FONCTION 
+
+FONCTION generer_labyrinthe_parfait(largeur, hauteur) 
+	// Structure principale : une grille 2D initialisée avec des murs. 
+	GRILLE : Tableau 2D de Cellules 
+
+	// Structure auxiliaire : une Pile (Stack) pour le parcours DFS. 
+	// Justification : Une pile est la structure de données naturelle pour un parcours 
+	// en profondeur, permettant de suivre le chemin de "creusement" et de revenir 
+	// facilement en arrière. 
+	PILE : Pile de Coordonnees 
+ 
+	// 1. Initialisation 
+	DEPART = (1, 1) 
+	GRILLE[DEPART.l][DEPART.c] = Vide 
+	EMPILER DEPART sur PILE 
+ 
+	// 2. Algorithme de creusement (Randomized DFS) 
+	TANT QUE PILE n'est pas vide 
+		position_actuelle = PILE.sommet() 
+		voisins = trouver les voisins non visités de position_actuelle (à 2 cases de distance) 
+ 
+    	SI voisins n'est pas vide 
+			voisin_choisi = choisir un voisin au hasard 
+			// Creuser le mur entre la position actuelle et le voisin 
+			GRILLE[mur_entre_les_deux] = Vide 
+			GRILLE[voisin_choisi] = Vide 
+			EMPILER voisin_choisi sur PILE 
+		SINON 
+			// Cul-de-sac, on revient en arrière 
+			DEPILER() 
+		FIN SI 
+	FIN TANT QUE 
+	GRILLE[DEPART.l][DEPART.c] = Cellule_Depart 
+ 
+	// 3. Placement de la sortie pour une distance minimale requise (maximale en pratique) 
+	// On cherche les points les plus éloignés du départ. 
+	placer_sortie_eloignee(GRILLE, DEPART) 
+		
+	RETOURNER GRILLE 
+FIN FONCTION 
+ 
+FONCTION placer_sortie_eloignee(GRILLE, DEPART) 
+	// Utilise une exploration (type BFS/DFS) pour trouver tous les culs-de-sac 
+	// et leur distance par rapport au départ. 
+	CULS_DE_SAC = trouver_tous_les_culs_de_sac(GRILLE) 
+	sortie_choisie = le cul-de-sac le plus éloigné de DEPART 
+
+	GRILLE[sortie_choisie.l][sortie_choisie.c] = Cellule_Sortie 
+FIN FONCTION 
+```
+
 # Rapport de Benchmark sur la Génération de Labyrinthes
 
 Ce document présente une analyse de performance des algorithmes de génération de labyrinthes aléatoires et parfaits du projet.
@@ -9,22 +132,22 @@ Ce document présente une analyse de performance des algorithmes de génération
 Le tableau suivant indique le temps nécessaire pour la génération de labyrinthes aléatoires de taille `(n, 2n)` avec différents pourcentages de murs. La visualisation n'est pas incluse dans la mesure pour ne pas fausser les données.
 
 | Taille (n, 2n) | % Murs | Temps de génération (ms) |
-| :--------------- | :------- | :------------------------- |
-| (10,20) | 20% | 1 |
-| (10,20) | 30% | 0 |
-| (10,20) | 50% | 0 |
-| (50,100) | 20% | 7 |
-| (50,100) | 30% | 5 |
-| (50,100) | 50% | 0 |
-| (100,200) | 20% | 10 |
-| (100,200) | 30% | 12 |
-| (100,200) | 50% | 1 |
-| (200,400) | 20% | 21 |
-| (200,400) | 30% | 23 |
-| (200,400) | 50% | 1 |
-| (400,800) | 20% | 69 |
-| (400,800) | 30% | 48 |
-| (400,800) | 50% | 3 |
+|:---------------|:-------|:-------------------------|
+| (10,20)        | 20%    | 1                        |
+| (10,20)        | 30%    | 0                        |
+| (10,20)        | 50%    | 0                        |
+| (50,100)       | 20%    | 7                        |
+| (50,100)       | 30%    | 5                        |
+| (50,100)       | 50%    | 0                        |
+| (100,200)      | 20%    | 10                       |
+| (100,200)      | 30%    | 12                       |
+| (100,200)      | 50%    | 1                        |
+| (200,400)      | 20%    | 21                       |
+| (200,400)      | 30%    | 23                       |
+| (200,400)      | 50%    | 1                        |
+| (400,800)      | 20%    | 69                       |
+| (400,800)      | 30%    | 48                       |
+| (400,800)      | 50%    | 3                        |
 
 *Note : Des temps de 0ms indiquent que la génération a été trop rapide pour être mesurée de manière significative en millisecondes.*
 
@@ -39,12 +162,12 @@ Le tableau suivant compare le temps de génération pour des labyrinthes parfait
 ### 2.1. Résultats du Benchmark
 
 | Taille (n, 2n) | Temps `Cell[][]` (ms) | Temps `boolean[][]` (ms) |
-| :--------------- | :---------------------- | :------------------------- |
-| (10,20) | 0 | 0 |
-| (50,100) | 2 | 1 |
-| (100,200) | 5 | 4 |
-| (200,400) | 15 | 10 |
-| (400,800) | 15 | 12 |
+|:---------------|:----------------------|:-------------------------|
+| (10,20)        | 0                     | 0                        |
+| (50,100)       | 2                     | 1                        |
+| (100,200)      | 5                     | 4                        |
+| (200,400)      | 15                    | 10                       |
+| (400,800)      | 15                    | 12                       |
 
 ### 2.2. Conclusion
 
