@@ -3,41 +3,35 @@ package fr.univlille.iut.s302.dysparus.domain.maze;
 import fr.univlille.iut.s302.dysparus.domain.Cell;
 import fr.univlille.iut.s302.dysparus.domain.Difficulty;
 
-import java.util.Random;
-
 import static java.lang.Math.max;
 
 public class RandomMaze extends AbstractMaze {
-
     private double wallPercentage;
 
     public RandomMaze(int a, int b, Difficulty difficulty, String view, double wallPercentage) {
         this(a, b, difficulty, view, wallPercentage, System.currentTimeMillis(), true);
     }
-
     public RandomMaze(int a, int b, Difficulty difficulty, String view, double wallPercentage, long seed) {
         this(a, b, difficulty, view, wallPercentage, seed, true);
     }
-
     public RandomMaze(int a, int b, Difficulty difficulty, String view, double wallPercentage, long seed, boolean generate) {
-        super(a, b, difficulty, view, seed, generate);
+        super(a, b, difficulty, view, seed, false);
         this.wallPercentage = wallPercentage;
+        if (generate) generate();
     }
 
     @Override
     public void generate() {
-        generateRandomMaze(this.grid.length, this.grid[0].length, this.wallPercentage);
+        generateRandomMaze(this.grid[0].length, this.grid.length, this.wallPercentage);
     }
 
-    private void generateRandomMaze(int width, int height, double wallPercentage) {
+    private void generateRandomMaze(int width, int height, double wp) {
         if (width < 3) width = 3;
         if (height < 3) height = 3;
-
         int sr = Math.min(1, height - 2);
         int sc = Math.min(1, width - 2);
         int er = max(1, height - 2);
         int ec = max(1, width - 2);
-
         boolean foundPath = false;
         this.grid = new Cell[height][width];
         this.marked = new boolean[height][width];
@@ -53,6 +47,7 @@ public class RandomMaze extends AbstractMaze {
         this.grid[sr][sc] = Cell.Start;
         this.start = new int[]{sr, sc};
         this.grid[er][ec] = Cell.End;
+        this.end = new int[]{er, ec};
         this.placeEndViaABR();
         if (isPath(start, end)) {
             foundPath = true;
@@ -76,7 +71,5 @@ public class RandomMaze extends AbstractMaze {
     }
 
     @Override
-    public String getType() {
-        return "RandomMaze";
-    }
+    public String getType() { return "RandomMaze"; }
 }
