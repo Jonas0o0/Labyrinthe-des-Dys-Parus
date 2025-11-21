@@ -430,4 +430,4 @@ public class Benchmark {
 
 # Auto-évaluation
 
-Vous trouverez dans le fichier [../Bareme.ods](Bareme) notre auto-évaluation.
+Vous trouverez dans le fichier [Bareme](Bareme.ods) notre auto-évaluation.
