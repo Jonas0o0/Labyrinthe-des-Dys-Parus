@@ -64,7 +64,7 @@ public class Player {
         if(end != null && this.y == end[0] && this.x == end[1]){
             maze.setMazecomplet(true);
             if (maze.getDifficulty() != null) {
-                this.score += (int) (maze.getDifficulty().getDif() - 20);
+                this.score += (int) (maze.getDifficulty().getDif());
             }
         }
         if (maze.getCell(this.y, this.x) == Cell.Lever) {
