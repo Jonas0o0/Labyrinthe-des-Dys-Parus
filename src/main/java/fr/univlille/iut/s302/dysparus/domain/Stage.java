@@ -29,9 +29,9 @@ public class Stage {
         count++;
         this.numStage = count;
         int size = numStage*2+10;
-        Maze easy = alea ? MazeFactory.createMaze("random", size, size, Difficulty.Easy, vue, Difficulty.Easy.getDif()) : MazeFactory.createMaze("perfect", size, size, Difficulty.Easy, vue, 0);
-        Maze normal = alea ? MazeFactory.createMaze("random", size, size, Difficulty.Normal, vue, Difficulty.Normal.getDif()) : MazeFactory.createMaze("perfect", size, size, Difficulty.Normal, vue, 0);
-        Maze hard = alea ? MazeFactory.createMaze("random", size, size, Difficulty.Hard, vue, Difficulty.Hard.getDif()) : MazeFactory.createMaze("perfect", size, size, Difficulty.Hard, vue, 0);
+        Maze easy = alea ? MazeFactory.createMaze("random", size, size, Difficulty.Easy, vue, Difficulty.Easy.getDif()/100) : MazeFactory.createMaze("perfect", size, size, Difficulty.Easy, vue, 0);
+        Maze normal = alea ? MazeFactory.createMaze("random", size, size, Difficulty.Normal, vue, Difficulty.Normal.getDif()/100) : MazeFactory.createMaze("perfect", size, size, Difficulty.Normal, vue, 0);
+        Maze hard = alea ? MazeFactory.createMaze("random", size, size, Difficulty.Hard, vue, Difficulty.Hard.getDif()/100) : MazeFactory.createMaze("perfect", size, size, Difficulty.Hard, vue, 0);
         this.challenge = new Maze[]{easy, normal, hard};
     }
 
