@@ -1,11 +1,11 @@
 # Investissement dans le projet 
 
-| Élève    | Taux d'investissement (%) |
+| Élève | Taux d'investissement (%) |
 |:---------|:--------------------------|
-| Jonas    | 35                        |
-| Mano     | 27                        |
-| Benjamin | 19                        |
-| Evan     | 19                        |
+| Jonas | 35 |
+| Mano | 27 |
+| Benjamin | 19 |
+| Evan | 19 |
 
 
 # Structure de données 
@@ -16,12 +16,12 @@ pile. Pour ce qui est des labyrinthes aléatoires, c'est une file.
 
 # Algorithmes de générations de labyrinthes
 
-```
-FONCTION generer_labyrinthe_aleatoire(largeur, hauteur, pourcentage_murs) 
-	// Structure principale : une grille 2D représentant le labyrinthe. 
-	// Justification : C'est la structure la plus naturelle et performante pour un problème 
-	// basé sur une grille, offrant un accès direct (O(1)) à n'importe quelle cellule. 
-	GRILLE : Tableau 2D de Cellules 
+``` FONCTION generer_labyrinthe_aleatoire(largeur, hauteur,
+pourcentage_murs) // Structure principale : une grille 2D représentant
+le labyrinthe.  // Justification : C'est la structure la plus
+naturelle et performante pour un problème // basé sur une grille,
+offrant un accès direct (O(1)) à n'importe quelle cellule.  GRILLE :
+Tableau 2D de Cellules
 
 	// 1. Remplissage de la grille 
 	POUR chaque cellule (l, c) dans la GRILLE 
@@ -45,14 +45,14 @@ FONCTION generer_labyrinthe_aleatoire(largeur, hauteur, pourcentage_murs)
 		creuser_chemin_garanti(GRILLE, DEPART, SORTIE) 
 	FIN SI 
 
-	RETOURNER GRILLE 
-FIN FONCTION 
+	RETOURNER GRILLE FIN FONCTION
 
-FONCTION chemin_existe_bfs(GRILLE, DEPART, SORTIE) 
-	// Structure auxiliaire : une File (Queue) pour le parcours BFS. 
-	// Justification : Le BFS est idéal pour trouver s'il existe un chemin, car il explore 
-	// de manière exhaustive et non récursive, évitant les débordements de pile. 
-	FILE : File de Coordonnees 37 VISITES : Tableau 2D de Booleens 
+FONCTION chemin_existe_bfs(GRILLE, DEPART, SORTIE) // Structure
+	auxiliaire : une File (Queue) pour le parcours BFS.  //
+	Justification : Le BFS est idéal pour trouver s'il existe un
+	chemin, car il explore // de manière exhaustive et non récursive,
+	évitant les débordements de pile.  FILE : File de Coordonnees 37
+	VISITES : Tableau 2D de Booleens
 	
 	AJOUTER DEPART dans FILE 
 	MARQUER DEPART comme visité 
@@ -68,8 +68,7 @@ FONCTION chemin_existe_bfs(GRILLE, DEPART, SORTIE)
 		FIN POUR 
 	FIN TANT QUE 
 
-	RETOURNER FAUX 
-FIN FONCTION 
+	RETOURNER FAUX FIN FONCTION
 
 FONCTION generer_labyrinthe_parfait(largeur, hauteur) 
 	// Structure principale : une grille 2D initialisée avec des murs. 
@@ -123,71 +122,102 @@ FIN FONCTION
 
 # Rapport de Benchmark sur la Génération de Labyrinthes
 
-Ce document présente une analyse de performance des algorithmes de génération de labyrinthes aléatoires et parfaits du projet.
+Ce document présente une analyse de performance des algorithmes de
+génération de labyrinthes aléatoires et parfaits du projet.
 
 ---
 
 ## 1. Labyrinthes Aléatoires
 
-Le tableau suivant indique le temps nécessaire pour la génération de labyrinthes aléatoires de taille `(n, 2n)` avec différents pourcentages de murs. La visualisation n'est pas incluse dans la mesure pour ne pas fausser les données.
+Le tableau suivant indique le temps nécessaire pour la génération de
+labyrinthes aléatoires de taille `(n, 2n)` avec différents
+pourcentages de murs. La visualisation n'est pas incluse dans la
+mesure pour ne pas fausser les données.
 
 | Taille (n, 2n) | % Murs | Temps de génération (ms) |
 |:---------------|:-------|:-------------------------|
-| (10,20)        | 20%    | 1                        |
-| (10,20)        | 30%    | 0                        |
-| (10,20)        | 50%    | 0                        |
-| (50,100)       | 20%    | 7                        |
-| (50,100)       | 30%    | 5                        |
-| (50,100)       | 50%    | 0                        |
-| (100,200)      | 20%    | 10                       |
-| (100,200)      | 30%    | 12                       |
-| (100,200)      | 50%    | 1                        |
-| (200,400)      | 20%    | 21                       |
-| (200,400)      | 30%    | 23                       |
-| (200,400)      | 50%    | 1                        |
-| (400,800)      | 20%    | 69                       |
-| (400,800)      | 30%    | 48                       |
-| (400,800)      | 50%    | 3                        |
+| (10,20) | 20% | 1 |
+| (10,20) | 30% | 0 |
+| (10,20) | 50% | 0 |
+| (50,100) | 20% | 7 |
+| (50,100) | 30% | 5 |
+| (50,100) | 50% | 0 |
+| (100,200) | 20% | 10 |
+| (100,200) | 30% | 12 |
+| (100,200) | 50% | 1 |
+| (200,400) | 20% | 21 |
+| (200,400) | 30% | 23 |
+| (200,400) | 50% | 1 |
+| (400,800) | 20% | 69 |
+| (400,800) | 30% | 48 |
+| (400,800) | 50% | 3 |
 
-*Note : Des temps de 0ms indiquent que la génération a été trop rapide pour être mesurée de manière significative en millisecondes.*
+*Note : Des temps de 0ms indiquent que la génération a été trop rapide
+pour être mesurée de manière significative en millisecondes.*
 
 ---
 
 ## 2. Labyrinthes Parfaits
 
-Le tableau suivant compare le temps de génération pour des labyrinthes parfaits de taille `(n, 2n)` en utilisant deux structures de données différentes :
+Le tableau suivant compare le temps de génération pour des labyrinthes
+parfaits de taille `(n, 2n)` en utilisant deux structures de données
+différentes :
 1.  `Cell[][]`: La structure utilisée actuellement dans le projet.
-2.  `boolean[][]`: Une structure de données plus simple, comme suggéré pour la comparaison (style TP2).
+2.  `boolean[][]`: Une structure de données plus simple, comme suggéré
+    pour la comparaison (style TP2).
 
 ### 2.1. Résultats du Benchmark
 
 | Taille (n, 2n) | Temps `Cell[][]` (ms) | Temps `boolean[][]` (ms) |
 |:---------------|:----------------------|:-------------------------|
-| (10,20)        | 0                     | 0                        |
-| (50,100)       | 2                     | 1                        |
-| (100,200)      | 5                     | 4                        |
-| (200,400)      | 15                    | 10                       |
-| (400,800)      | 15                    | 12                       |
+| (10,20) | 0 | 0 |
+| (50,100) | 2 | 1 |
+| (100,200) | 5 | 4 |
+| (200,400) | 15 | 10 |
+| (400,800) | 15 | 12 |
 
 ### 2.2. Conclusion
 
-L'algorithme de génération de labyrinthe parfait (DFS randomisé) a une complexité temporelle qui dépend linéairement du nombre de cellules, soit **O(largeur × hauteur)**, car chaque cellule et chaque mur sont visités un nombre constant de fois.
+L'algorithme de génération de labyrinthe parfait (DFS randomisé) a une
+complexité temporelle qui dépend linéairement du nombre de cellules,
+soit **O(largeur × hauteur)**, car chaque cellule et chaque mur sont
+visités un nombre constant de fois.
 
 Les résultats du benchmark confirment l'hypothèse de performance :
-- **La version `boolean[][]` est systématiquement plus rapide que la version `Cell[][]`.** L'écart de performance s'accentue à mesure que la taille du labyrinthe augmente.
-- Pour un labyrinthe de `(400, 800)`, la version `boolean[][]` est environ 20% plus rapide.
+- **La version `boolean[][]` est systématiquement plus rapide que la
+  version `Cell[][]`.** L'écart de performance s'accentue à mesure que
+  la taille du labyrinthe augmente.
+- Pour un labyrinthe de `(400, 800)`, la version `boolean[][]` est
+  environ 20% plus rapide.
 
-Cette différence s'explique par le coût de manipulation des données en mémoire :
-- **`Cell[][]`** est un tableau d'objets. Chaque accès à un élément implique de suivre une référence en mémoire, et la création de chaque `Cell` alloue de la mémoire sur le tas. De plus, `Cell` est une énumération, qui a un coût légèrement supérieur à un type primitif.
-- **`boolean[][]`** est un tableau de types primitifs. Les données sont stockées de manière plus compacte et les accès sont plus directs et rapides pour le processeur. Il n'y a pas de "coût d'objet" (overhead) associé.
+Cette différence s'explique par le coût de manipulation des données en
+mémoire :
+- **`Cell[][]`** est un tableau d'objets. Chaque accès à un élément
+  implique de suivre une référence en mémoire, et la création de
+  chaque `Cell` alloue de la mémoire sur le tas. De plus, `Cell` est
+  une énumération, qui a un coût légèrement supérieur à un type
+  primitif.
+- **`boolean[][]`** est un tableau de types primitifs. Les données
+  sont stockées de manière plus compacte et les accès sont plus
+  directs et rapides pour le processeur. Il n'y a pas de "coût
+  d'objet" (overhead) associé.
 
-En conclusion, pour des tâches de génération pure où seule la structure (mur/passage) est nécessaire, **une représentation à base de types primitifs comme `boolean[][]` est nettement plus performante**. La structure `Cell[][]` devient plus pertinente lorsque l'on a besoin de stocker des états plus complexes pour chaque cellule (ex: `Start`, `End`, `Lever`) directement dans la grille, mais cela se fait au détriment de la performance de génération.
+En conclusion, pour des tâches de génération pure où seule la
+structure (mur/passage) est nécessaire, **une représentation à base de
+types primitifs comme `boolean[][]` est nettement plus
+performante**. La structure `Cell[][]` devient plus pertinente lorsque
+l'on a besoin de stocker des états plus complexes pour chaque cellule
+(ex: `Start`, `End`, `Lever`) directement dans la grille, mais cela se
+fait au détriment de la performance de génération.
 
 ---
 
 ## 3. Code Source du Benchmark
 
-Le programme suivant a été utilisé pour produire ces mesures. Il a été placé dans `src/main/java/fr/univlille/iut/s302/dysparus/Benchmark.java` et compilé avec le reste du projet.
+Le programme suivant a été utilisé pour produire ces mesures. Il a été
+placé dans
+`src/main/java/fr/univlille/iut/s302/dysparus/Benchmark.java` et
+compilé avec le reste du projet.
 
 ```java
 package fr.univlille.iut.s302.dysparus;
@@ -342,3 +372,53 @@ public class Benchmark {
     }
 }
 ```
+
+# Compléments
+
+  5. Complément et Bilan (3pt)
+                                                                                                      
+  Dans le cadre de ce projet, nous avons consacré des efforts
+  significatifs à l'amélioration de l'efficacité et des performances
+  de l'application à plusieurs niveaux :
+  
+   1. Optimisation de la communication réseau (Mode Coopération) : Pour réduire la latence et la    
+      consommation de bande passante, nous avons optimisé la
+      communication entre le Host et le Guest.
+      Au lieu de transmettre l'état complet du jeu à chaque action, nous n'envoyons que des objets  
+      Request légers contenant les informations essentielles
+      (déplacement, interaction). Cette logique
+      est principalement gérée dans les classes fr.univlille.iut.s302.dysparus.network.Host et      
+      fr.univlille.iut.s302.dysparus.network.Guest.                                                 
+                                                                                                      
+   2. Efficacité du déplacement du joueur : La validation des mouvements du joueur dans la classe   
+      fr.univlille.iut.s302.dysparus.domain.Stage a été optimisée. Les
+      vérifications se font désormais plus directement sur la
+      structure de données du labyrinthe, minimisant les calculs
+      redondants à
+      chaque appel et rendant les déplacements plus réactifs.                                       
+                                                                                                      
+   3. Optimisation du rendu JavaFX : Pour fluidifier l'expérience utilisateur, nous avons évité de  
+      redessiner l'intégralité du labyrinthe à chaque déplacement. Grâce à l'implémentation de      
+      listeners dans nos vues (comme fr.univlille.iut.s302.dysparus.ui.javafx.GamePane), seuls les  
+      composants graphiques affectés (la case de départ et la case d'arrivée du joueur) sont mis à  
+      jour, allégeant ainsi la charge sur le thread graphique de JavaFX.                            
+                                                                                                      
+   4. Optimisation des algorithmes de labyrinthe : L'efficacité de la
+      génération des labyrinthes a été améliorée. Dans des classes
+      comme fr.univlille.iut.s302.dysparus.domain.maze.PerfectMaze,
+      nous avons affiné l'algorithme de parcours en profondeur (DFS)
+      pour réduire le nombre d'opérations et
+      la complexité mémoire, ce qui permet de générer de grands labyrinthes de manière quasi          
+      instantanée.                                                                                    
+
+
+   * Difficultés rencontrées :
+       * La gestion de la synchronisation de l'état du jeu en temps
+         réel dans le mode coopération a été un défi. Assurer que les
+         deux joueurs aient une vision cohérente du jeu sans
+         introduire de latence notable a nécessité une conception
+         rigoureuse du protocole de communication.
+       * Le maintien de la fluidité de l'interface, notamment pour les
+         vues complexes comme FogVuePane sur de très grands
+         labyrinthes, s'est avéré difficile et a demandé un
+         équilibrage entre performances et rendu visuel.
