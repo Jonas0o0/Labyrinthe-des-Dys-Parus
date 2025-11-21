@@ -63,7 +63,6 @@ public class OmniVuePane implements View<AbstractModele>{
                 StackPane cell = new StackPane();
                 Cell ct = g[r][c];
 
-                Rectangle rect = new Rectangle(size, size);
                 Color fill;
                 Integer idx = null;
                 if (ct == Cell.LockedDoor || ct == Cell.Lever) {
@@ -71,18 +70,17 @@ public class OmniVuePane implements View<AbstractModele>{
                         idx = ((CoopMaze) maze).getCellColor(r, c);
                     }
                 }
-                switch (ct) {
-                    case Wall -> fill = Color.GRAY;
-                    case Start -> fill = Color.BLUE;
-                    case End -> fill = Color.RED;
-                    case Start2 -> fill = Color.GREEN;
-                    case LockedDoor -> fill = idx != null ? getElementColor(idx) : Color.BROWN;
-                    default -> fill = Color.WHITE;
+                cell.getChildren().add(ct == Cell.Wall ? Cells.imgView(ct,size) : Cells.imgView(Cell.Empty,size));
+
+                if (ct != Cell.Wall && ct != Cell.Empty){
+                        cell.getChildren().add(Cells.imgView(ct, size));
                 }
-                rect.setFill(fill);
-                rect.setStroke(Color.BLACK);
-                cell.getChildren().add(rect);
-                cell.getChildren().add(Cells.imgView(ct,size));
+                if (r == pX && c == pY) {
+                    Circle cir = new Circle((double) size / 2 - 3, Color.MAGENTA);
+                    cir.setStroke(Color.BLACK);
+                    cir.setStrokeWidth(1);
+                    cell.getChildren().add(cir);
+                }
                 map.add(cell, r, c);
             }
         }

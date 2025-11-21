@@ -5,12 +5,16 @@ import javafx.scene.image.Image;
 
 import javafx.scene.image.ImageView;
 import java.io.File;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Cells {
     public static int maxCellSize = 625;
     public static int minCellSize = 25;
 
     public static String filePath= Cells.class.getResource(File.separator+"img").toExternalForm();
+
+    private static final Map<String, Image> imageCache = new HashMap<>();
 
     public static int cellSize(int width, int height) {
         int max = Integer.max(width, height);
@@ -20,11 +24,11 @@ public class Cells {
         return minCellSize;
     }
 
-        public static ImageView imgView(Cell cell, int size) {
+    public static ImageView imgView(Cell cell, int size) {
         if((cell == null) || (size <= 0) ){
             return null;
         }
-        String img = switch (cell.getID()) {
+        String img_path = switch (cell.getID()) {
             case 0 ->  // cell Empty
                     filePath +File.separator +"empty.png";
             case 1 ->  // cell Wall
@@ -41,11 +45,13 @@ public class Cells {
                     filePath + File.separator+"lockedoor.png";
             default -> "";
         };
-        if(img.isEmpty()){
+        if(img_path.isEmpty()){
             return null;
         }
-        Image imgI= new Image(img);
-        ImageView iv = new ImageView(imgI);
+
+        Image img = imageCache.computeIfAbsent(img_path, Image::new);
+
+        ImageView iv = new ImageView(img);
         iv.setFitWidth(size);
         iv.setFitHeight(size);
         return iv;
