@@ -76,6 +76,19 @@
             </VBox.margin>
            </HBox>
        </VBox>
+       <VBox fx:id="visionBox" prefHeight="60.0" prefWidth="240.0">
+           <children>
+               <Label fx:id="visionValue" text="Distance de vision : 2">
+                   <font>
+                       <Font size="14.0" />
+                   </font>
+               </Label>
+               <Slider fx:id="vision" min="2" max="50" value="2" blockIncrement="1" />
+           </children>
+           <VBox.margin>
+               <Insets bottom="10"/>
+           </VBox.margin>
+       </VBox>
        <HBox spacing="100">
            <Button fx:id="goBack" mnemonicParsing="false" onAction="#goBack" prefHeight="30.0" prefWidth="100.0" text="RETOUR">
                <font>

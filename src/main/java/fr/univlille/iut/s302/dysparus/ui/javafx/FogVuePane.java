@@ -23,6 +23,8 @@ public class FogVuePane implements View<AbstractModele> {
     @FXML
     private Label info;
 
+    public static int visibleDistance = 3;
+
     @Override @FXML
     public void update(AbstractModele game) {
         this.game = game;
@@ -38,7 +40,7 @@ public class FogVuePane implements View<AbstractModele> {
         int size = cellSize(width, height);
         int pX = this.game.getPlayer().getX();
         int pY = this.game.getPlayer().getY();
-        int visibleDistance = 3;
+
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
                 StackPane cell = new StackPane();

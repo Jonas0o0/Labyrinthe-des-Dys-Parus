@@ -4,6 +4,7 @@ import fr.univlille.iut.s302.dysparus.domain.Game;
 import fr.univlille.iut.s302.dysparus.domain.Player;
 import fr.univlille.iut.s302.dysparus.utils.Fxml;
 import javafx.application.Platform;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -85,7 +86,7 @@ public class StartPage implements View<Game>{
 
         pseudo.textProperty().addListener(this::handlePseudoChange);
 
-        savesColumn.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue()));
+        savesColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue()));
 
         // Personnalisation des lignes
         savesTable.setRowFactory(tv -> {
