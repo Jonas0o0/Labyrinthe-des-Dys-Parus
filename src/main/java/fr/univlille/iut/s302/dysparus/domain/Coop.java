@@ -8,6 +8,13 @@ import fr.univlille.iut.s302.dysparus.network.Host;
 import fr.univlille.iut.s302.dysparus.network.Network;
 import fr.univlille.iut.s302.dysparus.utils.Request;
 
+/**
+ * Gère la logique du mode de jeu coopératif.
+ * Cette classe orchestre la partie pour deux joueurs, en synchronisant leurs états
+ * et leurs actions à travers le réseau. Elle agit comme un modèle pour les vues
+ * et s'appuie sur une instance de {@link Network} (soit {@link Host} ou {@link Guest})
+ * pour la communication.
+ */
 public class Coop extends AbstractModele<Coop> {
     Player[] players;
     Maze currentMaze;
@@ -34,6 +41,10 @@ public class Coop extends AbstractModele<Coop> {
         this.player2Finished = player2Finished;
     }
 
+    /**
+     * Construit une instance du mode coopératif.
+     * @param host true si cette instance est l'hôte de la partie, false si c'est l'invité.
+     */
     public Coop(boolean host) {
         this.players = new Player[2];
         this.host = host;
@@ -110,6 +121,12 @@ public class Coop extends AbstractModele<Coop> {
         return currentMaze;
     }
 
+    /**
+     * Gère le déplacement du joueur local.
+     * La nouvelle position est validée, puis envoyée à l'autre joueur via le réseau.
+     * Gère également la logique de fin de labyrinthe pour chaque joueur.
+     * @param direction La direction du déplacement.
+     */
     @Override
     public void move(Direction direction) {
         Player currentPlayer;
@@ -161,6 +178,10 @@ public class Coop extends AbstractModele<Coop> {
         }
     }
 
+    /**
+     * Met à jour la position du joueur distant.
+     * @param i Les coordonnées [x, y] du joueur.
+     */
     public void refreshPosition(int[] i) {
         int n;
         if (host) {
@@ -172,6 +193,10 @@ public class Coop extends AbstractModele<Coop> {
         this.players[n].setY(i[1]);
     }
 
+    /**
+     * Notifie les observateurs (vues) d'un changement et envoie l'état
+     * du joueur local et du labyrinthe sur le réseau.
+     */
     @Override
     public void notifyAbobserver() {
         Player currentPlayer = this.players[this.host ? 0 : 1];
@@ -182,10 +207,19 @@ public class Coop extends AbstractModele<Coop> {
         super.notifyAbobserver();
     }
 
+    /**
+     * Notifie les observateurs (vues) d'un changement d'état,
+     * généralement après avoir reçu une mise à jour du réseau.
+     */
     public void notifyUI() {
         super.notifyAbobserver();
     }
 
+    /**
+     * Passe au labyrinthe suivant.
+     * Uniquement l'hôte peut initier cette action. Il génère un nouveau labyrinthe,
+     * repositionne les joueurs et envoie le nouvel état à l'invité.
+     */
     public void nextMaze() {
         if (host) {
             CoopMaze maze = (CoopMaze) MazeFactory.createMaze("coop", this.currentMaze.getWidth(), this.currentMaze.getHeight(), Difficulty.Normal, "OmniVue", 0);
@@ -209,10 +243,18 @@ public class Coop extends AbstractModele<Coop> {
         }
     }
 
+    /**
+     * Démarre une partie coopérative avec une taille de labyrinthe par défaut.
+     */
     public void startCoop() {
         startCoop(20, 20);
     }
 
+    /**
+     * Démarre une partie coopérative en créant le premier labyrinthe.
+     * @param width La largeur du labyrinthe.
+     * @param height La hauteur du labyrinthe.
+     */
     public void startCoop(int width, int height) {
         if (width < 15) width = 15;
         if (height < 15) height = 15;

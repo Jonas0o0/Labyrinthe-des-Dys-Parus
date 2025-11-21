@@ -9,14 +9,29 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Classe utilitaire pour la gestion de l'affichage des cellules et des joueurs.
+ * Fournit des méthodes pour calculer la taille des cellules et pour obtenir les icônes
+ * correspondantes sous forme d'objets {@link ImageView}.
+ * Inclut un mécanisme de cache pour les images afin d'optimiser les performances.
+ */
 public class Cells {
+    /** Taille maximale en pixels de la grille de jeu. */
     public static int maxCellSize = 625;
+    /** Taille minimale en pixels d'une cellule. */
     public static int minCellSize = 25;
 
+    /** Chemin vers le répertoire des images. */
     public static String filePath= Cells.class.getResource(File.separator+"img").toExternalForm();
 
     private static final Map<String, Image> imageCache = new HashMap<>();
 
+    /**
+     * Calcule la taille optimale d'une cellule pour qu'elle s'adapte à l'écran.
+     * @param width Le nombre de cellules en largeur.
+     * @param height Le nombre de cellules en hauteur.
+     * @return La taille calculée en pixels pour une cellule.
+     */
     public static int cellSize(int width, int height) {
         int max = Integer.max(width, height);
         if (max * minCellSize > maxCellSize) {
@@ -25,6 +40,12 @@ public class Cells {
         return minCellSize;
     }
 
+    /**
+     * Crée et retourne une icône pour un joueur.
+     * @param player Le numéro du joueur (0 ou 1).
+     * @param size La taille de l'icône.
+     * @return Un {@link ImageView} représentant le joueur.
+     */
     public static ImageView playerIcon(int player,int size) {
         String img_path = switch (player) {
             case 0 ->  // player1
@@ -41,6 +62,12 @@ public class Cells {
         return iv;
     }
 
+    /**
+     * Crée et retourne une icône pour un type de cellule donné.
+     * @param cell Le type de cellule (ex: Mur, Vide, etc.).
+     * @param size La taille de l'icône.
+     * @return Un {@link ImageView} représentant la cellule, ou null si le type est invalide.
+     */
     public static ImageView cellIcon(Cell cell, int size) {
         if((cell == null) || (size <= 0) ){
             return null;

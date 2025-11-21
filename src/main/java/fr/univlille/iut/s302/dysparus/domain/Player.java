@@ -4,6 +4,10 @@ import fr.univlille.iut.s302.dysparus.domain.maze.CoopMaze;
 import fr.univlille.iut.s302.dysparus.domain.maze.Maze;
 import fr.univlille.iut.s302.dysparus.utils.Request;
 
+/**
+ * Représente un joueur dans le jeu.
+ * Contient des informations sur sa position (x, y), son pseudonyme et son score.
+ */
 public class Player {
     private String nickname;
     private int y;
@@ -33,6 +37,11 @@ public class Player {
     public int getScore() {return score;}
     public void setScore(int score) {this.score = score;}
 
+    /**
+     * Marque les cellules autour du joueur comme visitées.
+     * Utile pour les modes de jeu avec brouillard .
+     * @param current le labyrinthe actuel.
+     */
     public void markCell(Maze current){
         for(int row = -1; row<=1; row++){
             for(int col = -1; col<=1; col++){
@@ -41,6 +50,14 @@ public class Player {
         }
     }
 
+    /**
+     * Tente de déplacer le joueur dans une direction donnée.
+     * Le déplacement réussit si la nouvelle position est dans les limites du labyrinthe et n'est pas un mur.
+     * Gère la mise à jour du score, la fin du labyrinthe et l'activation de leviers.
+     * @param direction la direction dans laquelle se déplacer.
+     * @param maze le labyrinthe actuel.
+     * @return true si le déplacement a réussi, false sinon.
+     */
     public boolean move(Direction direction, Maze maze){
         if (maze.isCompleted()){
             return false;

@@ -8,6 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Représente un niveau (stage) dans le mode progression du jeu.
+ * Chaque niveau est composé d'un ensemble de trois labyrinthes (défis)
+ * correspondant à différentes difficultés (Facile, Normal, Difficile).
+ */
 public class Stage {
     protected static int count=0;
     private final Maze[] challenge;
@@ -25,6 +30,12 @@ public class Stage {
         this(vue, true);
     }
 
+    /**
+     * Construit un nouveau niveau avec un ensemble de trois défis.
+     * La taille des labyrinthes augmente avec le numéro du niveau.
+     * @param vue le type de vue à utiliser pour les labyrinthes.
+     * @param alea si true, génère des labyrinthes aléatoires ; sinon, des labyrinthes parfaits.
+     */
     public Stage(String vue, boolean alea){
         count++;
         this.numStage = count;
@@ -46,6 +57,11 @@ public class Stage {
 
     public int getNumStage() {return numStage;}
 
+    /**
+     * Vérifie si le joueur peut passer au niveau suivant.
+     * C'est possible si au moins un des défis du niveau actuel est terminé.
+     * @return true si le joueur peut avancer, false sinon.
+     */
     public boolean canGoNext() {
         if (challenge == null) return false;
         for (Maze maze : challenge) {
@@ -56,6 +72,11 @@ public class Stage {
         return false;
     }
 
+    /**
+     * Sérialise l'état des défis de ce niveau pour la sauvegarde.
+     * Pour chaque défi, sauvegarde ses données s'il est terminé, ou une valeur par défaut sinon.
+     * @return une liste de chaînes de caractères représentant l'état des défis.
+     */
     public ArrayList<String> save() {
         ArrayList<String> stageSave = new ArrayList<>();
         for (Maze maze : challenge) {
@@ -69,6 +90,11 @@ public class Stage {
         return stageSave;
     }
 
+    /**
+     * Charge une liste de niveaux à partir de données de sauvegarde.
+     * @param stageSave une map où la clé est le numéro du niveau et la valeur est la liste des états des défis.
+     * @return une liste d'objets {@link Stage} reconstitués.
+     */
     public static ArrayList<Stage> load(Map<String, List<String>> stageSave) {
         ArrayList<Stage> stageList = new ArrayList<>();
 

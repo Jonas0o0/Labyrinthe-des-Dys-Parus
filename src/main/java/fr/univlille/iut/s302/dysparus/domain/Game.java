@@ -14,6 +14,12 @@ import java.io.*;
 import java.lang.reflect.Type;
 import java.util.*;
 
+/**
+ * Représente le contrôleur principal du jeu.
+ * Cette classe gère la logique du jeu, y compris les joueurs, les labyrinthes,
+ * la progression à travers les niveaux (stages), et la persistance de l'état du jeu.
+ * Elle suit le patron de conception Observateur pour notifier les vues des changements.
+ */
 public class Game extends AbstractModele<Game> {
     private String gameID;
     private Maze mazeLibre;
@@ -56,11 +62,15 @@ public class Game extends AbstractModele<Game> {
     }
     public String getvue(){return this.vue;}
     public double getWallDensity(){return this.wallDensity;}
-
     public int getScore(){
         return this.player.getScore();
     }
 
+    /**
+     * Passe au labyrinthe suivant.
+     * En mode progression, ajoute un nouveau niveau si possible.
+     * En mode libre, génère un nouveau labyrinthe avec les mêmes paramètres.
+     */
     public void nextMaze() {
         if (this.stage != null) {
             if (!this.stage.isEmpty() && this.stage.getLast().canGoNext()) {
@@ -71,6 +81,14 @@ public class Game extends AbstractModele<Game> {
         }
     }
 
+    /**
+     * Démarre une partie en mode libre.
+     * @param width la largeur du labyrinthe.
+     * @param height la hauteur du labyrinthe.
+     * @param wall la densité des murs (pour labyrinthe aléatoire).
+     * @param type le type de labyrinthe ("Parfait" ou "Aléatoire").
+     * @param vue le type de vue.
+     */
     public void startFreePlay(int width, int height, Double wall, String type, String vue) {
 
         this.player = new Player("");
@@ -107,6 +125,10 @@ public class Game extends AbstractModele<Game> {
 
     public Maze getMazeLibre(){return this.mazeLibre;}
 
+    /**
+     * Définit le labyrinthe actuel et positionne le joueur au départ.
+     * @param newCurrent le nouveau labyrinthe actuel.
+     */
     public void setCurrent(Maze newCurrent){
         this.currentMaze = newCurrent;
         if (!newCurrent.isCompleted()){
@@ -123,12 +145,27 @@ public class Game extends AbstractModele<Game> {
         return this.currentMaze;
     }
 
+    /**
+     * Vérifie si le labyrinthe actuel est terminé.
+     * @return true si le labyrinthe est terminé, false sinon.
+     */
     public boolean isCompleted(){
         return this.getCurrentMaze().isCompleted();
     }
+
+    /**
+     * Marque le labyrinthe actuel comme terminé.
+     */
     public void complete(){
         this.getCurrentMaze().setFinish(true);
     }
+
+    /**
+     * Déplace le joueur dans une direction donnée.
+     * Gère les collisions avec les murs, la mise à jour du score,
+     * et la transition vers le labyrinthe suivant à l'arrivée.
+     * @param direction la direction du déplacement.
+     */
     public void move(Direction direction) {
         int[] currentPlayerCell = new int[]{player.getX(), player.getY()};
         int[] orientation = new int[]{
@@ -172,6 +209,11 @@ public class Game extends AbstractModele<Game> {
         return this.stage;
     }
 
+    /**
+     * Sauvegarde l'état actuel de la partie dans un fichier JSON.
+     * La sauvegarde est associée au pseudo du joueur.
+     * @throws IOException si une erreur d'écriture se produit.
+     */
     public void save()throws  IOException {
         if(this.currentMaze == null || this.mazeLibre != null) {
             return;
@@ -224,6 +266,13 @@ public class Game extends AbstractModele<Game> {
             System.err.println(e.getMessage());
         }
     }
+
+    /**
+     * Charge une partie depuis une sauvegarde.
+     * @param nickname le pseudo du joueur.
+     * @param gameID l'identifiant de la partie à charger.
+     * @return une instance de {@link Game} représentant la partie chargée, ou null si non trouvée.
+     */
     public static Game load(String nickname, String gameID) {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         File saveFile = new File("src/main/resources/Data/Save.json");
@@ -273,6 +322,11 @@ public class Game extends AbstractModele<Game> {
         return new Game(gameID, stages,p, maze);
     }
 
+    /**
+     * Charge le nombre de sauvegardes pour un joueur donné.
+     * @param nickname le pseudo du joueur.
+     * @return le nombre de parties sauvegardées.
+     */
     public int load(String nickname){
         Gson gson = new GsonBuilder().create();
         File saveFile = new File("src/main/resources/Data/Save.json");
@@ -295,6 +349,9 @@ public class Game extends AbstractModele<Game> {
         Stage.count=0;
     }
 
+    /**
+     * Réinitialise l'état de la partie pour une nouvelle session.
+     */
     public void clear(){
         this.resetCount();
         this.stage=null;
@@ -302,6 +359,10 @@ public class Game extends AbstractModele<Game> {
         this.mazeLibre=null;
     }
 
+    /**
+     * Démarre le mode progression en initialisant une série de niveaux prédéfinis.
+     * @param nbgame le numéro de la partie en mode progression.
+     */
     public void startModeProgression(int nbgame){
         if(nbgame == 0) {
             this.clear();

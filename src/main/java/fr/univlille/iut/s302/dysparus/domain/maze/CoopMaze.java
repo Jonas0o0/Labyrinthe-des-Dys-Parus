@@ -5,6 +5,13 @@ import fr.univlille.iut.s302.dysparus.domain.Difficulty;
 
 import java.util.*;
 
+/**
+ * Représente un labyrinthe pour le mode coopératif.
+ * Ce type de labyrinthe est conçu pour forcer la collaboration entre deux joueurs.
+ * Il est généré à partir d'un labyrinthe parfait, puis modifié pour inclure
+ * une porte verrouillée sur le chemin de chaque joueur. Chaque porte ne peut être
+ * ouverte qu'en activant un levier situé sur le chemin de l'autre joueur.
+ */
 public class CoopMaze extends AbstractMaze {
     public CoopMaze(int a, int b, Difficulty difficulty, String view) {
         super(a, b, difficulty, view, true);
@@ -14,11 +21,24 @@ public class CoopMaze extends AbstractMaze {
         super(a, b, difficulty, view, generate);
     }
 
+    /**
+     * Génère la structure du labyrinthe coopératif.
+     */
     @Override
     public void generate() {
         generateCoopMaze(this.grid.length, this.grid[0].length);
     }
 
+    /**
+     * Algorithme de génération du labyrinthe coopératif.
+     * 1. Génère un labyrinthe parfait comme base.
+     * 2. Définit deux points de départ distincts et une sortie commune.
+     * 3. Trouve les chemins de chaque joueur vers la sortie.
+     * 4. Place une porte verrouillée au milieu du chemin de chaque joueur.
+     * 5. Place un levier sur le chemin d'un joueur, qui contrôle la porte de l'autre joueur.
+     * @param width La largeur du labyrinthe.
+     * @param height La hauteur du labyrinthe.
+     */
     private void generateCoopMaze(int width, int height) {
         if (width < 7) width = 7;
         if (height < 7) height = 7;
@@ -77,7 +97,10 @@ public class CoopMaze extends AbstractMaze {
         clearMarks();
     }
 
-
+    /**
+     * Sérialise l'état du labyrinthe coopératif, y compris l'état des leviers et des portes.
+     * @return Une chaîne de caractères représentant l'état complet du labyrinthe.
+     */
     public String saveCoop() {
         StringBuilder sb = new StringBuilder(this.save());
         sb.append(";");
@@ -93,6 +116,10 @@ public class CoopMaze extends AbstractMaze {
         return sb.toString();
     }
 
+    /**
+     * Retourne la position de départ du deuxième joueur.
+     * @return Un tableau d'entiers contenant les coordonnées [ligne, colonne].
+     */
     public int[] getStart2ndPlayer() {
         return this.start2ndPlayer;
     }
@@ -102,6 +129,13 @@ public class CoopMaze extends AbstractMaze {
         return leverDoorColors.getOrDefault(key, null);
     }
 
+    /**
+     * Trouve un chemin entre deux points en utilisant un parcours en largeur (BFS).
+     * Utilisé pendant la génération pour placer les portes et les leviers.
+     * @param s La position de départ.
+     * @param e La position d'arrivée.
+     * @return Une liste de coordonnées représentant le chemin.
+     */
     private List<int[]> findPathForCoop(int[] s, int[] e) {
         int h = grid.length, w = grid[0].length;
         boolean[][] vis = new boolean[h][w];
@@ -145,6 +179,13 @@ public class CoopMaze extends AbstractMaze {
         return grid[row][col] == Cell.Lever;
     }
 
+    /**
+     * Active un levier à une position donnée.
+     * L'activation du levier déverrouille et ouvre la porte correspondante,
+     * la transformant en cellule vide. Le levier est également retiré.
+     * @param row La ligne du levier.
+     * @param col La colonne du levier.
+     */
     public void activateLever(int row, int col) {
         if (grid == null) return;
         if (row < 0 || row >= grid.length || col < 0 || col >= grid[0].length) return;

@@ -8,6 +8,11 @@ import java.util.*;
 
 import static java.lang.Math.max;
 
+/**
+ * Classe abstraite de base pour tous les types de labyrinthes.
+ * Fournit les fonctionnalités communes telles que la grille, les points de départ et d'arrivée,
+ * la gestion de la difficulté, la persistance, et les mécanismes de brouillard de guerre.
+ */
 public abstract class AbstractMaze implements Maze {
     protected boolean finish = false;
     protected boolean mazecomplet =false;
@@ -26,6 +31,15 @@ public abstract class AbstractMaze implements Maze {
         return row + "," + col;
     }
 
+    /**
+     * Constructeur principal pour initialiser un labyrinthe avec tous ses attributs.
+     * @param grid la grille du labyrinthe.
+     * @param difficulty la difficulté.
+     * @param start les coordonnées du point de départ.
+     * @param end les coordonnées du point d'arrivée.
+     * @param complet true si le labyrinthe est déjà terminé.
+     * @param view le type de vue associé.
+     */
     public AbstractMaze(Cell[][] grid, Difficulty difficulty, int [] start, int[] end, boolean complet,String view) {
         this.grid = grid;
         this.difficulty = difficulty;
@@ -40,6 +54,9 @@ public abstract class AbstractMaze implements Maze {
         clearMarks();
     }
 
+    /**
+     * Réinitialise le tableau des cellules marquées (brouillard de guerre).
+     */
     protected void clearMarks() {
         if (grid != null && grid.length > 0 && grid[0].length > 0) {
             this.marked = new boolean[grid.length][grid[0].length];
@@ -52,6 +69,14 @@ public abstract class AbstractMaze implements Maze {
         this(grid,difficult,start,end,false,view);
     }
 
+    /**
+     * Constructeur pour générer un nouveau labyrinthe d'une taille donnée.
+     * @param a la hauteur de la grille.
+     * @param b la largeur de la grille.
+     * @param difficulty la difficulté.
+     * @param view le type de vue.
+     * @param generate si true, appelle la méthode {@link #generate()} pour peupler la grille.
+     */
     public AbstractMaze(int a, int b, Difficulty difficulty,String view, boolean generate) {
         this.grid = new Cell[a][b];
         this.difficulty = difficulty;
@@ -114,8 +139,17 @@ public abstract class AbstractMaze implements Maze {
         this.end = null;
     }
 
+    /**
+     * Méthode abstraite pour la génération du contenu du labyrinthe (murs, chemins).
+     * Doit être implémentée par les sous-classes.
+     */
     public abstract void generate();
 
+    /**
+     * Place la sortie du labyrinthe en utilisant une exploration en arbre.
+     * Cette méthode tente de trouver les "feuilles" les plus profondes de l'arbre d'exploration
+     * à partir du point de départ pour y placer la sortie, assurant ainsi un chemin long.
+     */
     protected void placeEndViaABR(){
         clearEnd();
         boolean[][] visited = new boolean[grid.length][grid[0].length];
@@ -144,6 +178,10 @@ public abstract class AbstractMaze implements Maze {
         }
     }
 
+    /**
+     * Méthode récursive pour explorer le labyrinthe comme un arbre binaire de recherche (ABR).
+     * Utilisée par {@link #placeEndViaABR()}.
+     */
     private void exploreABR(int row, int col, int depth, boolean[][] visited, Map<Integer, List<int[]>> leavesByDepth, Random rand) {
         visited[row][col] = true;
         List<int[]> validMoves = new ArrayList<>();
@@ -167,6 +205,12 @@ public abstract class AbstractMaze implements Maze {
         }
     }
 
+    /**
+     * Crée un chemin garanti entre deux points en "creusant" un passage.
+     * Ajoute également quelques ouvertures aléatoires sur les côtés pour créer des branches.
+     * @param startPos Le point de départ du chemin.
+     * @param endPos Le point d'arrivée du chemin.
+     */
     protected void carveGuaranteedPath(int[] startPos, int[] endPos) {
         if (startPos == null || endPos == null) return;
         int r = startPos[0];
@@ -196,6 +240,12 @@ public abstract class AbstractMaze implements Maze {
         grid[endPos[0]][endPos[1]] = Cell.End;
     }
 
+    /**
+     * Vérifie s'il existe un chemin entre deux points en utilisant un parcours en largeur (BFS).
+     * @param startPos Le point de départ.
+     * @param endPos Le point d'arrivée.
+     * @return true s'il existe un chemin, false sinon.
+     */
     protected boolean isPath(int[] startPos, int[] endPos) {
         int h = grid.length;
         int w = grid[0].length;
@@ -221,6 +271,11 @@ public abstract class AbstractMaze implements Maze {
         return false;
     }
 
+    /**
+     * Sérialise l'état du labyrinthe en une chaîne de caractères pour la sauvegarde.
+     * Format: "type:difficulté:largeur:hauteur:grille:estComplété:vue"
+     * @return une chaîne représentant le labyrinthe.
+     */
     @Override
     public String save(){
         StringBuilder finalSave = new StringBuilder();
@@ -241,6 +296,13 @@ public abstract class AbstractMaze implements Maze {
         return finalSave.toString();
     }
 
+    /**
+     * Vérifie si une cellule est un mur infranchissable.
+     * Une porte verrouillée (LockedDoor) est considérée comme un mur.
+     * @param x la coordonnée de ligne.
+     * @param y la coordonnée de colonne.
+     * @return true si la cellule est un mur, false sinon.
+     */
     @Override
     public boolean isWall(int x, int y){
         Cell c = grid[x][y];
@@ -253,6 +315,11 @@ public abstract class AbstractMaze implements Maze {
         return false;
     }
 
+    /**
+     * Marque une cellule comme "visitée" pour le brouillard de guerre.
+     * @param x la coordonnée de ligne.
+     * @param y la coordonnée de colonne.
+     */
     @Override
     public void mark(int x, int y){
         if (marked == null) return;
@@ -260,6 +327,13 @@ public abstract class AbstractMaze implements Maze {
             marked[x][y] = true;
         }
     }
+
+    /**
+     * Vérifie si une cellule a été marquée comme "visitée".
+     * @param x la coordonnée de ligne.
+     * @param y la coordonnée de colonne.
+     * @return true si la cellule est marquée, false sinon.
+     */
     @Override
     public boolean isMarked(int x, int y){
         if (marked == null) return false;
@@ -293,6 +367,10 @@ public abstract class AbstractMaze implements Maze {
     @Override
     public Cell[][] getGrid() {return grid;}
 
+    /**
+     * Retourne une chaîne identifiant le type de labyrinthe (ex: "perfect", "random").
+     * @return le type du labyrinthe.
+     */
     public abstract String getType();
 
     @Override

@@ -3,8 +3,24 @@ package fr.univlille.iut.s302.dysparus.domain.maze;
 import fr.univlille.iut.s302.dysparus.domain.Cell;
 import fr.univlille.iut.s302.dysparus.domain.Difficulty;
 
+/**
+ * Une fabrique (factory) pour créer et charger des instances de labyrinthes.
+ * Cette classe fournit des méthodes statiques pour instancier différents types de labyrinthes
+ * ou pour les reconstruire à partir de données sérialisées.
+ */
 public class MazeFactory {
 
+    /**
+     * Crée une instance de labyrinthe en fonction du type spécifié.
+     * @param type Le type de labyrinthe à créer ("perfect", "random", "coop").
+     * @param width La largeur du labyrinthe.
+     * @param height La hauteur du labyrinthe.
+     * @param difficulty La difficulté du labyrinthe.
+     * @param view Le type de vue associé.
+     * @param wallPercentage Le pourcentage de murs (utilisé uniquement pour le type "random").
+     * @return Une nouvelle instance de {@link Maze}.
+     * @throws IllegalArgumentException si le type est inconnu.
+     */
     public static Maze createMaze(String type, int width, int height, Difficulty difficulty, String view, double wallPercentage) {
         switch (type) {
             case "perfect":
@@ -18,6 +34,13 @@ public class MazeFactory {
         }
     }
 
+    /**
+     * Charge un labyrinthe à partir d'une chaîne de caractères sérialisée.
+     * La méthode analyse la chaîne pour reconstruire la grille, les propriétés
+     * et l'état spécifique du labyrinthe (ex: état des leviers pour CoopMaze).
+     * @param mazeData La chaîne de données représentant le labyrinthe.
+     * @return Une instance de {@link Maze} reconstituée.
+     */
     public static Maze load(String mazeData){
         if (mazeData.startsWith("\"") && mazeData.endsWith("\"")) {
             mazeData = mazeData.substring(1, mazeData.length() - 1);
@@ -120,6 +143,15 @@ public class MazeFactory {
         return maze;
     }
     
+    /**
+     * Surcharge de la méthode de chargement pour un cas d'utilisation spécifique.
+     * Si la chaîne de données est "0", crée un nouveau labyrinthe parfait basé sur le numéro du niveau.
+     * Sinon, appelle la méthode de chargement standard.
+     * @param maze La chaîne de données ou "0".
+     * @param difficultyLevel Le niveau de difficulté (1, 2, ou 3).
+     * @param numStage Le numéro du niveau, utilisé pour calculer la taille du labyrinthe.
+     * @return Une instance de {@link Maze}.
+     */
     public static Maze load(String maze,int difficultyLevel,int numStage) {
         if(maze.equals("0")){
             int size = numStage * 2 + 10;

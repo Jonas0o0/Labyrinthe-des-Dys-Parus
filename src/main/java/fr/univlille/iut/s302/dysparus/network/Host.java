@@ -7,6 +7,11 @@ import fr.univlille.iut.s302.dysparus.utils.Request;
 import java.io.*;
 import java.net.*;
 
+/**
+ * Implémente le côté serveur (hôte) de la communication réseau pour le mode coopératif.
+ * Cette classe crée un socket serveur, attend la connexion d'un client (invité),
+ * puis gère l'échange de messages pour synchroniser l'état du jeu.
+ */
 public class Host implements Network {
     private ServerSocket serverSocket;
     private Socket socket;
@@ -15,10 +20,18 @@ public class Host implements Network {
     private boolean running = false;
     private Coop coop;
 
+    /**
+     * Construit une instance de l'hôte.
+     * @param coop la logique du jeu coopératif à synchroniser.
+     */
     public Host(Coop coop) {
         this.coop = coop;
     }
 
+    /**
+     * Démarre le serveur, attend une connexion et initialise les flux de communication.
+     * Lance un thread dédié à l'écoute des messages entrants du client.
+     */
     public void start() {
         try {
             this.serverSocket = new ServerSocket(42519); // 4: D 25: Y 19: S
@@ -52,7 +65,12 @@ public class Host implements Network {
         }
     }
 
-    // Fonction appelée quand un message est reçu
+    /**
+     * Gère la réception d'un message en provenance du client.
+     * Le message est interprété en fonction de son en-tête pour mettre à jour l'état du jeu.
+     * @param msg Le message reçu.
+     */
+    @Override
     public void onMessageRecu(String msg) {
         System.out.println("[Client] Reçu du serveur : " + msg);
         char header = msg.charAt(0);
@@ -78,12 +96,19 @@ public class Host implements Network {
         });
     }
 
-    // Fonction d’envoi
+    /**
+     * Envoie un message au client.
+     * @param msg Le message à envoyer.
+     */
+    @Override
     public void envoyer(String msg) {
         if (this.out != null) this.out.println(msg);
     }
 
-    // Fonction d’arrêt propre
+    /**
+     * Arrête proprement le serveur et ferme toutes les connexions et flux.
+     */
+    @Override
     public void stop() {
         try {
             this.running = false;

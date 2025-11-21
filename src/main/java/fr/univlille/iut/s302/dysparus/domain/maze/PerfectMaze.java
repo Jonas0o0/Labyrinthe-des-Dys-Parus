@@ -5,6 +5,11 @@ import fr.univlille.iut.s302.dysparus.domain.Difficulty;
 
 import java.util.*;
 
+/**
+ * Représente un labyrinthe parfait.
+ * Un labyrinthe parfait est un labyrinthe qui ne contient aucune boucle
+ * et où il existe un et un seul chemin entre deux cellules quelconques.
+ */
 public class PerfectMaze extends AbstractMaze {
 
     public PerfectMaze(int a, int b, Difficulty difficulty, String view) {
@@ -15,11 +20,21 @@ public class PerfectMaze extends AbstractMaze {
         super(a, b, difficulty, view, generate);
     }
 
+    /**
+     * Génère la structure du labyrinthe parfait.
+     */
     @Override
     public void generate() {
         generatePerfectMaze(this.grid.length, this.grid[0].length);
     }
 
+    /**
+     * Algorithme de génération d'un labyrinthe parfait.
+     * Utilise une version randomisée de la recherche en profondeur (Depth-First Search)
+     * pour "creuser" des chemins dans une grille pleine de murs.
+     * @param width la largeur de la grille.
+     * @param height la hauteur de la grille.
+     */
     private void generatePerfectMaze(int width, int height) {
         if (width < 5) width = 5 - 1;
         if (height < 5) height = 5;

@@ -5,6 +5,12 @@ import fr.univlille.iut.s302.dysparus.domain.Difficulty;
 
 import static java.lang.Math.max;
 
+/**
+ * Représente un labyrinthe généré de manière aléatoire.
+ * La structure est créée en plaçant des murs selon un pourcentage donné.
+ * L'algorithme s'assure ensuite qu'un chemin existe entre le départ et l'arrivée,
+ * et en "creuse" un si ce n'est pas le cas.
+ */
 public class RandomMaze extends AbstractMaze {
     private double wallPercentage;
 
@@ -20,11 +26,24 @@ public class RandomMaze extends AbstractMaze {
         if (generate) generate();
     }
 
+    /**
+     * Génère la structure du labyrinthe aléatoire.
+     */
     @Override
     public void generate() {
         generateRandomMaze(this.grid[0].length, this.grid.length, this.wallPercentage);
     }
 
+    /**
+     * Algorithme de génération d'un labyrinthe aléatoire.
+     * 1. Remplit la grille avec des murs en fonction du pourcentage `wp`.
+     * 2. Place le départ et l'arrivée.
+     * 3. Vérifie s'il existe un chemin entre les deux.
+     * 4. Si aucun chemin n'existe, il en crée un de force avec {@link #carveGuaranteedPath(int[], int[])}.
+     * @param width la largeur de la grille.
+     * @param height la hauteur de la grille.
+     * @param wp le pourcentage de murs à placer.
+     */
     private void generateRandomMaze(int width, int height, double wp) {
         if (width < 3) width = 3;
         if (height < 3) height = 3;
