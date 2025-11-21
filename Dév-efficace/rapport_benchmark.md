@@ -381,37 +381,41 @@ public class Benchmark {
   significatifs à l'amélioration de l'efficacité et des performances
   de l'application à plusieurs niveaux :
   
-   1. Optimisation de la communication réseau (Mode Coopération) : Pour réduire la latence et la    
-      consommation de bande passante, nous avons optimisé la
-      communication entre le Host et le Guest.
-      Au lieu de transmettre l'état complet du jeu à chaque action, nous n'envoyons que des objets  
-      Request légers contenant les informations essentielles
-      (déplacement, interaction). Cette logique
-      est principalement gérée dans les classes fr.univlille.iut.s302.dysparus.network.Host et      
-      fr.univlille.iut.s302.dysparus.network.Guest.                                                 
-                                                                                                      
-   2. Efficacité du déplacement du joueur : La validation des mouvements du joueur dans la classe   
+   1. Optimisation de la communication réseau (Mode Coopération) :
+      Pour réduire la latence et la consommation de bande passante,
+      nous avons optimisé la communication entre le Host et le Guest.
+      Au lieu de transmettre l'état complet du jeu à chaque action,
+      nous n'envoyons que des objets Request légers contenant les
+      informations essentielles (déplacement, interaction). Cette
+      logique est principalement gérée dans les classes
+      fr.univlille.iut.s302.dysparus.network.Host et
+      fr.univlille.iut.s302.dysparus.network.Guest.
+      
+   2. Efficacité du déplacement du joueur : La validation des
+      mouvements du joueur dans la classe
       fr.univlille.iut.s302.dysparus.domain.Stage a été optimisée. Les
       vérifications se font désormais plus directement sur la
       structure de données du labyrinthe, minimisant les calculs
-      redondants à
-      chaque appel et rendant les déplacements plus réactifs.                                       
-                                                                                                      
-   3. Optimisation du rendu JavaFX : Pour fluidifier l'expérience utilisateur, nous avons évité de  
-      redessiner l'intégralité du labyrinthe à chaque déplacement. Grâce à l'implémentation de      
-      listeners dans nos vues (comme fr.univlille.iut.s302.dysparus.ui.javafx.GamePane), seuls les  
-      composants graphiques affectés (la case de départ et la case d'arrivée du joueur) sont mis à  
-      jour, allégeant ainsi la charge sur le thread graphique de JavaFX.                            
-                                                                                                      
+      redondants à chaque appel et rendant les déplacements plus
+      réactifs.
+      
+   3. Optimisation du rendu JavaFX : Pour fluidifier l'expérience
+      utilisateur, nous avons évité de redessiner l'intégralité du
+      labyrinthe à chaque déplacement. Grâce à l'implémentation de
+      listeners dans nos vues (comme
+      fr.univlille.iut.s302.dysparus.ui.javafx.GamePane), seuls les
+      composants graphiques affectés (la case de départ et la case
+      d'arrivée du joueur) sont mis à jour, allégeant ainsi la charge
+      sur le thread graphique de JavaFX.
+      
    4. Optimisation des algorithmes de labyrinthe : L'efficacité de la
       génération des labyrinthes a été améliorée. Dans des classes
       comme fr.univlille.iut.s302.dysparus.domain.maze.PerfectMaze,
       nous avons affiné l'algorithme de parcours en profondeur (DFS)
-      pour réduire le nombre d'opérations et
-      la complexité mémoire, ce qui permet de générer de grands labyrinthes de manière quasi          
-      instantanée.                                                                                    
-
-
+      pour réduire le nombre d'opérations et la complexité mémoire, ce
+      qui permet de générer de grands labyrinthes de manière quasi
+      instantanée.
+	  
    * Difficultés rencontrées :
        * La gestion de la synchronisation de l'état du jeu en temps
          réel dans le mode coopération a été un défi. Assurer que les
@@ -422,3 +426,8 @@ public class Benchmark {
          vues complexes comme FogVuePane sur de très grands
          labyrinthes, s'est avéré difficile et a demandé un
          équilibrage entre performances et rendu visuel.
+
+
+# Auto-évaluation
+
+Vous trouverez dans le fichier [../Bareme.ods](Bareme) notre auto-évaluation.
