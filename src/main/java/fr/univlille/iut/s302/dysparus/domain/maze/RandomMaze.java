@@ -9,13 +9,13 @@ public class RandomMaze extends AbstractMaze {
     private double wallPercentage;
 
     public RandomMaze(int a, int b, Difficulty difficulty, String view, double wallPercentage) {
-        this(a, b, difficulty, view, wallPercentage, System.currentTimeMillis(), true);
+        super(a, b, difficulty, view, false);
+        this.wallPercentage = wallPercentage;
+        generate();
     }
-    public RandomMaze(int a, int b, Difficulty difficulty, String view, double wallPercentage, long seed) {
-        this(a, b, difficulty, view, wallPercentage, seed, true);
-    }
-    public RandomMaze(int a, int b, Difficulty difficulty, String view, double wallPercentage, long seed, boolean generate) {
-        super(a, b, difficulty, view, seed, false);
+
+    public RandomMaze(int a, int b, Difficulty difficulty, String view, double wallPercentage, boolean generate) {
+        super(a, b, difficulty, view, false);
         this.wallPercentage = wallPercentage;
         if (generate) generate();
     }

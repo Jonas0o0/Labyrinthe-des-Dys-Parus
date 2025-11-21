@@ -34,10 +34,6 @@ public class MazeFactory {
         String data = parts[4];
         boolean completed = Boolean.parseBoolean(parts[5]);
         String view = parts[6];
-        long seed = System.currentTimeMillis();
-        if (parts.length > 7) {
-            seed = Long.parseLong(parts[7]);
-        }
         int[] start = null;
         int[] end = null;
 
@@ -66,14 +62,14 @@ public class MazeFactory {
         AbstractMaze maze;
         switch (type) {
             case "PerfectMaze":
-                maze = new PerfectMaze(width, height, difficulty, view, seed, false);
+                maze = new PerfectMaze(width, height, difficulty, view, false);
                 break;
             case "RandomMaze":
                 // The wall percentage is not saved, so we use a default value
-                maze = new RandomMaze(width, height, difficulty, view, 0.5, seed, false);
+                maze = new RandomMaze(width, height, difficulty, view, 0.5, false);
                 break;
             case "CoopMaze":
-                maze = new CoopMaze(width, height, difficulty, view, seed, false);
+                maze = new CoopMaze(width, height, difficulty, view, false);
                 break;
             default:
                 throw new IllegalArgumentException("Unknown maze type: " + type);

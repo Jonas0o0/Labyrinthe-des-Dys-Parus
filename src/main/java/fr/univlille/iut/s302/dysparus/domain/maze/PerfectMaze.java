@@ -8,15 +8,11 @@ import java.util.*;
 public class PerfectMaze extends AbstractMaze {
 
     public PerfectMaze(int a, int b, Difficulty difficulty, String view) {
-        this(a, b, difficulty, view, System.currentTimeMillis(), true);
+        super(a, b, difficulty, view, true);
     }
 
-    public PerfectMaze(int a, int b, Difficulty difficulty, String view, long seed) {
-        this(a, b, difficulty, view, seed, true);
-    }
-
-    public PerfectMaze(int a, int b, Difficulty difficulty, String view, long seed, boolean generate) {
-        super(a, b, difficulty, view, seed, generate);
+    public PerfectMaze(int a, int b, Difficulty difficulty, String view, boolean generate) {
+        super(a, b, difficulty, view, generate);
     }
 
     @Override
