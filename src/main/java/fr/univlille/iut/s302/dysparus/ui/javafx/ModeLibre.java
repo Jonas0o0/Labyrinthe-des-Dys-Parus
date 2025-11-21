@@ -22,7 +22,10 @@ public class ModeLibre implements View<Game>{
     private  Game game;
 
     @FXML
-    private Spinner<Integer> width, height, wall;
+    private Slider width, height, wall;
+
+    @FXML
+    Label widthValue, heightValue, wallValue;
 
     @FXML
     private ChoiceBox<String> type;
@@ -41,19 +44,21 @@ public class ModeLibre implements View<Game>{
         fogBtn.setUserData("FogVue");
         exploreBtn.setUserData("ExploreVue");
 
-        width.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 150, 1)
-        );
-        height.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 150, 1)
-        );
-        wall.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 100, 1)
-        );
+        widthValue.setText("Largeur : " + (int) width.getValue());
+        width.valueProperty().addListener((obs, oldV, newV) -> {
+            widthValue.setText("Largeur : " + newV.intValue());
+        });
 
-        width.setEditable(false);
-        height.setEditable(false);
-        wall.setEditable(false);
+        heightValue.setText("Longueur : " + (int) height.getValue());
+        height.valueProperty().addListener((obs, oldV, newV) -> {
+            heightValue.setText("Longueur : " + newV.intValue());
+        });
+
+        wallValue.setText("Pourcentage de mur : " + (int) wall.getValue());
+        wall.valueProperty().addListener((obs, oldV, newV) -> {
+            wallValue.setText("Pourcentage de mur : " + newV.intValue());
+        });
+
 
         type.getItems().addAll("Aléatoire", "Parfait");
         type.setValue("Aléatoire"); // valeur par défaut
@@ -97,7 +102,7 @@ public class ModeLibre implements View<Game>{
 
     @FXML
     public void play(ActionEvent actionEvent) {
-        this.game.startFreePlay(this.width.getValue(), this.height.getValue(), this.wall.getValue().doubleValue() / 100, type.getValue(), this.getVueSelectionnee());
+        this.game.startFreePlay((int)this.width.getValue(), (int)this.height.getValue(), this.wall.getValue() / 100, type.getValue(), this.getVueSelectionnee());
         this.game.setCurrent(this.game.getMazeLibre());
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         this.game.removeAboObserver(this);

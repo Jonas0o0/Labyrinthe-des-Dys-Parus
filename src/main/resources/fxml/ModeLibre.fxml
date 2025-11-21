@@ -30,32 +30,32 @@
       </VBox>
       <VBox layoutX="390.0" layoutY="258.0" prefHeight="60.0" prefWidth="240.0">
          <children>
-            <Label text="Largeur : ">
+            <Label fx:id="widthValue" text="Largeur : 20">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <Spinner fx:id="width" prefHeight="21.0" prefWidth="254.0" />
+             <Slider fx:id="width" min="10" max="150" value="20" blockIncrement="1" />
          </children>
       </VBox>
       <VBox prefHeight="60.0" prefWidth="240.0">
          <children>
-            <Label text="Longueur : ">
+            <Label fx:id="heightValue" text="Longueur : 20">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <Spinner fx:id="height" prefHeight="24.0" prefWidth="307.0" />
+             <Slider fx:id="height" min="10" max="150" value="20" blockIncrement="1" />
          </children>
       </VBox>
       <VBox prefHeight="60.0" prefWidth="240.0">
          <children>
-            <Label text="Pourcentage de mur : ">
+            <Label fx:id="wallValue" text="Pourcentage de mur : 10">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <Spinner fx:id="wall" prefHeight="24.0" prefWidth="491.0" />
+             <Slider fx:id="wall" min="0" max="100" value="10" blockIncrement="1" />
          </children>
          <VBox.margin>
             <Insets />
@@ -67,7 +67,7 @@
                <fx:define>
                    <ToggleGroup fx:id="vueToggleGroup" />
                </fx:define>
-                <RadioButton fx:id="omniBtn" selected="true" text="Omnisciente"/>
+                <RadioButton fx:id="omniBtn" selected="true" text="Omnisciente" toggleGroup="$vueToggleGroup" />
                <RadioButton fx:id="localBtn" text="Local" toggleGroup="$vueToggleGroup" />
                <RadioButton fx:id="fogBtn" text="Brouillard" toggleGroup="$vueToggleGroup" />
                <RadioButton fx:id="exploreBtn" text="Exploration" toggleGroup="$vueToggleGroup" />
