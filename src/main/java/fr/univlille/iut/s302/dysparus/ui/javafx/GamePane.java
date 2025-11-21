@@ -61,6 +61,7 @@ public class GamePane implements View<AbstractModele> {
             controller.set(this.game);
 
             rootHBox.getChildren().add(gameRoot);
+            Platform.runLater(() -> rootHBox.requestFocus());
         }catch (Exception e) {
             e.printStackTrace();
         }
