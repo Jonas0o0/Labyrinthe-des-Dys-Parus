@@ -37,8 +37,8 @@ public class LocalVuePane implements View<AbstractModele> {
         int[] start = maze.getStart();
         int[] end = maze.getEnd();
         int size = cellSize(width, height);
-        for (int row = 0; row < height-1; row++) {
-            for (int col = 0; col < width-1; col++) {
+        for (int row = 0; row < height; row++) {
+            for (int col = 0; col < width; col++) {
                 StackPane cell = new StackPane();
                 Cell cellType = mazeGrid[row][col];
                 if (end != null && row == end[0] && col == end[1]) {
